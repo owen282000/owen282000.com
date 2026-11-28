@@ -3,13 +3,15 @@ title: Home Assistant companion app or the Life Dashboard app? | Life Dashboard
 description: The companion app's 36 Health Connect sensors show the latest value. The Life Dashboard app adds history on the right dates, 34 types and write-back.
 primary query: home assistant companion app health connect
 secondary queries: health connect sensors home assistant history, home assistant companion app health connect only latest value, companion app health connect long term statistics, health connect backfill home assistant, companion app health connect sleep stages, companion app health connect exercise
-updated: 2026-11-20
+updated: 2026-11-28
 published: 2026-10-14
 -->
 
 <h1>Is the Home Assistant companion app enough for Health Connect data?</h1>
 
 <p>For the latest value, yes. The Android companion app has 36 Health Connect sensors, each with the newest reading or today's total. It has no way to load older data, it files a value at the moment the sensor updates rather than on the day it belongs to, and it doesn't write into Health Connect. Life Dashboard reads 34 types and adds a backfill of all your history on the right dates, scale and blood pressure readings written back, and screen time per app. The two run side by side.</p>
+
+<p class="note">Looking for Life Dashboard Companion? That was the earlier name of the Life Dashboard app. It's the same app, and it's the one this page sets beside Home Assistant's own companion app.</p>
 
 <p class="flow-line"><span>Health Connect</span><span>Life Dashboard app</span><span>Life Dashboard integration</span><span>Every day on its own date</span></p>
 
@@ -132,6 +134,10 @@ published: 2026-10-14
   <details>
     <summary>Why is there no heart rate in my long-term statistics?</summary>
     <p>In the companion app, only the six daily totals have a state class. Heart rate, weight, sleep and the other readings stay in the recorder's history, which Home Assistant keeps for 10 days unless you change it.</p>
+  </details>
+  <details>
+    <summary>Is Life Dashboard the same app as Life Dashboard Companion?</summary>
+    <p>Yes. The apps for Android and iPhone were first called Life Dashboard Companion and are now Life Dashboard for Android and Life Dashboard for iPhone. Their GitHub repositories still carry the old name, and on Google Play and the App Store both are listed as Health Data for Home Assistant. They are not Home Assistant's companion app.</p>
   </details>
   <details>
     <summary>Does Life Dashboard replace the companion app?</summary>

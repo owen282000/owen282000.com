@@ -30,7 +30,7 @@
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:site_name" content="Life Dashboard">
-<meta property="og:title" content="Hoe exporteer ik mijn Samsung Health-gegevens naar mijn eigen server?">
+<meta property="og:title" content="Hoe kan ik mijn Samsung Health gegevens exporteren naar mijn eigen server?">
 <meta property="og:description" content="De Life Dashboard-app exporteert gegevens van Samsung Health en Galaxy Watch via Health Connect naar je eigen server, n8n-flow of script, als ondertekende JSON.">
 <meta property="og:url" content="https://owen282000.com/nl/life-dashboard/samsung-health-gegevens-exporteren/">
 <meta property="og:image" content="https://owen282000.com/life-dashboard/img/social.png">
@@ -38,7 +38,7 @@
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Life Dashboard: jouw gezondheidsdata, jouw server. Geen cloud.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hoe exporteer ik mijn Samsung Health-gegevens naar mijn eigen server?">
+<meta name="twitter:title" content="Hoe kan ik mijn Samsung Health gegevens exporteren naar mijn eigen server?">
 <meta name="twitter:description" content="De Life Dashboard-app exporteert gegevens van Samsung Health en Galaxy Watch via Health Connect naar je eigen server, n8n-flow of script, als ondertekende JSON.">
 <meta name="twitter:image" content="https://owen282000.com/life-dashboard/img/social.png">
 <meta name="twitter:image:alt" content="Life Dashboard: jouw gezondheidsdata, jouw server. Geen cloud.">
@@ -49,7 +49,7 @@
     {
       "@type": "TechArticle",
       "@id": "https://owen282000.com/nl/life-dashboard/samsung-health-gegevens-exporteren/#article",
-      "headline": "Hoe exporteer ik mijn Samsung Health-gegevens naar mijn eigen server?",
+      "headline": "Hoe kan ik mijn Samsung Health gegevens exporteren naar mijn eigen server?",
       "description": "De Life Dashboard-app exporteert gegevens van Samsung Health en Galaxy Watch via Health Connect naar je eigen server, n8n-flow of script, als ondertekende JSON.",
       "url": "https://owen282000.com/nl/life-dashboard/samsung-health-gegevens-exporteren/",
       "mainEntityOfPage": "https://owen282000.com/nl/life-dashboard/samsung-health-gegevens-exporteren/",
@@ -68,7 +68,7 @@
         }
       ],
       "datePublished": "2026-10-06",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-11-28",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
       "timeRequired": "PT5M",
       "isPartOf": {
@@ -224,13 +224,13 @@
   <header class="guide-head">
     <div class="wrap">
       <nav class="crumbs" aria-label="Kruimelpad"><a href="/nl/life-dashboard/">Life Dashboard</a><span aria-hidden="true">/</span><a href="/nl/life-dashboard/guides/">Gidsen</a><span aria-hidden="true">/</span><span aria-current="page">Samsung Health naar je eigen server</span></nav>
-      <h1>Hoe exporteer ik mijn Samsung Health-gegevens naar mijn eigen server?</h1>
+      <h1>Hoe kan ik mijn Samsung Health gegevens exporteren naar mijn eigen server?</h1>
       <div class="guide-intro">
 <p>Zet in Samsung Health de synchronisatie met Health Connect aan en laat daarna Life Dashboard voor Android, een open-source app, de data als JSON naar een URL sturen die je zelf kiest. Elke sync stuurt de nieuwe records van Samsung Health en je Galaxy Watch naar je database, n8n-flow of script, en een backfill, waarmee de app je oude data alsnog verstuurt, stuurt alles wat er in Health Connect staat.</p>
 
 <p class="flow-line"><span>Galaxy Watch</span><span>Samsung Health</span><span>Health Connect</span><span>Life Dashboard-app</span><span>Je server</span></p>
       </div>
-      <p class="guide-meta"><span>Door <a href="/nl/">Owen Vogelaar</a>, de maker van Life Dashboard</span> <span><time datetime="2026-11-20">Bijgewerkt op 20 november 2026</time></span> <span>5 min leestijd</span></p>
+      <p class="guide-meta"><span>Door <a href="/nl/">Owen Vogelaar</a>, de maker van Life Dashboard</span> <span><time datetime="2026-11-28">Bijgewerkt op 28 november 2026</time></span> <span>5 min leestijd</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://play.google.com/store/apps/details?id=com.owen282000.lifedashboard&amp;referrer=utm_source%3Dsite-nl-guide-samsung-health-export%26utm_medium%3Dwebsite"><img class="badge-img" src="/life-dashboard/img/badges/google-play.png?v=a13294f3" alt="Ontdek het op Google Play" width="564" height="168" loading="lazy"></a></div><p>€&nbsp;4,99 eenmalig in Google Play, geen abonnement.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="/nl/life-dashboard/android/#get">Download de Android-app</a></p>
     </div>
@@ -239,22 +239,33 @@
     <nav class="toc" aria-labelledby="toc-title">
       <h2 id="toc-title">Op deze pagina</h2>
       <ol>
-        <li><a href="#why-it-goes-through-health-connect">Waarom het via Health Connect gaat</a></li>
-        <li><a href="#what-you-need">Wat je nodig hebt</a></li>
-        <li><a href="#send-samsung-health-to-a-webhook">Samsung Health naar een webhook sturen</a></li>
-        <li><a href="#what-you-get">Wat je krijgt</a></li>
-        <li><a href="#what-samsung-keeps-to-itself">Wat Samsung voor zichzelf houdt</a></li>
-        <li><a href="#a-live-sync-not-a-one-off-file">Een doorlopende sync, geen eenmalig bestand</a></li>
-        <li><a href="#limits">Beperkingen</a></li>
+        <li><a href="#een-bestand-downloaden-gegevens-overzetten-of-doorlopend-versturen">Een bestand downloaden, gegevens overzetten of doorlopend versturen</a></li>
+        <li><a href="#waarom-het-via-health-connect-gaat">Waarom het via Health Connect gaat</a></li>
+        <li><a href="#wat-je-nodig-hebt">Wat je nodig hebt</a></li>
+        <li><a href="#samsung-health-naar-een-webhook-sturen">Samsung Health naar een webhook sturen</a></li>
+        <li><a href="#wat-je-krijgt">Wat je krijgt</a></li>
+        <li><a href="#wat-samsung-voor-zichzelf-houdt">Wat Samsung voor zichzelf houdt</a></li>
+        <li><a href="#een-doorlopende-sync-geen-eenmalig-bestand">Een doorlopende sync, geen eenmalig bestand</a></li>
+        <li><a href="#beperkingen">Beperkingen</a></li>
         <li><a href="#faq">Veelgestelde vragen</a></li>
       </ol>
     </nav>
     <article class="prose">
-<h2 id="why-it-goes-through-health-connect">Waarom het via Health Connect gaat</h2>
+<h2 id="een-bestand-downloaden-gegevens-overzetten-of-doorlopend-versturen">Een bestand downloaden, gegevens overzetten of doorlopend versturen</h2>
+
+<p>Wie Samsung Health gegevens wil exporteren, bedoelt meestal een van deze drie dingen.</p>
+
+<ul>
+  <li><strong>Eén keer een bestand.</strong> Dat kan Samsung Health zelf: onder <strong>Instellingen</strong> &gt; <strong>Persoonlijke gegevens downloaden</strong> zet het je gegevens als CSV-bestanden in de opslag van je telefoon. Het is een momentopname die je elke keer zelf opnieuw start.</li>
+  <li><strong>Gegevens overzetten naar een nieuwe telefoon.</strong> Daar heb je geen export voor nodig. Log op beide telefoons in Samsung Health in met hetzelfde Samsung-account en zet de synchronisatie met dat account aan, dan haalt de nieuwe telefoon je gegevens daar op.</li>
+  <li><strong>Doorlopend naar je eigen server.</strong> Daar gaat deze pagina over. Elke sync stuurt de nieuwe data als JSON naar je database of script, zonder dat je er iets voor hoeft te doen.</li>
+</ul>
+
+<h2 id="waarom-het-via-health-connect-gaat">Waarom het via Health Connect gaat</h2>
 
 <p>Samsung Health heeft geen cloud-API waar je op kunt aansluiten, en de eigen data-SDK van Samsung staat alleen open voor <a href="https://developer.samsung.com/health/data/guide/app-verification.html">geregistreerde partners</a>. Samsung Health synchroniseert wel met Health Connect op de telefoon, in beide richtingen. Health Connect heeft ook geen web-API, dus een app op de telefoon leest de data en stuurt die door. Meer daarover in <a href="/nl/life-dashboard/health-data-api/">een web-API voor Health Connect of Apple Health</a>.</p>
 
-<h2 id="what-you-need">Wat je nodig hebt</h2>
+<h2 id="wat-je-nodig-hebt">Wat je nodig hebt</h2>
 
 <ul>
   <li>Een Android-telefoon met Android 9 of nieuwer, Health Connect en Samsung Health. Koppel je Galaxy Watch met Samsung Health voor de data van het horloge.</li>
@@ -262,7 +273,7 @@
   <li>Een server die een JSON-POST over HTTPS accepteert, met een limiet voor de body van minstens 10 MB. Voor onversleutelde HTTP op je eigen netwerk zet je <strong>Onversleutelde HTTP-webhooks toestaan</strong> aan onder <strong>Meer</strong> &gt; <strong>Geavanceerd</strong>.</li>
 </ul>
 
-<h2 id="send-samsung-health-to-a-webhook">Samsung Health naar een webhook sturen</h2>
+<h2 id="samsung-health-naar-een-webhook-sturen">Samsung Health naar een webhook sturen</h2>
 
 <ol>
   <li>Ga in Samsung Health naar <strong>Instellingen</strong> &gt; <strong>Health Connect</strong>, tik op <strong>Get started</strong>, kies de data en tik op <strong>Toestaan</strong>. Lezen en schrijven sta je apart toe.</li>
@@ -276,7 +287,7 @@
 
 <figure class="shot"><a class="shot-link" href="/life-dashboard/img/A6-webhook.webp?v=e06250fb" aria-label="Een webhookbestemming in de Android-app, met het HMAC-ondertekeningsgeheim en de headers, volledige grootte"><div class="phone"><img src="/life-dashboard/img/A6-webhook.webp?v=e06250fb" alt="Een webhookbestemming in de Android-app, met het HMAC-ondertekeningsgeheim en de headers" width="720" height="1600" loading="lazy"></div></a></figure>
 
-<h2 id="what-you-get">Wat je krijgt</h2>
+<h2 id="wat-je-krijgt">Wat je krijgt</h2>
 
 <p>Van de lijst van Samsung met wat het met Health Connect synchroniseert, zijn dit de types die de app doorgeeft:</p>
 
@@ -317,11 +328,11 @@
 
 <p>Sla records op met <code>uuid</code> als sleutel, want die blijft gelijk als een record opnieuw wordt verstuurd, en gebruik <code>daily_totals</code> voor stappen, afstand en calorieën, zodat een wandeling die telefoon en horloge allebei hebben geteld één keer telt. De <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook.md">payload-referentie</a> documenteert elk veld.</p>
 
-<h2 id="what-samsung-keeps-to-itself">Wat Samsung voor zichzelf houdt</h2>
+<h2 id="wat-samsung-voor-zichzelf-houdt">Wat Samsung voor zichzelf houdt</h2>
 
 <p>Niet in de lijst van Samsung, stand oktober 2026: stress, ecg, Energy Score, hartslagvariabiliteit, huidtemperatuur, ademhalingsfrequentie, hartslag in rust en cyclus bijhouden. Wat Samsung Health deelt kan met elke versie veranderen, dus kijk op je eigen telefoon in Health Connect bij de app-machtigingen van Samsung Health.</p>
 
-<h2 id="a-live-sync-not-a-one-off-file">Een doorlopende sync, geen eenmalig bestand</h2>
+<h2 id="een-doorlopende-sync-geen-eenmalig-bestand">Een doorlopende sync, geen eenmalig bestand</h2>
 
 <p>Dit is geen CSV met alles wat Samsung Health ooit heeft opgeslagen. De eerste sync stuurt de laatste 7 dagen, en elke sync daarna stuurt wat nieuw of gewijzigd is, standaard elke 60 minuten of op vaste tijden. Een backfill gaat zo ver terug als Health Connect data heeft. Je ontvanger bepaalt het formaat: rijen in Postgres, een CSV-bestand of iets anders.</p>
 
@@ -331,7 +342,7 @@
 
 <figure class="shot"><a class="shot-link" href="/life-dashboard/img/A7-logs.webp?v=28cbd5f4" aria-label="Het tabblad Logs van de Android-app, met een regel per verzending, volledige grootte"><div class="phone"><img src="/life-dashboard/img/A7-logs.webp?v=28cbd5f4" alt="Het tabblad Logs van de Android-app, met een regel per verzending" width="720" height="1600" loading="lazy"></div></a></figure>
 
-<h2 id="limits">Beperkingen</h2>
+<h2 id="beperkingen">Beperkingen</h2>
 
 <ul>
   <li>Data van het horloge komt in Health Connect nadat ze op de telefoon is aangekomen: wanneer het horloge opnieuw verbinding maakt, of wanneer je het startscherm van Samsung Health opent of omlaag trekt. Samsung houdt continue hartslag een tijdje vast om de batterij te sparen.</li>

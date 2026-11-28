@@ -1,18 +1,30 @@
 <!--
 slug: slimme-weegschaal-samsung-health
-title: Slimme weegschaal naar Samsung Health via Home Assistant
+title: Slimme weegschaal koppelen aan Samsung Health via Home Assistant
 description: Xiaomi, Renpho, Eufy of Withings: kan Home Assistant je weegschaal uitlezen, dan komen gewicht en vetpercentage via Health Connect in Samsung Health terecht.
 primary query: slimme weegschaal samsung health
-secondary queries: slimme weegschaal home assistant, home assistant gewicht naar health connect, home assistant weegschaal samsung health, home assistant bloeddruk health connect, xiaomi weegschaal samsung health, renpho home assistant health connect, home assistant gewicht naar google health
-updated: 2026-11-20
+secondary queries: weegschaal koppelen aan samsung health, weegschaal samsung health, gewicht invoeren samsung health, slimme weegschaal home assistant, home assistant gewicht naar health connect, home assistant weegschaal samsung health, home assistant bloeddruk health connect, xiaomi weegschaal samsung health, renpho home assistant health connect, home assistant gewicht naar google health
+updated: 2026-11-28
 published: 2026-10-06
 -->
 
-<h1>Hoe krijg ik de metingen van mijn slimme weegschaal uit Home Assistant in Samsung Health?</h1>
+<h1>Hoe koppel ik een weegschaal aan Samsung Health als die alleen met Home Assistant praat?</h1>
 
 <p class="signpost">Wil je juist de Samsung Health-data van je horloge in Home Assistant? Zie <a href="../samsung-health-home-assistant/">Samsung Health en Galaxy Watch in Home Assistant</a>.</p>
 
 <p>Wijs de entiteiten van de weegschaal toe in de Life Dashboard-integratie en zet <strong>Ontvangen</strong> aan in Life Dashboard voor Android, de open-source app die je ermee koppelt. Bij de volgende sync geeft de integratie elke nieuwe meting door aan de app, en de app schrijft die naar Health Connect met het tijdstip waarop er gemeten is. Samsung Health en Google Health lezen gewicht en lichaamsvet uit Health Connect. Zo komen het gewicht en het vetpercentage van een weegschaal die alleen met Home Assistant praat toch in die apps terecht. Hetzelfde werkt voor een bloeddrukmeter, al bepaalt een app zelf of hij die meting toont.</p>
+
+<h2>Welke weegschaal werkt met Samsung Health?</h2>
+
+<p>Samsung Health leest gewicht en lichaamsvet uit Health Connect. Het merk van je weegschaal maakt daarom niet uit. Het gaat erom dat de metingen in Health Connect terechtkomen, en dat kan op twee manieren. De derde is zelf intypen.</p>
+
+<ul>
+  <li><strong>De app van de fabrikant schrijft naar Health Connect.</strong> Withings, Zepp en Mi Fitness doen dat. Zoek in de instellingen van die app naar Health Connect en sta toe dat hij gewicht schrijft. Dan heb je deze gids niet nodig.</li>
+  <li><strong>De weegschaal praat alleen met Home Assistant.</strong> Of zijn app kent Health Connect niet, of je wilt die app helemaal niet gebruiken. Dan schrijft Life Dashboard de metingen naar Health Connect, zoals hieronder staat.</li>
+  <li><strong>Je gewicht met de hand invoeren in Samsung Health.</strong> Dat doe je op de tegel voor gewicht en lichaamssamenstelling, en zonder slimme weegschaal is het de enige manier. Met een weegschaal in Home Assistant hoef je niets meer over te typen.</li>
+</ul>
+
+<p>Bij de eerste twee manieren moet Samsung Health uit Health Connect mogen lezen. Dat sta je toe in Samsung Health onder <strong>Instellingen</strong> &gt; <strong>Health Connect</strong>.</p>
 
 <h2>Wat je nodig hebt</h2>
 

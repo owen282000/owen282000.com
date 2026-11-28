@@ -1,18 +1,20 @@
 <!--
 slug: balanca-inteligente-samsung-health
-title: Balança inteligente no Samsung Health via Home Assistant
-description: Xiaomi, Renpho, Eufy ou Withings: se o Home Assistant lê a sua balança, peso e gordura corporal chegam ao Samsung Health e ao Google Health pelo Health Connect.
-primary query: balança inteligente samsung health
-secondary queries: balança inteligente home assistant, home assistant peso health connect, home assistant balança samsung health, home assistant pressão arterial health connect, balança xiaomi samsung health, renpho home assistant health connect, home assistant peso google health
-updated: 2026-11-20
+title: Balança Samsung Health: conecte a sua pelo Home Assistant
+description: Qual balança de bioimpedância funciona com o Samsung Health? Se o Home Assistant lê a sua Xiaomi, Renpho, Eufy ou Withings, o peso chega pelo Health Connect.
+primary query: balança samsung health
+secondary queries: balança samsung, balança bioimpedância samsung health, balança inteligente samsung health, balança compatível com samsung health, balança inteligente home assistant, home assistant peso health connect, home assistant balança samsung health, home assistant pressão arterial health connect, balança xiaomi samsung health, renpho home assistant health connect, home assistant peso google health
+updated: 2026-11-28
 published: 2026-10-06
 -->
 
-<h1>Como levar as medições de uma balança inteligente do Home Assistant para o Samsung Health?</h1>
+<h1>Como conectar uma balança inteligente ao Samsung Health pelo Home Assistant?</h1>
 
 <p class="signpost">Quer o contrário, os dados do Samsung Health do seu relógio no Home Assistant? Veja <a href="../samsung-health-home-assistant/">Samsung Health e Galaxy Watch no Home Assistant</a>.</p>
 
-<p>Mapeie as entidades da balança na integração Life Dashboard e ative <strong>Receber</strong> no Life Dashboard para Android, o app de código aberto que pareia com ela. Na sincronização seguinte, a integração entrega cada medição nova ao app, e o app a grava no Conexão Saúde (Health Connect) com o horário em que ela foi feita. O Samsung Health e o Google Health leem peso e gordura corporal do Conexão Saúde, então o peso e a gordura corporal de uma balança que só conversa com o Home Assistant vão parar nesses apps. O mesmo vale para um medidor de pressão arterial, mas se um app mostra essa medição depende do app.</p>
+<p>O Samsung Health lê peso e gordura corporal do Conexão Saúde (Health Connect). Por isso serve qualquer balança inteligente ou de bioimpedância cujas medições cheguem lá: uma cujo app grava no Conexão Saúde, ou uma que o Home Assistant lê, que é o caso deste guia.</p>
+
+<p>Mapeie as entidades da balança na integração Life Dashboard e ative <strong>Receber</strong> no Life Dashboard para Android, o app de código aberto que pareia com ela. Na sincronização seguinte, a integração entrega cada medição nova ao app, e o app a grava no Conexão Saúde com o horário em que ela foi feita. O Samsung Health e o Google Health leem peso e gordura corporal do Conexão Saúde, então o peso e a gordura corporal de uma balança que só conversa com o Home Assistant vão parar nesses apps. O mesmo vale para um medidor de pressão arterial, mas se um app mostra essa medição depende do app.</p>
 
 <h2>O que você precisa</h2>
 
@@ -88,6 +90,10 @@ published: 2026-10-06
 
 <section class="faq">
   <h2>FAQ</h2>
+  <details>
+    <summary>Qual balança é compatível com o Samsung Health?</summary>
+    <p>O Samsung Health busca peso e gordura corporal no Conexão Saúde, então serve qualquer balança cujas medições cheguem lá. O app da Withings grava no Conexão Saúde por conta própria. Uma balança de bioimpedância que o Home Assistant lê por Bluetooth, como Xiaomi, Renpho, Eufy ou Yunmai, chega com este guia sem depender do app do fabricante.</p>
+  </details>
   <details>
     <summary>Por que o meu peso aparece duas vezes no Samsung Health?</summary>
     <p>O app da própria balança, como o Zepp, o Mi Fitness ou o Withings, também grava no Conexão Saúde. Desative o tipo em <strong>Receber</strong>, ou impeça o outro app de gravar o peso nas configurações dele.</p>

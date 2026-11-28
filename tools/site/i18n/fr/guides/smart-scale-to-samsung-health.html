@@ -1,18 +1,20 @@
 <!--
-title: Balance connectée vers Samsung Health via Home Assistant
-description: Xiaomi, Renpho, Eufy ou Withings : si Home Assistant lit votre balance, le poids et la masse grasse arrivent dans Samsung Health et Google Health via Santé Connect.
+title: Balance connectée Samsung Health : la vôtre via Home Assistant
+description: Quelle balance connectée fonctionne avec Samsung Health ? Si Home Assistant lit votre Xiaomi, Renpho, Eufy ou Withings, le poids y arrive via Santé Connect.
 primary query: balance connectée samsung health
-secondary queries: balance connectée home assistant, home assistant poids vers santé connect, home assistant balance samsung health, home assistant tension artérielle santé connect, balance xiaomi samsung health, renpho home assistant health connect, home assistant vers google health poids
+secondary queries: balance samsung health, balance compatible samsung health, pèse-personne connecté samsung health, balance connectée home assistant, home assistant poids vers santé connect, home assistant balance samsung health, home assistant tension artérielle santé connect, balance xiaomi samsung health, renpho home assistant health connect, home assistant vers google health poids
 slug: balance-connectee-samsung-health
-updated: 2026-11-20
+updated: 2026-11-28
 published: 2026-10-06
 -->
 
-<h1>Comment envoyer les mesures d’une balance connectée de Home Assistant vers Samsung Health&nbsp;?</h1>
+<h1>Comment relier une balance connectée à Samsung Health avec Home Assistant&nbsp;?</h1>
 
 <p class="signpost">Vous voulez plutôt les données Samsung Health de votre montre dans Home Assistant&nbsp;? Voir <a href="../samsung-health-home-assistant/">Samsung Health et Galaxy Watch dans Home Assistant</a>.</p>
 
-<p>Associez les entités de la balance dans l’intégration Life Dashboard et activez <strong>Recevoir</strong> dans Life Dashboard pour Android, l’application open source qui s’y associe. À la synchronisation suivante, l’intégration transmet chaque nouvelle mesure à l’application, et celle-ci l’écrit dans Health Connect (Santé Connect en français) avec l’heure à laquelle elle a été prise. Samsung Health et Google Health lisent le poids et la masse grasse dans Santé Connect&nbsp;: le poids et la masse grasse d’une balance qui ne communique qu’avec Home Assistant se retrouvent donc dans ces applications. Cela vaut aussi pour un tensiomètre, mais l’affichage de cette mesure dépend de chaque application.</p>
+<p>Samsung Health lit le poids et la masse grasse dans Health Connect (Santé Connect en français). Toute balance dont les mesures y arrivent convient donc&nbsp;: une balance dont l’application écrit dans Santé Connect, ou une balance que Home Assistant lit, ce qui est le cas de ce guide.</p>
+
+<p>Associez les entités de la balance dans l’intégration Life Dashboard et activez <strong>Recevoir</strong> dans Life Dashboard pour Android, l’application open source qui s’y associe. À la synchronisation suivante, l’intégration transmet chaque nouvelle mesure à l’application, et celle-ci l’écrit dans Santé Connect avec l’heure à laquelle elle a été prise. Samsung Health et Google Health lisent le poids et la masse grasse dans Santé Connect&nbsp;: le poids et la masse grasse d’une balance qui ne communique qu’avec Home Assistant se retrouvent donc dans ces applications. Cela vaut aussi pour un tensiomètre, mais l’affichage de cette mesure dépend de chaque application.</p>
 
 <h2>Ce qu’il vous faut</h2>
 
@@ -88,6 +90,10 @@ published: 2026-10-06
 
 <section class="faq">
   <h2>FAQ</h2>
+  <details>
+    <summary>Quelle balance est compatible avec Samsung Health&nbsp;?</summary>
+    <p>Samsung Health va chercher le poids et la masse grasse dans Santé Connect&nbsp;: toute balance dont les mesures y arrivent convient. L’application Withings écrit elle-même dans Santé Connect. Une balance que Home Assistant lit en Bluetooth, comme une Xiaomi, Renpho, Eufy ou Yunmai, y arrive avec ce guide sans dépendre de l’application du fabricant.</p>
+  </details>
   <details>
     <summary>Pourquoi mon poids apparaît-il deux fois dans Samsung Health&nbsp;?</summary>
     <p>L’application de la balance, comme Zepp, Mi Fitness ou Withings, écrit elle aussi dans Santé Connect. Désactivez le type sous <strong>Recevoir</strong>, ou empêchez l’autre application d’écrire le poids dans ses propres réglages.</p>
