@@ -1,21 +1,21 @@
 <!--
-title: Health Connect to Home Assistant: sensors and history | Life Dashboard
-description: Steps, sleep, heart rate and weight from Samsung Health, Garmin, Fitbit or Oura as Home Assistant sensors, each day on its own date, paired by QR code.
+title: Health Connect in Home Assistant: setup and what each watch shares | Life Dashboard
+description: Health Connect in Home Assistant, step by step: sensors for steps, sleep and heart rate, all your history on the right dates, and what each watch app shares.
 primary query: health connect home assistant
 secondary queries: garmin home assistant health connect, oura home assistant, withings home assistant, home assistant steps sensor, home assistant sleep sensor, home assistant heart rate sensor, health connect home assistant integration
-updated: 2026-11-20
+updated: 2026-11-28
 published: 2026-10-06
 -->
 
 <h1>How do I get Health Connect data into Home Assistant?</h1>
 
-<p>Install the Life Dashboard integration in Home Assistant and Life Dashboard for Android, an open-source app, on your phone, then pair the two with a QR code. Your watch's data then arrives as sensors, and every day is kept in long-term statistics.</p>
+<p>To get Health Connect data into Home Assistant, install the Life Dashboard integration there and Life Dashboard for Android, an open-source app, on your phone, then pair the two with a QR code. Your watch's data then arrives as sensors, and every day is kept in long-term statistics.</p>
 
 <p>It works with anything that writes to Health Connect: Samsung Health, Garmin Connect, Google Health (Fitbit and Pixel Watch), Oura, Withings and more. A backfill adds all your history, as far back as the phone has data. Both parts are MIT licensed, nothing runs on a Life Dashboard server, and Home Assistant never needs your Samsung, Garmin or Google login.</p>
 
 <p class="flow-line"><span>Watch</span><span>Its app, such as Samsung Health</span><span>Health Connect</span><span>Life Dashboard app</span><span>Home Assistant</span></p>
 
-<h2>What you need</h2>
+<h2>What you need for Health Connect in Home Assistant</h2>
 
 <ul>
   <li>Android 9 or newer. Health Connect is part of Android 14 and later; on Android 9 through 13 it comes from Google Play.</li>
@@ -111,6 +111,10 @@ published: 2026-10-06
 
 <section class="faq">
   <h2>FAQ</h2>
+  <details>
+    <summary>Is there an official Health Connect Home Assistant integration?</summary>
+    <p>Not as an integration of its own. Home Assistant's companion app for Android has 36 Health Connect sensors, each with the latest value or today's total. Life Dashboard is a separate open-source integration from the Marketplace, with an app on the phone that also sends your older data, each day on its own date.</p>
+  </details>
   <details>
     <summary>Does this need a cloud account?</summary>
     <p>No. The phone posts straight to your Home Assistant, and there is no Life Dashboard server. Home Assistant Cloud is optional, for syncing away from home; its relay then carries the payloads.</p>
