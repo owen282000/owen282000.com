@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smarte Waage mit Samsung Health verbinden über Home Assistant</title>
-<meta name="description" content="Xiaomi, Renpho, Eufy oder Withings: Kann Home Assistant deine Waage lesen, kommen Gewicht und Körperfett über Health Connect in Samsung Health und Google Health.">
+<meta name="description" content="Xiaomi, Renpho, Eufy oder Withings: Liest Home Assistant deine Körperfettwaage, kommt das Gewicht über Health Connect in Samsung Health und Google Health.">
 <link rel="canonical" href="https://owen282000.com/de/life-dashboard/smarte-waage-samsung-health/">
 <link rel="alternate" hreflang="en" href="https://owen282000.com/life-dashboard/smart-scale-to-samsung-health/">
 <link rel="alternate" hreflang="nl" href="https://owen282000.com/nl/life-dashboard/slimme-weegschaal-samsung-health/">
@@ -30,16 +30,16 @@
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:site_name" content="Life Dashboard">
-<meta property="og:title" content="Wie bekomme ich die Messwerte einer smarten Waage aus Home Assistant in Samsung Health?">
-<meta property="og:description" content="Xiaomi, Renpho, Eufy oder Withings: Kann Home Assistant deine Waage lesen, kommen Gewicht und Körperfett über Health Connect in Samsung Health und Google Health.">
+<meta property="og:title" content="Wie kann ich eine Waage mit Samsung Health verbinden, die nur mit Home Assistant spricht?">
+<meta property="og:description" content="Xiaomi, Renpho, Eufy oder Withings: Liest Home Assistant deine Körperfettwaage, kommt das Gewicht über Health Connect in Samsung Health und Google Health.">
 <meta property="og:url" content="https://owen282000.com/de/life-dashboard/smarte-waage-samsung-health/">
 <meta property="og:image" content="https://owen282000.com/life-dashboard/img/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Life Dashboard: deine Gesundheitsdaten, dein Server. Keine Cloud.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wie bekomme ich die Messwerte einer smarten Waage aus Home Assistant in Samsung Health?">
-<meta name="twitter:description" content="Xiaomi, Renpho, Eufy oder Withings: Kann Home Assistant deine Waage lesen, kommen Gewicht und Körperfett über Health Connect in Samsung Health und Google Health.">
+<meta name="twitter:title" content="Wie kann ich eine Waage mit Samsung Health verbinden, die nur mit Home Assistant spricht?">
+<meta name="twitter:description" content="Xiaomi, Renpho, Eufy oder Withings: Liest Home Assistant deine Körperfettwaage, kommt das Gewicht über Health Connect in Samsung Health und Google Health.">
 <meta name="twitter:image" content="https://owen282000.com/life-dashboard/img/social.png">
 <meta name="twitter:image:alt" content="Life Dashboard: deine Gesundheitsdaten, dein Server. Keine Cloud.">
 <script type="application/ld+json">
@@ -49,8 +49,8 @@
     {
       "@type": "TechArticle",
       "@id": "https://owen282000.com/de/life-dashboard/smarte-waage-samsung-health/#article",
-      "headline": "Wie bekomme ich die Messwerte einer smarten Waage aus Home Assistant in Samsung Health?",
-      "description": "Xiaomi, Renpho, Eufy oder Withings: Kann Home Assistant deine Waage lesen, kommen Gewicht und Körperfett über Health Connect in Samsung Health und Google Health.",
+      "headline": "Wie kann ich eine Waage mit Samsung Health verbinden, die nur mit Home Assistant spricht?",
+      "description": "Xiaomi, Renpho, Eufy oder Withings: Liest Home Assistant deine Körperfettwaage, kommt das Gewicht über Health Connect in Samsung Health und Google Health.",
       "url": "https://owen282000.com/de/life-dashboard/smarte-waage-samsung-health/",
       "mainEntityOfPage": "https://owen282000.com/de/life-dashboard/smarte-waage-samsung-health/",
       "inLanguage": "de",
@@ -73,9 +73,9 @@
         }
       ],
       "datePublished": "2026-10-06",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-11-28",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
-      "timeRequired": "PT4M",
+      "timeRequired": "PT5M",
       "isPartOf": {
         "@id": "https://owen282000.com/life-dashboard/#website"
       }
@@ -237,13 +237,13 @@
   <header class="guide-head">
     <div class="wrap">
       <nav class="crumbs" aria-label="Brotkrumen-Navigation"><a href="/de/life-dashboard/">Life Dashboard</a><span aria-hidden="true">/</span><a href="/de/life-dashboard/guides/">Anleitungen</a><span aria-hidden="true">/</span><span aria-current="page">Smarte Waage mit Samsung Health verbinden</span></nav>
-      <h1>Wie bekomme ich die Messwerte einer smarten Waage aus Home Assistant in Samsung Health?</h1>
+      <h1>Wie kann ich eine Waage mit Samsung Health verbinden, die nur mit Home Assistant spricht?</h1>
       <div class="guide-intro">
 <p class="signpost">Du willst stattdessen die Samsung-Health-Daten deiner Uhr in Home Assistant? Siehe <a href="/de/life-dashboard/samsung-health-home-assistant/">Samsung Health und Galaxy Watch in Home Assistant</a>.</p>
 
 <p>Ordne die Entitäten der Waage in der Life-Dashboard-Integration zu und schalte <strong>Empfangen</strong> in Life Dashboard für Android ein, der Open-Source-App, die mit ihr gekoppelt wird. Bei der nächsten Synchronisierung übergibt die Integration jeden neuen Messwert an die App, und die App schreibt ihn mit dem Zeitpunkt der Messung in Health Connect. Samsung Health und Google Health lesen Gewicht und Körperfett aus Health Connect. Gewicht und Körperfett einer Waage, die nur mit Home Assistant spricht, landen so in diesen Apps. Dasselbe geht mit einem Blutdruckmessgerät, wobei jede App selbst entscheidet, ob sie diesen Messwert anzeigt.</p>
       </div>
-      <p class="guide-meta"><span>Von <a href="/de/">Owen Vogelaar</a>, der Life Dashboard entwickelt</span> <span><time datetime="2026-11-20">Aktualisiert am 20. November 2026</time></span> <span>4 Min. Lesezeit</span></p>
+      <p class="guide-meta"><span>Von <a href="/de/">Owen Vogelaar</a>, der Life Dashboard entwickelt</span> <span><time datetime="2026-11-28">Aktualisiert am 28. November 2026</time></span> <span>5 Min. Lesezeit</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://play.google.com/store/apps/details?id=com.owen282000.lifedashboard&amp;referrer=utm_source%3Dsite-de-guide-smart-scale-to-samsung-health%26utm_medium%3Dwebsite"><img class="badge-img" src="/life-dashboard/img/badges/google-play.png?v=a13294f3" alt="Jetzt bei Google Play" width="564" height="168" loading="lazy"></a></div><p>4,99&nbsp;€ einmalig bei Google Play, ohne Abo.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=owen282000&amp;repository=life-dashboard-ha&amp;category=integration">Im Marketplace öffnen</a></p>
     </div>
@@ -252,17 +252,30 @@
     <nav class="toc" aria-labelledby="toc-title">
       <h2 id="toc-title">Auf dieser Seite</h2>
       <ol>
-        <li><a href="#what-you-need">Was du brauchst</a></li>
-        <li><a href="#set-it-up">So richtest du es ein</a></li>
-        <li><a href="#what-it-writes">Was geschrieben wird</a></li>
-        <li><a href="#how-readings-are-handled">Wie mit Messwerten umgegangen wird</a></li>
-        <li><a href="#what-samsung-health-and-google-health-show">Was Samsung Health und Google Health anzeigen</a></li>
-        <li><a href="#older-measurements">Ältere Messwerte</a></li>
+        <li><a href="#welche-waage-funktioniert-mit-samsung-health">Welche Waage funktioniert mit Samsung Health?</a></li>
+        <li><a href="#was-du-brauchst">Was du brauchst</a></li>
+        <li><a href="#so-richtest-du-es-ein">So richtest du es ein</a></li>
+        <li><a href="#was-geschrieben-wird">Was geschrieben wird</a></li>
+        <li><a href="#wie-mit-messwerten-umgegangen-wird">Wie mit Messwerten umgegangen wird</a></li>
+        <li><a href="#was-samsung-health-und-google-health-anzeigen">Was Samsung Health und Google Health anzeigen</a></li>
+        <li><a href="#aeltere-messwerte">Ältere Messwerte</a></li>
         <li><a href="#faq">Häufige Fragen</a></li>
       </ol>
     </nav>
     <article class="prose">
-<h2 id="what-you-need">Was du brauchst</h2>
+<h2 id="welche-waage-funktioniert-mit-samsung-health">Welche Waage funktioniert mit Samsung Health?</h2>
+
+<p>Samsung Health liest Gewicht und Körperfett aus Health Connect. Auf die Marke der Personenwaage oder Körperfettwaage kommt es deshalb nicht an. Entscheidend ist, dass ihre Werte in Health Connect landen, und dafür gibt es zwei Wege. Der dritte ist das Eintippen.</p>
+
+<ul>
+  <li><strong>Die App des Herstellers schreibt in Health Connect.</strong> Withings, Zepp und Mi Fitness tun das. Suche in den Einstellungen der App nach Health Connect und erlaube ihr, das Gewicht zu schreiben. Dann brauchst du diese Anleitung nicht.</li>
+  <li><strong>Die Waage spricht nur mit Home Assistant.</strong> Oder ihre App kennt Health Connect nicht, oder du willst die App gar nicht benutzen. Dann schreibt Life Dashboard die Messwerte in Health Connect, wie unten beschrieben.</li>
+  <li><strong>Gewicht in Samsung Health von Hand eingeben.</strong> Das geht auf der Kachel für Gewicht und Körperzusammensetzung und ist ohne smarte Waage der einzige Weg. Mit einer Waage in Home Assistant sparst du dir das Eintippen.</li>
+</ul>
+
+<p>Bei den ersten beiden Wegen muss Samsung Health aus Health Connect lesen dürfen. Das erlaubst du in Samsung Health unter <strong>Einstellungen</strong> &gt; <strong>Health Connect</strong>.</p>
+
+<h2 id="was-du-brauchst">Was du brauchst</h2>
 
 <ul>
   <li>Ein Android-Telefon mit Health Connect und der Life-Dashboard-App, gekoppelt mit der <a href="/de/life-dashboard/home-assistant/">Life-Dashboard-Integration</a> 0.7.0 oder neuer. Die <a href="/de/life-dashboard/home-assistant-gesundheitsdaten/">Anleitung Gesundheitsdaten in Home Assistant</a> beschreibt das Koppeln. Die iPhone-App empfängt keine Messwerte, und über MQTT lassen sie sich nicht übertragen.</li>
@@ -273,7 +286,7 @@
 
 <p>Eine Waage, die nur mit der Cloud ihres Herstellers synchronisiert, etwa die Xiaomi S400 EU in Xiaomi Home, oder eine Waage in Zepp Life, Mi Fitness, My TANITA oder Picooc, erreicht Home Assistant über <a href="https://github.com/AlexxIT/SmartScaleConnect">SmartScaleConnect</a>. Es meldet sich mit deinem Konto bei dieser Cloud an und sendet jede neue Wägung an einen Webhook in Home Assistant, wo eine Automation daraus die Sensoren macht, die du unten zuordnest.</p>
 
-<h2 id="set-it-up">So richtest du es ein</h2>
+<h2 id="so-richtest-du-es-ein">So richtest du es ein</h2>
 
 <ol>
   <li>Öffne in Home Assistant Einstellungen &gt; Geräte &amp; Dienste &gt; Life Dashboard und wähle für das Telefon <strong>Konfigurieren</strong>. Wähle eine Entität pro Typ. Jeder Typ hat ein optionales Feld <strong>Messzeitpunkt</strong> für einen Zeitstempel-Sensor, der festhält, wann gewogen wurde.</li>
@@ -284,7 +297,7 @@
 
 <figure class="shot"><a class="shot-link" href="/life-dashboard/img/A5-receive.webp?v=2d830834" aria-label="Die Seite „Empfangen“ in der Android-App, in voller Größe"><div class="phone"><img src="/life-dashboard/img/A5-receive.webp?v=2d830834" alt="Die Seite „Empfangen“ in der Android-App" width="720" height="1600" loading="lazy"></div></a></figure>
 
-<h2 id="what-it-writes">Was geschrieben wird</h2>
+<h2 id="was-geschrieben-wird">Was geschrieben wird</h2>
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="Was geschrieben wird"><table>
   <thead>
@@ -303,7 +316,7 @@
 
 <p>Einheiten werden umgerechnet, Pfund und Stone funktionieren also. Für BMI, Muskelmasse, viszerales Fett und Stoffwechselalter hat Health Connect keinen Datensatz, sie bleiben in Home Assistant. Die meisten Waagen geben das Körperwasser in Prozent an; das Rezept hat ein Template, das daraus Kilogramm macht.</p>
 
-<h2 id="how-readings-are-handled">Wie mit Messwerten umgegangen wird</h2>
+<h2 id="wie-mit-messwerten-umgegangen-wird">Wie mit Messwerten umgegangen wird</h2>
 
 <ul>
   <li><strong>Die Zeit ist die Zeit der Wägung.</strong> Wiegst du dich um 07:00 und die Synchronisierung läuft um 09:00, steht in Health Connect 07:00.</li>
@@ -313,7 +326,7 @@
   <li><strong>Eine Warnung vor Dubletten.</strong> Schreibt die eigene App der Waage denselben Typ schon in Health Connect, warnt dich die App beim Einschalten. Behalte eine Quelle, sonst landet jede Wägung doppelt.</li>
 </ul>
 
-<h2 id="what-samsung-health-and-google-health-show">Was Samsung Health und Google Health anzeigen</h2>
+<h2 id="was-samsung-health-und-google-health-anzeigen">Was Samsung Health und Google Health anzeigen</h2>
 
 <p>Die App kann nur zusagen, dass ein Messwert Health Connect erreicht. Der Rest liegt bei der jeweiligen App.</p>
 
@@ -330,7 +343,7 @@
 
 <p>Ein Messwert mit <strong>Geschrieben</strong> auf dem Tab <strong>Logs</strong> liegt in Health Connect, aufgeführt unter seinem Typ mit Life Dashboard als Quelle.</p>
 
-<h2 id="older-measurements">Ältere Messwerte</h2>
+<h2 id="aeltere-messwerte">Ältere Messwerte</h2>
 
 <p>Messwerte, die älter als 30 Tage sind, werden abgelehnt, solange <strong>Ältere Messwerte annehmen</strong> in der App nicht eingeschaltet ist. Der Button <strong>Verlauf an Telefon senden</strong> der Integration stellt bis zu 30 Tage bereit, so weit zurück, wie der Recorder von Home Assistant Zustände aufbewahrt (standardmäßig 10 Tage). Die Aktion <code>life_dashboard.queue_history</code> reicht bis zu 90 Tage zurück. Ein Messwert, den das Telefon abgelehnt hat, wird nicht noch einmal angeboten. Schalte <strong>Ältere Messwerte annehmen</strong> also ein, bevor du den Verlauf sendest.</p>
 

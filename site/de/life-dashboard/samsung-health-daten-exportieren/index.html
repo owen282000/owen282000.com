@@ -30,7 +30,7 @@
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:site_name" content="Life Dashboard">
-<meta property="og:title" content="Wie exportiere ich Samsung-Health-Daten auf meinen eigenen Server?">
+<meta property="og:title" content="Wie kann ich meine Samsung Health Daten exportieren und an den eigenen Server senden?">
 <meta property="og:description" content="Daten aus Samsung Health und von der Galaxy Watch über Health Connect auf den eigenen Server exportieren: als signiertes JSON, bei jeder Synchronisierung.">
 <meta property="og:url" content="https://owen282000.com/de/life-dashboard/samsung-health-daten-exportieren/">
 <meta property="og:image" content="https://owen282000.com/life-dashboard/img/social.png">
@@ -38,7 +38,7 @@
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Life Dashboard: deine Gesundheitsdaten, dein Server. Keine Cloud.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wie exportiere ich Samsung-Health-Daten auf meinen eigenen Server?">
+<meta name="twitter:title" content="Wie kann ich meine Samsung Health Daten exportieren und an den eigenen Server senden?">
 <meta name="twitter:description" content="Daten aus Samsung Health und von der Galaxy Watch über Health Connect auf den eigenen Server exportieren: als signiertes JSON, bei jeder Synchronisierung.">
 <meta name="twitter:image" content="https://owen282000.com/life-dashboard/img/social.png">
 <meta name="twitter:image:alt" content="Life Dashboard: deine Gesundheitsdaten, dein Server. Keine Cloud.">
@@ -49,7 +49,7 @@
     {
       "@type": "TechArticle",
       "@id": "https://owen282000.com/de/life-dashboard/samsung-health-daten-exportieren/#article",
-      "headline": "Wie exportiere ich Samsung-Health-Daten auf meinen eigenen Server?",
+      "headline": "Wie kann ich meine Samsung Health Daten exportieren und an den eigenen Server senden?",
       "description": "Daten aus Samsung Health und von der Galaxy Watch über Health Connect auf den eigenen Server exportieren: als signiertes JSON, bei jeder Synchronisierung.",
       "url": "https://owen282000.com/de/life-dashboard/samsung-health-daten-exportieren/",
       "mainEntityOfPage": "https://owen282000.com/de/life-dashboard/samsung-health-daten-exportieren/",
@@ -68,7 +68,7 @@
         }
       ],
       "datePublished": "2026-10-06",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-11-28",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
       "timeRequired": "PT5M",
       "isPartOf": {
@@ -224,13 +224,13 @@
   <header class="guide-head">
     <div class="wrap">
       <nav class="crumbs" aria-label="Brotkrumen-Navigation"><a href="/de/life-dashboard/">Life Dashboard</a><span aria-hidden="true">/</span><a href="/de/life-dashboard/guides/">Anleitungen</a><span aria-hidden="true">/</span><span aria-current="page">Samsung-Health-Daten auf den eigenen Server exportieren</span></nav>
-      <h1>Wie exportiere ich Samsung-Health-Daten auf meinen eigenen Server?</h1>
+      <h1>Wie kann ich meine Samsung Health Daten exportieren und an den eigenen Server senden?</h1>
       <div class="guide-intro">
 <p>Schalte die Synchronisierung von Samsung Health mit Health Connect ein und lass dann Life Dashboard für Android, eine Open-Source-App, die Daten als JSON an eine URL deiner Wahl senden. Jede Synchronisierung sendet die neuen Datensätze aus Samsung Health und von der Galaxy Watch an deine Datenbank, deinen n8n-Workflow oder dein Skript, und ein Backfill, also das Nachtragen deines Verlaufs, sendet alles, was in Health Connect liegt.</p>
 
 <p class="flow-line"><span>Galaxy Watch</span><span>Samsung Health</span><span>Health Connect</span><span>Life-Dashboard-App</span><span>Dein Server</span></p>
       </div>
-      <p class="guide-meta"><span>Von <a href="/de/">Owen Vogelaar</a>, der Life Dashboard entwickelt</span> <span><time datetime="2026-11-20">Aktualisiert am 20. November 2026</time></span> <span>5 Min. Lesezeit</span></p>
+      <p class="guide-meta"><span>Von <a href="/de/">Owen Vogelaar</a>, der Life Dashboard entwickelt</span> <span><time datetime="2026-11-28">Aktualisiert am 28. November 2026</time></span> <span>5 Min. Lesezeit</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://play.google.com/store/apps/details?id=com.owen282000.lifedashboard&amp;referrer=utm_source%3Dsite-de-guide-samsung-health-export%26utm_medium%3Dwebsite"><img class="badge-img" src="/life-dashboard/img/badges/google-play.png?v=a13294f3" alt="Jetzt bei Google Play" width="564" height="168" loading="lazy"></a></div><p>4,99&nbsp;€ einmalig bei Google Play, ohne Abo.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="/de/life-dashboard/android/#get">Android-App holen</a></p>
     </div>
@@ -239,22 +239,33 @@
     <nav class="toc" aria-labelledby="toc-title">
       <h2 id="toc-title">Auf dieser Seite</h2>
       <ol>
-        <li><a href="#why-it-goes-through-health-connect">Warum es über Health Connect läuft</a></li>
-        <li><a href="#what-you-need">Was du brauchst</a></li>
-        <li><a href="#send-samsung-health-to-a-webhook">Samsung Health an einen Webhook senden</a></li>
-        <li><a href="#what-you-get">Was du bekommst</a></li>
-        <li><a href="#what-samsung-keeps-to-itself">Was Samsung für sich behält</a></li>
-        <li><a href="#a-live-sync-not-a-one-off-file">Eine laufende Synchronisierung, keine einmalige Datei</a></li>
-        <li><a href="#limits">Grenzen</a></li>
+        <li><a href="#datei-herunterladen-daten-uebertragen-oder-laufend-senden">Datei herunterladen, Daten übertragen oder laufend senden</a></li>
+        <li><a href="#warum-es-ueber-health-connect-laeuft">Warum es über Health Connect läuft</a></li>
+        <li><a href="#was-du-brauchst">Was du brauchst</a></li>
+        <li><a href="#samsung-health-an-einen-webhook-senden">Samsung Health an einen Webhook senden</a></li>
+        <li><a href="#was-du-bekommst">Was du bekommst</a></li>
+        <li><a href="#was-samsung-fuer-sich-behaelt">Was Samsung für sich behält</a></li>
+        <li><a href="#eine-laufende-synchronisierung-keine-einmalige-datei">Eine laufende Synchronisierung, keine einmalige Datei</a></li>
+        <li><a href="#grenzen">Grenzen</a></li>
         <li><a href="#faq">Häufige Fragen</a></li>
       </ol>
     </nav>
     <article class="prose">
-<h2 id="why-it-goes-through-health-connect">Warum es über Health Connect läuft</h2>
+<h2 id="datei-herunterladen-daten-uebertragen-oder-laufend-senden">Datei herunterladen, Daten übertragen oder laufend senden</h2>
+
+<p>Wer Samsung Health Daten exportieren will, meint meist eines von drei Dingen.</p>
+
+<ul>
+  <li><strong>Einmal eine Datei.</strong> Das kann Samsung Health selbst: Unter <strong>Einstellungen</strong> &gt; <strong>Persönliche Daten herunterladen</strong> legt es deine Daten als CSV-Dateien im Speicher des Telefons ab. Das ist eine Momentaufnahme, die du jedes Mal von Hand neu anstößt.</li>
+  <li><strong>Samsung Health Daten auf ein neues Telefon übertragen.</strong> Dafür brauchst du keinen Export. Melde dich auf beiden Telefonen in Samsung Health mit demselben Samsung-Konto an und schalte die Synchronisierung mit dem Konto ein, dann holt das neue Telefon deine Daten von dort.</li>
+  <li><strong>Laufend auf den eigenen Server.</strong> Darum geht es auf dieser Seite. Jede Synchronisierung sendet die neuen Daten als JSON an deine Datenbank oder dein Skript, ohne dass du etwas anstoßen musst.</li>
+</ul>
+
+<h2 id="warum-es-ueber-health-connect-laeuft">Warum es über Health Connect läuft</h2>
 
 <p>Samsung Health hat keine Cloud-API, an die du dich anbinden kannst, und Samsungs eigenes Data SDK steht nur <a href="https://developer.samsung.com/health/data/guide/app-verification.html">registrierten Partnern</a> offen. Samsung Health synchronisiert aber mit Health Connect auf dem Telefon, in beide Richtungen. Auch Health Connect hat keine Web-API, also liest eine App auf dem Telefon die Daten und schickt sie weiter. Mehr dazu in <a href="/de/life-dashboard/health-data-api/">Eine Web-API für Health Connect oder Apple Health</a>.</p>
 
-<h2 id="what-you-need">Was du brauchst</h2>
+<h2 id="was-du-brauchst">Was du brauchst</h2>
 
 <ul>
   <li>Ein Android-Telefon mit Android 9 oder neuer, Health Connect und Samsung Health. Für die Daten deiner Galaxy Watch koppelst du sie mit Samsung Health.</li>
@@ -262,7 +273,7 @@
   <li>Einen Server, der einen JSON-POST über HTTPS annimmt, mit einem Limit von mindestens 10 MB pro Anfrage. Für einfaches HTTP im eigenen Netz schaltest du unter <strong>Mehr</strong> &gt; <strong>Erweitert</strong> die Option <strong>Einfache HTTP-Webhooks erlauben</strong> ein.</li>
 </ul>
 
-<h2 id="send-samsung-health-to-a-webhook">Samsung Health an einen Webhook senden</h2>
+<h2 id="samsung-health-an-einen-webhook-senden">Samsung Health an einen Webhook senden</h2>
 
 <ol>
   <li>Geh in Samsung Health zu <strong>Einstellungen</strong> &gt; <strong>Health Connect</strong>, starte die Einrichtung, wähle die Daten aus und erlaube den Zugriff. Lesen und Schreiben werden getrennt erlaubt.</li>
@@ -276,7 +287,7 @@
 
 <figure class="shot"><a class="shot-link" href="/life-dashboard/img/A6-webhook.webp?v=e06250fb" aria-label="Ein Webhook-Ziel in der Android-App mit seinem HMAC-Signaturschlüssel und seinen Headern, in voller Größe"><div class="phone"><img src="/life-dashboard/img/A6-webhook.webp?v=e06250fb" alt="Ein Webhook-Ziel in der Android-App mit seinem HMAC-Signaturschlüssel und seinen Headern" width="720" height="1600" loading="lazy"></div></a></figure>
 
-<h2 id="what-you-get">Was du bekommst</h2>
+<h2 id="was-du-bekommst">Was du bekommst</h2>
 
 <p>Aus Samsungs Liste dessen, was es mit Health Connect synchronisiert, gibt die App diese Typen weiter:</p>
 
@@ -317,11 +328,11 @@
 
 <p>Speichere Datensätze mit ihrer <code>uuid</code> als Schlüssel, sie bleibt gleich, wenn ein Datensatz noch einmal gesendet wird. Nimm <code>daily_totals</code> für Schritte, Distanz und Kalorien, damit ein Spaziergang, den Telefon und Uhr gezählt haben, einmal zählt. Die <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook.md">Payload-Referenz</a> dokumentiert jedes Feld.</p>
 
-<h2 id="what-samsung-keeps-to-itself">Was Samsung für sich behält</h2>
+<h2 id="was-samsung-fuer-sich-behaelt">Was Samsung für sich behält</h2>
 
 <p>Nicht auf Samsungs Liste, Stand Oktober 2026: Stress, EKG, Energiewert, Herzfrequenzvariabilität, Hauttemperatur, Atemfrequenz, Ruheherzfrequenz und Zyklusprotokoll. Was Samsung Health teilt, kann sich mit jeder Version ändern. Sieh also auf deinem eigenen Telefon nach, in den App-Berechtigungen von Health Connect für Samsung Health.</p>
 
-<h2 id="a-live-sync-not-a-one-off-file">Eine laufende Synchronisierung, keine einmalige Datei</h2>
+<h2 id="eine-laufende-synchronisierung-keine-einmalige-datei">Eine laufende Synchronisierung, keine einmalige Datei</h2>
 
 <p>Das ist keine CSV-Datei mit allem, was Samsung Health je gespeichert hat. Die erste Synchronisierung sendet die letzten 7 Tage, und jede weitere sendet, was neu ist oder sich geändert hat, standardmäßig alle 60 Minuten oder zu festen Zeiten. Ein Backfill reicht so weit zurück, wie Health Connect Daten hat. Das Format bestimmt dein Empfänger: Zeilen in Postgres, eine CSV-Datei oder etwas ganz anderes.</p>
 
@@ -331,7 +342,7 @@
 
 <figure class="shot"><a class="shot-link" href="/life-dashboard/img/A7-logs.webp?v=28cbd5f4" aria-label="Der Tab „Logs“ der Android-App mit einer Zeile pro Sendung, in voller Größe"><div class="phone"><img src="/life-dashboard/img/A7-logs.webp?v=28cbd5f4" alt="Der Tab „Logs“ der Android-App mit einer Zeile pro Sendung" width="720" height="1600" loading="lazy"></div></a></figure>
 
-<h2 id="limits">Grenzen</h2>
+<h2 id="grenzen">Grenzen</h2>
 
 <ul>
   <li>Daten der Uhr erreichen Health Connect, nachdem sie das Telefon erreicht haben: wenn sich die Uhr wieder verbindet oder wenn du die Startseite von Samsung Health öffnest oder nach unten ziehst. Die laufende Herzfrequenz hält Samsung eine Weile zurück, um Akku zu sparen.</li>
