@@ -3,16 +3,26 @@ slug: samsung-health-daten-exportieren
 title: Samsung Health Daten exportieren, als JSON | Life Dashboard
 description: Daten aus Samsung Health und von der Galaxy Watch über Health Connect auf den eigenen Server exportieren: als signiertes JSON, bei jeder Synchronisierung.
 primary query: samsung health daten exportieren
-secondary queries: samsung health export, samsung health api, galaxy watch daten exportieren, samsung health datenbank, samsung health json, samsung health postgres, samsung health webhook, galaxy watch api
-updated: 2026-11-20
+secondary queries: samsung health daten übertragen, samsung health export, samsung health api, galaxy watch daten exportieren, samsung health datenbank, samsung health json, samsung health postgres, samsung health webhook, galaxy watch api
+updated: 2026-11-28
 published: 2026-10-06
 -->
 
-<h1>Wie exportiere ich Samsung-Health-Daten auf meinen eigenen Server?</h1>
+<h1>Wie kann ich meine Samsung Health Daten exportieren und an den eigenen Server senden?</h1>
 
 <p>Schalte die Synchronisierung von Samsung Health mit Health Connect ein und lass dann Life Dashboard für Android, eine Open-Source-App, die Daten als JSON an eine URL deiner Wahl senden. Jede Synchronisierung sendet die neuen Datensätze aus Samsung Health und von der Galaxy Watch an deine Datenbank, deinen n8n-Workflow oder dein Skript, und ein Backfill, also das Nachtragen deines Verlaufs, sendet alles, was in Health Connect liegt.</p>
 
 <p class="flow-line"><span>Galaxy Watch</span><span>Samsung Health</span><span>Health Connect</span><span>Life-Dashboard-App</span><span>Dein Server</span></p>
+
+<h2>Datei herunterladen, Daten übertragen oder laufend senden</h2>
+
+<p>Wer Samsung Health Daten exportieren will, meint meist eines von drei Dingen.</p>
+
+<ul>
+  <li><strong>Einmal eine Datei.</strong> Das kann Samsung Health selbst: Unter <strong>Einstellungen</strong> &gt; <strong>Persönliche Daten herunterladen</strong> legt es deine Daten als CSV-Dateien im Speicher des Telefons ab. Das ist eine Momentaufnahme, die du jedes Mal von Hand neu anstößt.</li>
+  <li><strong>Samsung Health Daten auf ein neues Telefon übertragen.</strong> Dafür brauchst du keinen Export. Melde dich auf beiden Telefonen in Samsung Health mit demselben Samsung-Konto an und schalte die Synchronisierung mit dem Konto ein, dann holt das neue Telefon deine Daten von dort.</li>
+  <li><strong>Laufend auf den eigenen Server.</strong> Darum geht es auf dieser Seite. Jede Synchronisierung sendet die neuen Daten als JSON an deine Datenbank oder dein Skript, ohne dass du etwas anstoßen musst.</li>
+</ul>
 
 <h2>Warum es über Health Connect läuft</h2>
 

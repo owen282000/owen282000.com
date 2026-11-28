@@ -1,18 +1,30 @@
 <!--
 slug: smarte-waage-samsung-health
 title: Smarte Waage mit Samsung Health verbinden über Home Assistant
-description: Xiaomi, Renpho, Eufy oder Withings: Kann Home Assistant deine Waage lesen, kommen Gewicht und Körperfett über Health Connect in Samsung Health und Google Health.
+description: Xiaomi, Renpho, Eufy oder Withings: Liest Home Assistant deine Körperfettwaage, kommt das Gewicht über Health Connect in Samsung Health und Google Health.
 primary query: waage mit samsung health verbinden
-secondary queries: smarte waage samsung health, körperfettwaage samsung health, smarte waage home assistant, home assistant gewicht health connect, home assistant waage samsung health, home assistant blutdruck health connect, xiaomi waage samsung health, renpho home assistant health connect
-updated: 2026-11-20
+secondary queries: smarte waage samsung health, körperfettwaage samsung health, samsung health waage, samsung personenwaage, samsung health gewicht eingeben, gewicht in samsung health, smarte waage home assistant, home assistant gewicht health connect, home assistant waage samsung health, home assistant blutdruck health connect, xiaomi waage samsung health, renpho home assistant health connect
+updated: 2026-11-28
 published: 2026-10-06
 -->
 
-<h1>Wie bekomme ich die Messwerte einer smarten Waage aus Home Assistant in Samsung Health?</h1>
+<h1>Wie kann ich eine Waage mit Samsung Health verbinden, die nur mit Home Assistant spricht?</h1>
 
 <p class="signpost">Du willst stattdessen die Samsung-Health-Daten deiner Uhr in Home Assistant? Siehe <a href="../samsung-health-home-assistant/">Samsung Health und Galaxy Watch in Home Assistant</a>.</p>
 
 <p>Ordne die Entitäten der Waage in der Life-Dashboard-Integration zu und schalte <strong>Empfangen</strong> in Life Dashboard für Android ein, der Open-Source-App, die mit ihr gekoppelt wird. Bei der nächsten Synchronisierung übergibt die Integration jeden neuen Messwert an die App, und die App schreibt ihn mit dem Zeitpunkt der Messung in Health Connect. Samsung Health und Google Health lesen Gewicht und Körperfett aus Health Connect. Gewicht und Körperfett einer Waage, die nur mit Home Assistant spricht, landen so in diesen Apps. Dasselbe geht mit einem Blutdruckmessgerät, wobei jede App selbst entscheidet, ob sie diesen Messwert anzeigt.</p>
+
+<h2>Welche Waage funktioniert mit Samsung Health?</h2>
+
+<p>Samsung Health liest Gewicht und Körperfett aus Health Connect. Auf die Marke der Personenwaage oder Körperfettwaage kommt es deshalb nicht an. Entscheidend ist, dass ihre Werte in Health Connect landen, und dafür gibt es zwei Wege. Der dritte ist das Eintippen.</p>
+
+<ul>
+  <li><strong>Die App des Herstellers schreibt in Health Connect.</strong> Withings, Zepp und Mi Fitness tun das. Suche in den Einstellungen der App nach Health Connect und erlaube ihr, das Gewicht zu schreiben. Dann brauchst du diese Anleitung nicht.</li>
+  <li><strong>Die Waage spricht nur mit Home Assistant.</strong> Oder ihre App kennt Health Connect nicht, oder du willst die App gar nicht benutzen. Dann schreibt Life Dashboard die Messwerte in Health Connect, wie unten beschrieben.</li>
+  <li><strong>Gewicht in Samsung Health von Hand eingeben.</strong> Das geht auf der Kachel für Gewicht und Körperzusammensetzung und ist ohne smarte Waage der einzige Weg. Mit einer Waage in Home Assistant sparst du dir das Eintippen.</li>
+</ul>
+
+<p>Bei den ersten beiden Wegen muss Samsung Health aus Health Connect lesen dürfen. Das erlaubst du in Samsung Health unter <strong>Einstellungen</strong> &gt; <strong>Health Connect</strong>.</p>
 
 <h2>Was du brauchst</h2>
 

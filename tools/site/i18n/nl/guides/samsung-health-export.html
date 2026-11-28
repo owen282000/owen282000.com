@@ -3,16 +3,26 @@ slug: samsung-health-gegevens-exporteren
 title: Samsung Health gegevens exporteren als JSON | Life Dashboard
 description: De Life Dashboard-app exporteert gegevens van Samsung Health en Galaxy Watch via Health Connect naar je eigen server, n8n-flow of script, als ondertekende JSON.
 primary query: samsung health gegevens exporteren
-secondary queries: samsung health exporteren, samsung health api, galaxy watch gegevens exporteren, samsung health naar database, samsung health json, samsung health postgres, samsung health webhook, galaxy watch api
-updated: 2026-11-20
+secondary queries: samsung health gegevens overzetten, samsung health exporteren, samsung health api, galaxy watch gegevens exporteren, samsung health naar database, samsung health json, samsung health postgres, samsung health webhook, galaxy watch api
+updated: 2026-11-28
 published: 2026-10-06
 -->
 
-<h1>Hoe exporteer ik mijn Samsung Health-gegevens naar mijn eigen server?</h1>
+<h1>Hoe kan ik mijn Samsung Health gegevens exporteren naar mijn eigen server?</h1>
 
 <p>Zet in Samsung Health de synchronisatie met Health Connect aan en laat daarna Life Dashboard voor Android, een open-source app, de data als JSON naar een URL sturen die je zelf kiest. Elke sync stuurt de nieuwe records van Samsung Health en je Galaxy Watch naar je database, n8n-flow of script, en een backfill, waarmee de app je oude data alsnog verstuurt, stuurt alles wat er in Health Connect staat.</p>
 
 <p class="flow-line"><span>Galaxy Watch</span><span>Samsung Health</span><span>Health Connect</span><span>Life Dashboard-app</span><span>Je server</span></p>
+
+<h2>Een bestand downloaden, gegevens overzetten of doorlopend versturen</h2>
+
+<p>Wie Samsung Health gegevens wil exporteren, bedoelt meestal een van deze drie dingen.</p>
+
+<ul>
+  <li><strong>Eén keer een bestand.</strong> Dat kan Samsung Health zelf: onder <strong>Instellingen</strong> &gt; <strong>Persoonlijke gegevens downloaden</strong> zet het je gegevens als CSV-bestanden in de opslag van je telefoon. Het is een momentopname die je elke keer zelf opnieuw start.</li>
+  <li><strong>Gegevens overzetten naar een nieuwe telefoon.</strong> Daar heb je geen export voor nodig. Log op beide telefoons in Samsung Health in met hetzelfde Samsung-account en zet de synchronisatie met dat account aan, dan haalt de nieuwe telefoon je gegevens daar op.</li>
+  <li><strong>Doorlopend naar je eigen server.</strong> Daar gaat deze pagina over. Elke sync stuurt de nieuwe data als JSON naar je database of script, zonder dat je er iets voor hoeft te doen.</li>
+</ul>
 
 <h2>Waarom het via Health Connect gaat</h2>
 
