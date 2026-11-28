@@ -1,16 +1,18 @@
 <!--
 slug: bascula-inteligente-samsung-health
-title: Báscula inteligente a Samsung Health con Home Assistant
-description: Xiaomi, Renpho, Eufy o Withings: si Home Assistant lee tu báscula, el peso y la grasa corporal llegan a Samsung Health y Google Health mediante Health Connect.
-primary query: báscula inteligente samsung health
-secondary queries: báscula inteligente home assistant, peso de home assistant a health connect, báscula home assistant samsung health, presión arterial home assistant health connect, báscula xiaomi samsung health, renpho home assistant health connect, peso de home assistant a google health
-updated: 2026-11-20
+title: Báscula Samsung Health: conecta la tuya con Home Assistant
+description: ¿Qué báscula inteligente funciona con Samsung Health? Si Home Assistant lee tu Xiaomi, Renpho, Eufy o Withings, peso y grasa corporal llegan por Health Connect.
+primary query: báscula samsung health
+secondary queries: báscula samsung, báscula inteligente samsung, báscula inteligente samsung health, báscula compatible con samsung health, báscula inteligente home assistant, peso de home assistant a health connect, báscula home assistant samsung health, presión arterial home assistant health connect, báscula xiaomi samsung health, renpho home assistant health connect, peso de home assistant a google health
+updated: 2026-11-28
 published: 2026-10-06
 -->
 
-<h1>¿Cómo llevo las mediciones de una báscula inteligente de Home Assistant a Samsung Health?</h1>
+<h1>¿Cómo conecto una báscula inteligente a Samsung Health con Home Assistant?</h1>
 
 <p class="signpost">¿Quieres al revés, los datos de Samsung Health de tu reloj en Home Assistant? Consulta <a href="../samsung-health-home-assistant/">Samsung Health y Galaxy Watch en Home Assistant</a>.</p>
+
+<p>Samsung Health lee el peso y la grasa corporal de Health Connect. Por eso sirve cualquier báscula cuyas mediciones acaben allí: una cuya app las escribe en Health Connect, o una que Home Assistant lee, que es el caso de esta guía.</p>
 
 <p>Asigna las entidades de la báscula en la integración Life Dashboard y activa <strong>Recibir</strong> en Life Dashboard para Android, la app de código abierto que se vincula con ella. En la siguiente sincronización, la integración entrega cada medición nueva a la app, y la app la escribe en Health Connect con la hora en que se midió. Samsung Health y Google Health leen el peso y la grasa corporal de Health Connect, así que el peso y la grasa corporal de una báscula que solo se comunica con Home Assistant acaban en esas apps. Lo mismo funciona con un tensiómetro, aunque que una app muestre esa medición depende de la app.</p>
 
@@ -88,6 +90,10 @@ published: 2026-10-06
 
 <section class="faq">
   <h2>FAQ</h2>
+  <details>
+    <summary>¿Qué báscula es compatible con Samsung Health?</summary>
+    <p>Samsung Health toma el peso y la grasa corporal de Health Connect, así que vale cualquier báscula cuyas mediciones lleguen allí. La app de Withings escribe en Health Connect por su cuenta. Una báscula que Home Assistant lee por Bluetooth, como una Xiaomi, Renpho, Eufy o Yunmai, llega con esta guía sin depender de la app del fabricante.</p>
+  </details>
   <details>
     <summary>¿Por qué mi peso aparece dos veces en Samsung Health?</summary>
     <p>La app propia de la báscula, como Zepp, Mi Fitness o Withings, también escribe en Health Connect. Desactiva el tipo en <strong>Recibir</strong>, o impide en la configuración de la otra app que escriba el peso.</p>
