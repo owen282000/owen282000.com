@@ -178,7 +178,7 @@
           "name": "En quoi diffère-t-elle des capteurs Apple Santé de l’application Companion de Home Assistant ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Gardez l’application Companion pour la présence et les notifications. Ses capteurs Apple Santé affichent le total du jour ou la mesure la plus récente, et leur historique commence le jour où vous les activez. Cette application envoie chaque enregistrement de 28 types, rattrape tout votre historique dans Home Assistant et envoie aussi vers MQTT ou un webhook."
+            "text": "Gardez l’application Companion pour la présence et les notifications. Ses capteurs Apple Santé affichent le total du jour ou la mesure la plus récente, et leur historique commence le jour où vous les activez. Cette application envoie chaque enregistrement de 38 types, rattrape tout votre historique dans Home Assistant et envoie aussi vers MQTT ou un webhook."
           }
         },
         {
@@ -327,7 +327,7 @@
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/fr/life-dashboard/">Life Dashboard</a><span aria-hidden="true">/</span><span aria-current="page">Application iPhone</span></nav>
       <h1>Apple Santé, envoyé de votre iPhone vers votre propre serveur</h1>
-      <p class="lead">Life Dashboard pour iPhone est une application open source (licence MIT) qui lit 28 types d’Apple Health (l’app Santé de l’iPhone) et les envoie vers Home Assistant, un broker MQTT ou votre propre webhook. Elle envoie le même payload que l’application Android : les deux téléphones peuvent donc partager un même serveur.</p>
+      <p class="lead">Life Dashboard pour iPhone est une application open source (licence MIT) qui lit 38 types d’Apple Health (l’app Santé de l’iPhone) et les envoie vers Home Assistant, un broker MQTT ou votre propre webhook. Elle envoie le même payload que l’application Android : les deux téléphones peuvent donc partager un même serveur.</p>
       <div class="badges"><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-fr-ios&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Télécharger dans l’App Store" width="120" height="40" loading="lazy"></a></div>
       <p class="fineprint">6,99 € en achat unique sur l’App Store, sans abonnement.</p>
       <p class="fineprint"><a class="nowrap" href="https://github.com/owen282000/life-dashboard-companion-app-ios#build-and-install">Compiler avec Xcode</a></p>
@@ -343,7 +343,7 @@
   <div class="wrap">
     <h2 class="sr-only">Ce qu’elle fait</h2>
     <div class="highlights">
-        <div class="hl-lead"><h3>28 types d’Apple Santé</h3><p>Pas, phases de sommeil, fréquence cardiaque, variabilité de la fréquence cardiaque, poids, tension artérielle, glycémie, VO2 max, entraînements, nutrition et suivi du cycle. Tous sont désactivés au départ.</p></div>
+        <div class="hl-lead"><h3>38 types d’Apple Santé</h3><p>Les anneaux d’activité avec leurs objectifs, pas, phases de sommeil, fréquence cardiaque, variabilité de la fréquence cardiaque, poids, tension artérielle, glycémie, VO2 max, entraînements, mesures de la marche, nutrition et suivi du cycle. Tous sont désactivés au départ, et les dix plus récents arrivent avec la version 1.15.0.</p></div>
         <ul class="hl-list"><li><h3>Chaque enregistrement, plus les totaux quotidiens</h3><p>Chaque enregistrement nomme l’application ou l’appareil qui l’a écrit. Les totaux quotidiens ne comptent qu’une fois une marche enregistrée par l’iPhone et la montre.</p></li><li><h3>Tout votre historique</h3><p>Un backfill, le rattrapage de l’historique, de 30 jours à 5 ans, ou de tout ce qu’Apple Santé contient. Un enregistrement que vous supprimez dans Apple Santé est signalé à votre serveur à la synchronisation suivante.</p></li><li><h3>Le même payload qu’Android</h3><p>Les clés, les unités et la signature de l’application Android : un seul Home Assistant ou un seul récepteur accepte les deux téléphones.</p></li><li><h3>Synchronisation en arrière-plan</h3><p>Un intervalle ou des heures fixes, avec des heures de silence. La plupart des synchronisations ont lieu au déverrouillage ; une automatisation Raccourcis vous donne une heure précise.</p></li><li><h3>Widget, Centre de contrôle, Siri</h3><p>Consultez la dernière synchronisation sur votre écran d’accueil, et synchronisez depuis celui-ci, depuis le Centre de contrôle sur iOS 18, ou avec Siri.</p></li></ul>
     </div>
   </div>
@@ -357,7 +357,7 @@
         <h2>Apple Santé dans Home Assistant, par QR&nbsp;code ou par MQTT</h2>
         <p>L’intégration Life Dashboard s’associe avec un seul QR code et conserve chaque jour dans les statistiques à long terme. Avec MQTT, Home Assistant Discovery crée les capteurs sans YAML, dès la première synchronisation.</p>
         <ul class="ticks">
-          <li>20 des 28 types sous forme de capteurs <span>Les pas, la distance et les calories du jour, et les dernières valeurs de fréquence cardiaque, de variabilité de la fréquence cardiaque, de sommeil, de poids, de tension artérielle, de glycémie et de VO2 max. L’intégration ajoute le dernier entraînement, les phases de sommeil et ce que vous avez mangé aujourd’hui.</span></li>
+          <li>30 des 38 types sous forme de capteurs <span>Les pas, la distance, les calories et les anneaux d’activité du jour, et les dernières valeurs de fréquence cardiaque, de variabilité de la fréquence cardiaque, de sommeil, de poids, de tension artérielle, de glycémie et de VO2 max. L’intégration ajoute le dernier entraînement, les phases de sommeil et ce que vous avez mangé aujourd’hui.</span></li>
           <li>Tout votre historique <span>Avec l’intégration, les jours rattrapés arrivent à leur propre date, aussi loin que remontent les données d’Apple Santé. Les entraînements et la pleine conscience comptent en heures par jour.</span></li>
           <li>Son propre appareil MQTT et son propre topic de base <span>lifedashboard-ios : un iPhone n’entre donc jamais en conflit avec un téléphone Android sur le même broker.</span></li>
         </ul>
@@ -448,7 +448,7 @@
       </details>
       <details>
         <summary>En quoi diffère-t-elle des capteurs Apple Santé de l’application Companion de Home Assistant ?</summary>
-        <p>Gardez l’application Companion pour la présence et les notifications. Ses capteurs Apple Santé affichent le total du jour ou la mesure la plus récente, et leur historique commence le jour où vous les activez. Cette application envoie chaque enregistrement de 28 types, rattrape tout votre historique dans Home Assistant et envoie aussi vers MQTT ou un webhook.</p>
+        <p>Gardez l’application Companion pour la présence et les notifications. Ses capteurs Apple Santé affichent le total du jour ou la mesure la plus récente, et leur historique commence le jour où vous les activez. Cette application envoie chaque enregistrement de 38 types, rattrape tout votre historique dans Home Assistant et envoie aussi vers MQTT ou un webhook.</p>
       </details>
       <details>
         <summary>Un iPhone et un téléphone Android peuvent-ils partager un même Home Assistant ?</summary>
@@ -484,7 +484,7 @@
       <li><a href="/fr/life-dashboard/apple-watch-home-assistant/"><b>L’Apple Watch dans Home Assistant</b><span>Fréquence cardiaque, VFC, phases de sommeil, entraînements et VO2 max de la montre, via Apple Santé.</span></a></li>
       <li><a href="/fr/life-dashboard/apple-health-webhook/"><b>Apple Santé vers un webhook</b><span>Du JSON signé depuis Apple Santé, automatiquement : le payload, les nouvelles tentatives, les suppressions et Raccourcis.</span></a></li>
       <li><a href="/fr/life-dashboard/apple-health-n8n/"><b>Apple Santé vers n8n</b><span>Le même nœud Webhook et la même vérification HMAC que pour Android, et ce qui change dans un payload d’iPhone.</span></a></li>
-      <li><a href="/fr/life-dashboard/apple-health-data-types/"><b>Les types de données d’Apple Santé, application par application</b><span>Les 28 types que lit l’application iPhone, avec les clés du payload, les unités et ce qui les écrit.</span></a></li>
+      <li><a href="/fr/life-dashboard/apple-health-data-types/"><b>Les types de données d’Apple Santé, application par application</b><span>Les 38 types que lit l’application iPhone, avec les clés du payload, les unités et ce qui les écrit.</span></a></li>
       <li><a href="/fr/life-dashboard/health-connect-webhook/"><b>Santé Connect vers un webhook</b><span>Le payload JSON, les signatures, les nouvelles tentatives et des récepteurs pour n8n et Node-RED.</span></a></li>
       <li><a href="/fr/life-dashboard/health-data-api/"><b>Une API web pour Santé Connect ou Apple Santé</b><span>Pourquoi aucun des deux n’en a, et comment amener quand même les données sur votre serveur.</span></a></li>
       <li><a href="/fr/life-dashboard/health-data-own-ai/"><b>Santé Connect et Apple Santé via MCP</b><span>Le serveur MCP en lecture seule de la stack laisse un modèle local ou Claude lire votre historique. Fonctionne aussi en Europe.</span></a></li>

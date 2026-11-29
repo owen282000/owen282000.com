@@ -132,7 +132,7 @@
         "operatingSystem": "Android 8.0 ou mais recente (dados de saúde: Android 9 ou mais recente com o Conexão Saúde)",
         "applicationSubCategory": "Automação residencial",
         "featureList": [
-          "Lê 34 tipos de dados do Conexão Saúde (Health Connect)",
+          "Lê 41 tipos de dados do Conexão Saúde (Health Connect)",
           "Tempo de tela por app",
           "Integração com o Home Assistant com pareamento por QR code e todo o seu histórico",
           "MQTT Discovery para o Home Assistant",
@@ -154,7 +154,7 @@
           "name": "Quais tipos do Conexão Saúde viram sensores no Home Assistant?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "27 dos 34 pela integração, 25 pelo MQTT. Mindfulness, atividade sexual e os cinco tipos de ciclo menstrual são eventos, não valores, então não ganham sensor; a integração conta o tempo de mindfulness por dia. Na integração, os treinos ganham um sensor de último treino e os minutos de hoje e de ontem, e a partir da versão 1.2.0 as suas refeições são somadas nas calorias, proteínas, carboidratos e gorduras que você comeu hoje. Um webhook seu recebe esses registros por inteiro."
+            "text": "33 dos 41 pela integração, a partir da versão 1.8.0, e 31 pelo MQTT. Mindfulness, atividade sexual, os cinco tipos de ciclo menstrual e os exercícios planejados são eventos, não valores, então não ganham sensor; a integração conta o tempo de mindfulness por dia. Na integração, os treinos ganham um sensor de último treino e os minutos de hoje e de ontem, e a partir da versão 1.2.0 as suas refeições são somadas nas calorias, proteínas, carboidratos e gorduras que você comeu hoje. Um webhook seu recebe esses registros por inteiro."
           }
         },
         {
@@ -370,7 +370,7 @@
   <div class="wrap">
     <h2 class="sr-only">O que faz</h2>
     <div class="highlights">
-        <div class="hl-lead"><h3>34 tipos do Conexão Saúde</h3><p>Passos, fases do sono, frequência cardíaca, VFC, peso, pressão arterial, glicose, treinos, nutrição e ciclo menstrual, cada um com a sua própria chave.</p></div>
+        <div class="hl-lead"><h3>41 tipos do Conexão Saúde</h3><p>Passos, andares subidos, fases do sono, frequência cardíaca, VFC, peso, pressão arterial, glicose, treinos com as calorias e a distância deles, potência no ciclismo, nutrição e ciclo menstrual, cada um com a sua própria chave.</p></div>
         <ul class="hl-list"><li><h3>Todos os registros, com a origem</h3><p>Cada registro sai com um ID estável e o app que o gravou. Os totais diários contam uma caminhada uma vez só.</p></li><li><h3>Todo o seu histórico</h3><p>Faça um backfill (o envio de todo o histórico de uma vez) de 30 dias até 5 anos, ou de tudo o que o Conexão Saúde tem. No Home Assistant, cada dia cai na sua própria data nas estatísticas de longo prazo.</p></li><li><h3>Tempo de tela por app</h3><p>Minutos em primeiro plano de cada app, com uma virada do dia que você escolhe e um filtro que deixa de fora do envio os apps que você indicar.</p></li><li><h3>Três saídas</h3><p>A integração Life Dashboard, o MQTT com Home Assistant Discovery ou qualquer webhook que aceite um POST em JSON. Vários ao mesmo tempo também funcionam, e as abas Saúde e Tempo de tela abrem mostrando se os seus dados chegam a cada um, com os números de hoje logo abaixo.</p></li><li><h3>Receber no Conexão Saúde</h3><p>As leituras de balança e de pressão arterial do Home Assistant vão para o Conexão Saúde, de onde o Samsung Health e o Google Health leem o peso.</p></li></ul>
     </div>
   </div>
@@ -384,7 +384,7 @@
         <h2>No Home Assistant, com ou sem broker</h2>
         <p>A integração Life Dashboard faz o pareamento com um único QR code e guarda cada dia nas estatísticas de longo prazo. O MQTT com Home Assistant Discovery serve para quem já roda um broker e só precisa dos valores atuais.</p>
         <ul class="ticks">
-          <li>Sensores para 27 dos 34 tipos <span>Os passos, a distância e as calorias de hoje, a última leitura de frequência cardíaca, sono, peso, pressão arterial, glicose e outros, o último treino e o que você comeu hoje. O MQTT recebe 25, sem o treino e a alimentação.</span></li>
+          <li>Sensores para 33 dos 41 tipos <span>Os passos, a distância e as calorias de hoje, a última leitura de frequência cardíaca, sono, peso, pressão arterial, glicose e outros, o último treino e o que você comeu hoje. O MQTT recebe 31, sem o treino e a alimentação.</span></li>
           <li>Tempo de tela total e por app <span>Os dois caminhos recebem os totais. O sensor por app vem com a integração.</span></li>
           <li>Dois celulares no mesmo broker <span>Dê a cada um um Nome do celular em Mais > Avançado, e cada um ganha o seu próprio dispositivo e os seus próprios tópicos.</span></li>
         </ul>
@@ -456,7 +456,7 @@
       <div class="faq">
       <details>
         <summary>Quais tipos do Conexão Saúde viram sensores no Home Assistant?</summary>
-        <p>27 dos 34 pela integração, 25 pelo MQTT. Mindfulness, atividade sexual e os cinco tipos de ciclo menstrual são eventos, não valores, então não ganham sensor; a integração conta o tempo de mindfulness por dia. Na integração, os treinos ganham um sensor de último treino e os minutos de hoje e de ontem, e a partir da versão 1.2.0 as suas refeições são somadas nas calorias, proteínas, carboidratos e gorduras que você comeu hoje. Um <a href="/pt-br/life-dashboard/health-connect-webhook/">webhook seu</a> recebe esses registros por inteiro.</p>
+        <p>33 dos 41 pela integração, a partir da versão 1.8.0, e 31 pelo MQTT. Mindfulness, atividade sexual, os cinco tipos de ciclo menstrual e os exercícios planejados são eventos, não valores, então não ganham sensor; a integração conta o tempo de mindfulness por dia. Na integração, os treinos ganham um sensor de último treino e os minutos de hoje e de ontem, e a partir da versão 1.2.0 as suas refeições são somadas nas calorias, proteínas, carboidratos e gorduras que você comeu hoje. Um <a href="/pt-br/life-dashboard/health-connect-webhook/">webhook seu</a> recebe esses registros por inteiro.</p>
       </details>
       <details>
         <summary>Ele consegue enviar para o Home Assistant e para um webhook ao mesmo tempo?</summary>

@@ -73,7 +73,7 @@
         }
       ],
       "datePublished": "2026-10-21",
-      "dateModified": "2026-11-04",
+      "dateModified": "2026-11-29",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
       "timeRequired": "PT10M",
       "isPartOf": {
@@ -247,13 +247,13 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/life-dashboard/">Life Dashboard</a><span aria-hidden="true">/</span><a href="/life-dashboard/guides/">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Apple Health to a webhook</span></nav>
       <h1>How do I send Apple Health data to a webhook automatically?</h1>
       <div class="guide-intro">
-<p>Install the Life Dashboard app on your iPhone, add your URL with <strong>Add destination</strong> on the <strong>Health</strong> tab, and pick the Apple Health types to send under <strong>What to send</strong>. From then on the app reads Apple Health in the background on the schedule you set and posts every new record to your URL as JSON: steps, sleep with stages, heart rate, HRV, weight, blood pressure, workouts and more, 28 types in all, each record with a stable <code>uuid</code> and the app or device that wrote it.</p>
+<p>Install the Life Dashboard app on your iPhone, add your URL with <strong>Add destination</strong> on the <strong>Health</strong> tab, and pick the Apple Health types to send under <strong>What to send</strong>. From then on the app reads Apple Health in the background on the schedule you set and posts every new record to your URL as JSON: steps, sleep with stages, heart rate, HRV, weight, blood pressure, workouts and more, 38 types in all, each record with a stable <code>uuid</code> and the app or device that wrote it.</p>
 
 <p>With a secret set, every request is signed with HMAC-SHA256 in an <code>X-Signature</code> header. A payload that can't be delivered waits in a queue on the iPhone, and a record you delete in Apple Health is named in the next payload. The payload is the Android app's, so one receiver takes an iPhone and an Android phone alike. The app is open source (MIT license) and costs €6.99 once on the App Store, with no subscription.</p>
 
 <p class="flow-line"><span>iPhone or Apple Watch</span><span>Apple Health</span><span>Life Dashboard app</span><span>Your URL</span></p>
       </div>
-      <p class="guide-meta"><span>By <a href="/">Owen Vogelaar</a>, who maintains Life Dashboard</span> <span><time datetime="2026-11-04">Updated November 4, 2026</time></span> <span>10 min read</span></p>
+      <p class="guide-meta"><span>By <a href="/">Owen Vogelaar</a>, who maintains Life Dashboard</span> <span><time datetime="2026-11-29">Updated November 29, 2026</time></span> <span>10 min read</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-guide-apple-health-webhook&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Download on the App Store" width="120" height="40" loading="lazy"></a></div><p>€6.99 once on the App Store, no subscription.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="/life-dashboard/ios/#get">Get the iPhone app</a></p>
     </div>
@@ -333,7 +333,7 @@
   <li><code>daily_totals</code> holds steps, distance and calories per local day, for today and the two days before, computed with Apple Health's own statistics. A walk recorded by both the iPhone and the Watch counts once there; adding up raw records counts it twice.</li>
 </ul>
 
-<p>The keys, fields and units are the Android app's. The Android app's <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook.md">payload reference</a> documents every type, and its <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook-schema.json">JSON Schema</a> covers both apps. <a href="/life-dashboard/apple-health-data-types/">Apple Health data types</a> lists what an iPhone sends, key by key.</p>
+<p>The keys, fields and units are the Android app's. The Android app's <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook.md">payload reference</a> documents every type, and its <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook-schema.json">JSON Schema</a> covers both apps. <a href="/life-dashboard/apple-health-data-types/">Apple Health data types</a> lists what an iPhone sends, key by key. From app 1.15.0 a workout in <code>exercise</code> also carries <code>kcal</code> and <code>meters</code>, Apple Health's own active energy and distance for it, while <strong>Active Calories</strong> and <strong>Distance</strong> are switched on.</p>
 
 <h2 id="check-the-signature">Check the signature</h2>
 
@@ -424,6 +424,7 @@ valid = hmac.compare_digest(expected.encode(), presented.encode())</code></pre>
   <li>Heart rate variability is SDNN, the measure Apple Health stores. Android sends RMSSD under the same key; they're not the same number.</li>
   <li>A workout's <code>type</code> is a name such as <code>running</code> or <code>hiit</code>; Android sends a number as a string.</li>
   <li>Sleep stages include <code>in_bed</code>, the time in bed around the stages, which only an iPhone sends.</li>
+  <li>Nine keys come from an iPhone only, such as <code>activity_rings</code> and <code>time_in_daylight</code>, and eleven Android keys never do.</li>
   <li>There's no screen time payload and no <code>_diagnostics</code> block.</li>
 </ul>
 

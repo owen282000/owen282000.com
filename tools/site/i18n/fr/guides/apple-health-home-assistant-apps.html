@@ -3,7 +3,7 @@ title: Apple Health et Home Assistant : 4 applications | Life Dashboard
 description: Quatre applications iPhone qui envoient Apple Health vers Home Assistant, comparées : prix, abonnement, capteurs, historique, entraînements et open source.
 primary query: application apple health home assistant
 secondary queries: meilleure application apple santé home assistant, healthsync vs health assistant link, alternative healthsync home assistant, alternative health assistant link, capteurs apple health application companion home assistant, apple health home assistant sans abonnement, historique apple santé home assistant
-updated: 2026-11-20
+updated: 2026-11-29
 published: 2026-11-20
 -->
 
@@ -70,7 +70,7 @@ published: 2026-11-20
 
 <ul>
   <li><strong>Prix.</strong> 6,99&nbsp;€ en achat unique (5,99&nbsp;$US) sur l’<a href="{{app_store_url}}">App Store</a>, sans abonnement et sans rien à acheter dans l’application. Il n’y a pas de version gratuite dans la boutique. La compiler à partir du code source ne coûte rien de plus si vous avez déjà une adhésion à l’Apple Developer Program.</li>
-  <li><strong>Ce qui arrive.</strong> L’application lit 28 types de données. 20 d’entre eux deviennent des capteurs, auxquels s’ajoutent les phases de sommeil de chaque nuit, trois capteurs d’entraînement et ce que vous avez mangé aujourd’hui. Le guide <a href="../apple-health-data-types/">Les types de données d’Apple Santé, application par application</a> les énumère tous.</li>
+  <li><strong>Ce qui arrive.</strong> L’application lit 38 types de données. 30 d’entre eux deviennent des capteurs, auxquels s’ajoutent les phases de sommeil de chaque nuit, trois capteurs d’entraînement et ce que vous avez mangé aujourd’hui. Le guide <a href="../apple-health-data-types/">Les types de données d’Apple Santé, application par application</a> les énumère tous.</li>
   <li><strong>Historique.</strong> <strong>Envoyer l’historique</strong> envoie de 30 jours à tout ce qu’Apple Santé contient. L’intégration le range dans les statistiques à long terme&nbsp;: une valeur par jour pour les pas, la distance, les calories et le sommeil, et une moyenne, un minimum et un maximum par heure pour les mesures comme la fréquence cardiaque et le poids, chacune à sa propre date.</li>
   <li><strong>Totaux quotidiens.</strong> Les pas, la distance et les calories viennent des statistiques d’Apple Santé&nbsp;: une marche enregistrée par l’iPhone et la montre n’est donc comptée qu’une fois. Chaque synchronisation envoie aujourd’hui et les deux jours précédents, et un jour est remplacé, pas complété.</li>
   <li><strong>Autres destinations.</strong> Les mêmes données peuvent aller vers un broker MQTT ou vers n’importe quelle URL qui accepte un POST JSON, à côté de Home Assistant ou sans lui.</li>
@@ -92,7 +92,7 @@ published: 2026-11-20
     <tr><td>Abonnement</td><td>Non</td><td>Non</td><td>Pour la synchronisation automatique</td><td>Non</td></tr>
     <tr><td>Ce qui est gratuit</td><td>Tout</td><td>La synchronisation manuelle de chaque mesure</td><td>La synchronisation manuelle</td><td>La compilation à partir du code source, avec une adhésion à l’Apple Developer Program</td></tr>
     <tr><td>Compte ou cloud de l’éditeur</td><td>Aucun</td><td>Aucun</td><td>Aucun</td><td>Aucun</td></tr>
-    <tr><td>Données Apple Santé</td><td>33 capteurs, dont quatre en bêta</td><td>27 mesures</td><td>Plus de 80 mesures</td><td>28 types, dont 20 en capteurs</td></tr>
+    <tr><td>Données Apple Santé</td><td>33 capteurs, dont quatre en bêta</td><td>27 mesures</td><td>Plus de 80 mesures</td><td>38 types, dont 30 en capteurs</td></tr>
     <tr><td>Entraînements</td><td>Absents de ses capteurs</td><td>Le dernier, et les dix plus récents</td><td>Oui</td><td>Le dernier, et les minutes d’aujourd’hui et d’hier</td></tr>
     <tr><td>Phases de sommeil</td><td>La nuit dernière, en minutes par phase</td><td>La nuit dernière, en minutes par phase en attributs</td><td>Totaux par phase et chronologie phase par phase</td><td>Chaque nuit dans les statistiques à long terme, et la dernière nuit avec sa chronologie</td></tr>
     <tr><td>Données plus anciennes</td><td>Aucun import décrit</td><td>Des mois ou des années, avec Sync History</td><td>Backfill de 14 jours au plus</td><td>Backfill de 30 jours à tout l’historique</td></tr>

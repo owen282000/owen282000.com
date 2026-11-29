@@ -3,7 +3,7 @@ title: Apple Health and Health Connect MCP server, self-hosted
 description: A read-only MCP server on your own machine: Claude or a local model reads the Apple Health and Health Connect history your phone sends, also in Europe.
 primary query: health data mcp
 secondary queries: health connect mcp server, health connect mcp, samsung health mcp, apple health mcp server, apple health mcp, apple watch mcp, apple health claude, apple health local llm, health connect claude, health connect chatgpt, claude health connect europe, chatgpt health europe, ask ai about my health data self hosted, health data local llm, home assistant mcp health, ollama health data, self-hosted health ai, claude desktop health data
-updated: 2026-11-09
+updated: 2026-11-29
 published: 2026-10-06
 -->
 
@@ -160,7 +160,7 @@ GRANT SELECT ON records, daily_totals TO llm_ro;</code></pre>
   <li>ha-mcp works with an administrator's access. Everyone who can talk to its conversation agent can ask about your health data, so give it its own agent, outside shared voice pipelines. A question asked by voice also goes through your speech engine, which with Home Assistant Cloud isn't local.</li>
   <li>Types you didn't switch on, or days the phone didn't sync, aren't there to read. Screen time history only comes from Android phones. The stack keeps series sent per time window apart, and only its heart rate views read them, so leave <strong>Data resolution</strong> on <strong>Every record</strong>, the default.</li>
   <li>Types your watch's app doesn't share with Health Connect aren't there either, and they decide which questions a model can answer. Samsung Health keeps HRV, resting heart rate and respiratory rate to itself, and Garmin Connect writes no HRV to Health Connect at all and keeps resting heart rate to itself.</li>
-  <li>On an iPhone, the app reads 28 Apple Health types. What's in them depends on what your watch, iPhone and other apps write to Apple Health, and anything outside those types, such as wrist temperature, stays on the iPhone.</li>
+  <li>On an iPhone, the app reads 38 Apple Health types. What's in them depends on what your watch, iPhone and other apps write to Apple Health, and anything outside those types, such as an ECG, stays on the iPhone.</li>
   <li>A model isn't a doctor. It can sum your steps correctly and still draw a wrong conclusion.</li>
 </ul>
 

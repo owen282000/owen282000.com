@@ -178,7 +178,7 @@
           "name": "How is it different from the Home Assistant companion app's Apple Health sensors?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Keep the companion app for presence and notifications. Its Apple Health sensors show today's total or the newest reading, and their history starts the day you switch them on. This app sends every record of 28 types, backfills all your history into Home Assistant, and also sends to MQTT or a webhook."
+            "text": "Keep the companion app for presence and notifications. Its Apple Health sensors show today's total or the newest reading, and their history starts the day you switch them on. This app sends every record of 38 types, backfills all your history into Home Assistant, and also sends to MQTT or a webhook."
           }
         },
         {
@@ -327,7 +327,7 @@
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/life-dashboard/">Life Dashboard</a><span aria-hidden="true">/</span><span aria-current="page">iPhone app</span></nav>
       <h1>Apple Health, sent from your iPhone to your own server</h1>
-      <p class="lead">Life Dashboard for iPhone is an open-source app (MIT license) that reads 28 Apple Health types and sends them to Home Assistant, an MQTT broker or your own webhook. It sends the same payload as the Android app, so both phones can share one server.</p>
+      <p class="lead">Life Dashboard for iPhone is an open-source app (MIT license) that reads 38 Apple Health types and sends them to Home Assistant, an MQTT broker or your own webhook. It sends the same payload as the Android app, so both phones can share one server.</p>
       <div class="badges"><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-ios&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Download on the App Store" width="120" height="40" loading="lazy"></a></div>
       <p class="fineprint">€6.99 once on the App Store, no subscription.</p>
       <p class="fineprint"><a class="nowrap" href="https://github.com/owen282000/life-dashboard-companion-app-ios#build-and-install">Build with Xcode</a></p>
@@ -343,7 +343,7 @@
   <div class="wrap">
     <h2 class="sr-only">What it does</h2>
     <div class="highlights">
-        <div class="hl-lead"><h3>28 Apple Health types</h3><p>Steps, sleep stages, heart rate, HRV, weight, blood pressure, glucose, VO2 max, workouts, nutrition and cycle tracking. Each starts off.</p></div>
+        <div class="hl-lead"><h3>38 Apple Health types</h3><p>The Activity rings with their goals, steps, sleep stages, heart rate, HRV, weight, blood pressure, glucose, VO2 max, workouts, walking metrics, nutrition and cycle tracking. Each starts off, and the ten newest come with version 1.15.0.</p></div>
         <ul class="hl-list"><li><h3>Every record, plus daily totals</h3><p>Each record names the app or device that wrote it. Daily totals count a walk recorded by iPhone and Watch once.</p></li><li><h3>All your history</h3><p>Backfill from 30 days up to 5 years, or everything Apple Health has. A record you delete in Apple Health is reported to your server at the next sync.</p></li><li><h3>Same payload as Android</h3><p>The Android app&#x27;s keys, units and signing, so one Home Assistant or one receiver takes both phones.</p></li><li><h3>Syncs in the background</h3><p>An interval or fixed times, with quiet hours. Most syncs come when you unlock the iPhone; a Shortcuts automation gives you an exact time.</p></li><li><h3>Widget, Control Center, Siri</h3><p>See the last sync on your home screen, and sync from there, from Control Center on iOS 18, or with Siri.</p></li></ul>
     </div>
   </div>
@@ -357,7 +357,7 @@
         <h2>Apple Health in Home Assistant, by QR&nbsp;code or over MQTT</h2>
         <p>The Life Dashboard integration pairs with one QR code and keeps every day in long-term statistics. Over MQTT, Home Assistant Discovery sets the sensors up without YAML, from the first sync on.</p>
         <ul class="ticks">
-          <li>20 of the 28 types as sensors <span>Today's steps, distance and calories, and the latest heart rate, HRV, sleep, weight, blood pressure, glucose and VO2 max. The integration adds the last workout, sleep stages and what you ate today.</span></li>
+          <li>30 of the 38 types as sensors <span>Today's steps, distance, calories and Activity rings, and the latest heart rate, HRV, sleep, weight, blood pressure, glucose and VO2 max. The integration adds the last workout, sleep stages and what you ate today.</span></li>
           <li>All your history <span>With the integration, backfilled days land on their own date, as far back as Apple Health has data. Workouts and mindfulness count as hours per day.</span></li>
           <li>Its own MQTT device and base topic <span>lifedashboard-ios, so an iPhone never collides with an Android phone on the same broker.</span></li>
         </ul>
@@ -448,7 +448,7 @@
       </details>
       <details>
         <summary>How is it different from the Home Assistant companion app&#x27;s Apple Health sensors?</summary>
-        <p>Keep the companion app for presence and notifications. Its Apple Health sensors show today's total or the newest reading, and their history starts the day you switch them on. This app sends every record of 28 types, backfills all your history into Home Assistant, and also sends to MQTT or a webhook.</p>
+        <p>Keep the companion app for presence and notifications. Its Apple Health sensors show today's total or the newest reading, and their history starts the day you switch them on. This app sends every record of 38 types, backfills all your history into Home Assistant, and also sends to MQTT or a webhook.</p>
       </details>
       <details>
         <summary>Can an iPhone and an Android phone share one Home Assistant?</summary>
@@ -484,7 +484,7 @@
       <li><a href="/life-dashboard/apple-watch-home-assistant/"><b>Apple Watch in Home Assistant</b><span>Heart rate, HRV, sleep stages, workouts and VO2 max from the watch, through Apple Health.</span></a></li>
       <li><a href="/life-dashboard/apple-health-webhook/"><b>Apple Health to a webhook</b><span>Signed JSON from Apple Health, automatically: the payload, retries, deletions and Shortcuts.</span></a></li>
       <li><a href="/life-dashboard/apple-health-n8n/"><b>Apple Health to n8n</b><span>The same Webhook node and HMAC check as for Android, and what differs in an iPhone payload.</span></a></li>
-      <li><a href="/life-dashboard/apple-health-data-types/"><b>Apple Health data types, app by app</b><span>All 28 types the iPhone app reads, with payload keys, units and what writes them.</span></a></li>
+      <li><a href="/life-dashboard/apple-health-data-types/"><b>Apple Health data types, app by app</b><span>All 38 types the iPhone app reads, with payload keys, units and what writes them.</span></a></li>
       <li><a href="/life-dashboard/health-connect-webhook/"><b>Health Connect to a webhook</b><span>The JSON payload, signatures, retries and receivers for n8n and Node-RED.</span></a></li>
       <li><a href="/life-dashboard/health-data-api/"><b>A web API for Health Connect or Apple Health</b><span>Why neither has one, and how to get the data onto your server anyway.</span></a></li>
       <li><a href="/life-dashboard/health-data-own-ai/"><b>Health Connect and Apple Health over MCP</b><span>The stack's read-only MCP server lets a local model or Claude read your history. Works in Europe too.</span></a></li>

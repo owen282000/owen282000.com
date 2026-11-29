@@ -45,11 +45,11 @@
       "bullets": [
         {
           "main": "Les totaux quotidiens",
-          "sub": "Pas, distance, calories actives et totales, d’après les chiffres dédoublonnés de Santé Connect ou de HealthKit."
+          "sub": "Pas, distance, calories actives et totales, d’après les chiffres dédoublonnés de Santé Connect ou de HealthKit. À partir de la version 1.8.0, aussi les étages gravis, sur Android le dénivelé positif et les poussées en fauteuil roulant, et sur un iPhone le temps à la lumière du jour et les trois anneaux d’activité avec leurs objectifs."
         },
         {
           "main": "Les dernières mesures",
-          "sub": "Fréquence cardiaque, fréquence cardiaque au repos, variabilité de la fréquence cardiaque, dernier sommeil, poids, tension artérielle, glycémie, SpO2, VO2 max, dernier entraînement et d’autres encore, avec measured_at et source."
+          "sub": "Fréquence cardiaque, fréquence cardiaque au repos, variabilité de la fréquence cardiaque, dernier sommeil, poids, tension artérielle, glycémie, SpO2, VO2 max, dernier entraînement et d’autres encore, avec measured_at et source. À partir de la version 1.8.0, aussi la puissance et la cadence depuis Android, et depuis un iPhone les mesures de la marche, la température du poignet pendant le sommeil et les troubles respiratoires."
         },
         {
           "main": "Ce que vous avez mangé aujourd’hui",
@@ -161,7 +161,7 @@
       "bullets": [
         {
           "main": "Aujourd’hui et hier",
-          "sub": "Le temps d’écran en heures, l’application la plus utilisée et, à partir de la version 1.2.0, chaque application du jour avec ses minutes."
+          "sub": "Le temps d’écran en heures, l’application la plus utilisée et, à partir de la version 1.2.0, chaque application du jour avec ses minutes. À partir de la version 1.7.0, avec l’application Android 1.35.0 ou plus récente, un capteur de chronologie contient aussi l’utilisation par quart d’heure, par application. La <a href=\"https://github.com/owen282000/life-dashboard-before-bed-card\">Before Bed Card</a>, à installer séparément, y lit les minutes exactes et les applications de votre dernière heure avant de dormir."
         },
         {
           "main": "Un capteur par application",
@@ -195,7 +195,7 @@
     },
     {
       "q": "Quelles données n’ont pas de capteur ?",
-      "a": "Sept des 34 types de Santé Connect : les séances de pleine conscience, l’activité sexuelle et les cinq types du suivi du cycle. Ce sont des événements, qu’une valeur unique ne peut pas représenter. Les repas pris un par un n’ont pas de capteur non plus, mais à partir de la version 1.2.0 les calories, les protéines, les glucides et les lipides consommés aujourd’hui en ont un. Les entraînements donnent un capteur du dernier entraînement et les minutes d’aujourd’hui et d’hier, et la pleine conscience compte en temps par jour, en heures, dans les statistiques. Pour les enregistrements bruts, ajoutez dans l’application un second webhook qui pointe vers <a href=\"../health-connect-webhook/\">votre propre backend</a>."
+      "a": "Huit des 41 types de Santé Connect : les séances de pleine conscience, l’activité sexuelle, les cinq types du suivi du cycle et les séances d’exercice planifiées. Ce sont des événements ou des plans, qu’une valeur unique ne peut pas représenter. Les repas pris un par un n’ont pas de capteur non plus, mais à partir de la version 1.2.0 les calories, les protéines, les glucides et les lipides consommés aujourd’hui en ont un. Les entraînements donnent un capteur du dernier entraînement et les minutes d’aujourd’hui et d’hier, et la pleine conscience compte en temps par jour, en heures, dans les statistiques. Pour les enregistrements bruts, ajoutez dans l’application un second webhook qui pointe vers <a href=\"../health-connect-webhook/\">votre propre backend</a>."
     },
     {
       "q": "Home Assistant peut-il envoyer une mesure de balance au téléphone ?",
@@ -239,7 +239,7 @@
       [
         "Santé Connect",
         "36 capteurs",
-        "34 types ; 27 deviennent des capteurs, et un webhook reçoit chaque enregistrement"
+        "41 types ; 33 deviennent des capteurs, et un webhook reçoit chaque enregistrement"
       ],
       [
         "Historique",

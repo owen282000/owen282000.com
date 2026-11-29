@@ -132,7 +132,7 @@
         "operatingSystem": "Android 8.0 ou plus récent (données de santé : Android 9 ou plus récent avec Santé Connect)",
         "applicationSubCategory": "Domotique",
         "featureList": [
-          "Lit 34 types de données de Santé Connect",
+          "Lit 41 types de données de Santé Connect",
           "Temps d’écran par application",
           "Intégration Home Assistant avec association par QR code et tout votre historique",
           "MQTT Discovery pour Home Assistant",
@@ -154,7 +154,7 @@
           "name": "Quels types de Santé Connect deviennent des capteurs dans Home Assistant ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "27 des 34 avec l’intégration, 25 avec MQTT. La pleine conscience, l’activité sexuelle et les cinq types du suivi du cycle sont des événements plutôt que des valeurs : ils n’ont donc pas de capteur ; l’intégration compte le temps de pleine conscience par jour. Dans l’intégration, les entraînements donnent un capteur du dernier entraînement et les minutes d’aujourd’hui et d’hier, et à partir de la version 1.2.0 vos repas s’additionnent pour donner les calories, les protéines, les glucides et les lipides consommés aujourd’hui. Un webhook à vous reçoit ces enregistrements en entier."
+            "text": "33 des 41 avec l’intégration, à partir de la version 1.8.0, et 31 avec MQTT. La pleine conscience, l’activité sexuelle, les cinq types du suivi du cycle et les séances d’exercice planifiées sont des événements plutôt que des valeurs : ils n’ont donc pas de capteur ; l’intégration compte le temps de pleine conscience par jour. Dans l’intégration, les entraînements donnent un capteur du dernier entraînement et les minutes d’aujourd’hui et d’hier, et à partir de la version 1.2.0 vos repas s’additionnent pour donner les calories, les protéines, les glucides et les lipides consommés aujourd’hui. Un webhook à vous reçoit ces enregistrements en entier."
           }
         },
         {
@@ -370,7 +370,7 @@
   <div class="wrap">
     <h2 class="sr-only">Ce qu’elle fait</h2>
     <div class="highlights">
-        <div class="hl-lead"><h3>34 types de Santé Connect</h3><p>Pas, phases de sommeil, fréquence cardiaque, variabilité de la fréquence cardiaque, poids, tension artérielle, glycémie, entraînements, nutrition et suivi du cycle, chacun avec son propre interrupteur.</p></div>
+        <div class="hl-lead"><h3>41 types de Santé Connect</h3><p>Pas, étages gravis, phases de sommeil, fréquence cardiaque, variabilité de la fréquence cardiaque, poids, tension artérielle, glycémie, entraînements avec leurs calories et leur distance, puissance à vélo, nutrition et suivi du cycle, chacun avec son propre interrupteur.</p></div>
         <ul class="hl-list"><li><h3>Chaque enregistrement, avec sa source</h3><p>Chaque enregistrement part avec un identifiant stable et le nom de l’application qui l’a écrit. Les totaux quotidiens ne comptent une marche qu’une fois.</p></li><li><h3>Tout votre historique</h3><p>Un backfill, le rattrapage de l’historique, de 30 jours à 5 ans, ou de tout ce que Santé Connect contient. Dans Home Assistant, chaque jour arrive à sa propre date dans les statistiques à long terme.</p></li><li><h3>Le temps d’écran par application</h3><p>Les minutes au premier plan de chaque application, avec un changement de jour que vous choisissez et un filtre qui exclut de l’envoi les applications de votre choix.</p></li><li><h3>Trois sorties</h3><p>L’intégration Life Dashboard, MQTT avec Home Assistant Discovery, ou n’importe quel webhook qui accepte un POST JSON. Plusieurs à la fois, c’est possible aussi, et les onglets Santé et Temps d’écran s’ouvrent sur l’état de vos envois vers chacune, avec les chiffres du jour en dessous.</p></li><li><h3>Recevoir dans Santé Connect</h3><p>Les mesures de balance et de tension venues de Home Assistant entrent dans Santé Connect, où Samsung Health et Google Health lisent le poids.</p></li></ul>
     </div>
   </div>
@@ -384,7 +384,7 @@
         <h2>Vers Home Assistant, avec ou sans broker</h2>
         <p>L’intégration Life Dashboard s’associe avec un seul QR code et conserve chaque jour dans les statistiques à long terme. MQTT avec Home Assistant Discovery convient à une installation qui a déjà un broker et n’a besoin que des valeurs actuelles.</p>
         <ul class="ticks">
-          <li>Des capteurs pour 27 des 34 types <span>Les pas, la distance et les calories du jour, la dernière fréquence cardiaque, le sommeil, le poids, la tension artérielle, la glycémie et d’autres encore, le dernier entraînement et ce que vous avez mangé aujourd’hui. MQTT en reçoit 25, sans l’entraînement ni l’alimentation.</span></li>
+          <li>Des capteurs pour 33 des 41 types <span>Les pas, la distance et les calories du jour, la dernière fréquence cardiaque, le sommeil, le poids, la tension artérielle, la glycémie et d’autres encore, le dernier entraînement et ce que vous avez mangé aujourd’hui. MQTT en reçoit 31, sans l’entraînement ni l’alimentation.</span></li>
           <li>Le temps d’écran au total et par application <span>Les deux voies reçoivent les totaux. Le capteur par application vient avec l’intégration.</span></li>
           <li>Deux téléphones sur un même broker <span>Donnez à chacun un Nom du téléphone sous Plus > Avancé, et chacun obtient son propre appareil et ses propres topics.</span></li>
         </ul>
@@ -456,7 +456,7 @@
       <div class="faq">
       <details>
         <summary>Quels types de Santé Connect deviennent des capteurs dans Home Assistant ?</summary>
-        <p>27 des 34 avec l’intégration, 25 avec MQTT. La pleine conscience, l’activité sexuelle et les cinq types du suivi du cycle sont des événements plutôt que des valeurs : ils n’ont donc pas de capteur ; l’intégration compte le temps de pleine conscience par jour. Dans l’intégration, les entraînements donnent un capteur du dernier entraînement et les minutes d’aujourd’hui et d’hier, et à partir de la version 1.2.0 vos repas s’additionnent pour donner les calories, les protéines, les glucides et les lipides consommés aujourd’hui. Un <a href="/fr/life-dashboard/health-connect-webhook/">webhook à vous</a> reçoit ces enregistrements en entier.</p>
+        <p>33 des 41 avec l’intégration, à partir de la version 1.8.0, et 31 avec MQTT. La pleine conscience, l’activité sexuelle, les cinq types du suivi du cycle et les séances d’exercice planifiées sont des événements plutôt que des valeurs : ils n’ont donc pas de capteur ; l’intégration compte le temps de pleine conscience par jour. Dans l’intégration, les entraînements donnent un capteur du dernier entraînement et les minutes d’aujourd’hui et d’hier, et à partir de la version 1.2.0 vos repas s’additionnent pour donner les calories, les protéines, les glucides et les lipides consommés aujourd’hui. Un <a href="/fr/life-dashboard/health-connect-webhook/">webhook à vous</a> reçoit ces enregistrements en entier.</p>
       </details>
       <details>
         <summary>Peut-elle envoyer vers Home Assistant et un webhook en même temps ?</summary>

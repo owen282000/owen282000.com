@@ -178,7 +178,7 @@
           "name": "Wat is het verschil met de Apple Health-sensoren van de Companion-app van Home Assistant?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Houd de Companion-app voor aanwezigheid en meldingen. De Apple Health-sensoren daarvan tonen het totaal van vandaag of de nieuwste meting, en hun geschiedenis begint op de dag dat je ze aanzet. Deze app verstuurt elke meting van 28 types, zet met een backfill je hele geschiedenis in Home Assistant, en stuurt ook naar MQTT of een webhook."
+            "text": "Houd de Companion-app voor aanwezigheid en meldingen. De Apple Health-sensoren daarvan tonen het totaal van vandaag of de nieuwste meting, en hun geschiedenis begint op de dag dat je ze aanzet. Deze app verstuurt elke meting van 38 types, zet met een backfill je hele geschiedenis in Home Assistant, en stuurt ook naar MQTT of een webhook."
           }
         },
         {
@@ -327,7 +327,7 @@
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Kruimelpad"><a href="/nl/life-dashboard/">Life Dashboard</a><span aria-hidden="true">/</span><span aria-current="page">iPhone-app</span></nav>
       <h1>Apple Health, van je iPhone naar je eigen server</h1>
-      <p class="lead">Life Dashboard voor iPhone is een open-source app (MIT-licentie) die 28 Apple Health-types leest en naar Home Assistant, een MQTT-broker of je eigen webhook stuurt. De payload is dezelfde als die van de Android-app, dus beide telefoons kunnen dezelfde server delen.</p>
+      <p class="lead">Life Dashboard voor iPhone is een open-source app (MIT-licentie) die 38 Apple Health-types leest en naar Home Assistant, een MQTT-broker of je eigen webhook stuurt. De payload is dezelfde als die van de Android-app, dus beide telefoons kunnen dezelfde server delen.</p>
       <div class="badges"><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-nl-ios&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Download in de App Store" width="120" height="40" loading="lazy"></a></div>
       <p class="fineprint">€&nbsp;6,99 eenmalig in de App Store, geen abonnement.</p>
       <p class="fineprint"><a class="nowrap" href="https://github.com/owen282000/life-dashboard-companion-app-ios#build-and-install">Zelf bouwen met Xcode</a></p>
@@ -343,7 +343,7 @@
   <div class="wrap">
     <h2 class="sr-only">Wat het doet</h2>
     <div class="highlights">
-        <div class="hl-lead"><h3>28 Apple Health-types</h3><p>Stappen, slaapfasen, hartslag, HRV, gewicht, bloeddruk, glucose, VO2 max, work-outs, voeding en cyclus. Elk type staat eerst uit.</p></div>
+        <div class="hl-lead"><h3>38 Apple Health-types</h3><p>De activiteitenringen met hun doelen, stappen, slaapfasen, hartslag, HRV, gewicht, bloeddruk, glucose, VO2 max, work-outs, loopgegevens, voeding en cyclus. Elk type staat eerst uit, en de tien nieuwste komen met versie 1.15.0.</p></div>
         <ul class="hl-list"><li><h3>Elke meting, plus dagtotalen</h3><p>Bij elke meting staat de app of het apparaat dat hem schreef. Dagtotalen tellen een wandeling die iPhone en Watch allebei hebben gemeten één keer.</p></li><li><h3>Je hele geschiedenis</h3><p>Een backfill van 30 dagen tot 5 jaar, of alles wat Apple Health heeft. Een meting die je in Apple Health verwijdert, wordt bij de volgende sync aan je server gemeld.</p></li><li><h3>Dezelfde payload als Android</h3><p>De sleutels, eenheden en ondertekening van de Android-app, zodat één Home Assistant of één ontvanger beide telefoons aankan.</p></li><li><h3>Synchroniseert op de achtergrond</h3><p>Een interval of vaste tijden, met stille uren. De meeste syncs komen als je de iPhone ontgrendelt; met een automatisering in Opdrachten krijg je een exact tijdstip.</p></li><li><h3>Widget, bedieningspaneel, Siri</h3><p>Zie de laatste sync op je beginscherm en synchroniseer vanaf daar, vanuit het bedieningspaneel op iOS 18, of met Siri.</p></li></ul>
     </div>
   </div>
@@ -357,7 +357,7 @@
         <h2>Apple Health in Home Assistant, met een QR-code of via MQTT</h2>
         <p>De Life Dashboard-integratie koppel je met één QR-code, en ze bewaart elke dag in de langetermijnstatistieken. Via MQTT maakt Home Assistant Discovery de sensoren aan zonder YAML, vanaf de eerste sync.</p>
         <ul class="ticks">
-          <li>20 van de 28 types als sensor <span>De stappen, afstand en calorieën van vandaag, en de laatste hartslag, HRV, slaap, gewicht, bloeddruk, glucose en VO2 max. De integratie voegt de laatste work-out, slaapfasen en wat je vandaag hebt gegeten toe.</span></li>
+          <li>30 van de 38 types als sensor <span>De stappen, afstand, calorieën en activiteitenringen van vandaag, en de laatste hartslag, HRV, slaap, gewicht, bloeddruk, glucose en VO2 max. De integratie voegt de laatste work-out, slaapfasen en wat je vandaag hebt gegeten toe.</span></li>
           <li>Je hele geschiedenis <span>Met de integratie komen de dagen uit een backfill op hun eigen datum terecht, zo ver terug als Apple Health data heeft. Work-outs en mindfulness tellen als uren per dag.</span></li>
           <li>Een eigen MQTT-apparaat en basistopic <span>lifedashboard-ios, zodat een iPhone nooit botst met een Android-telefoon op dezelfde broker.</span></li>
         </ul>
@@ -448,7 +448,7 @@
       </details>
       <details>
         <summary>Wat is het verschil met de Apple Health-sensoren van de Companion-app van Home Assistant?</summary>
-        <p>Houd de Companion-app voor aanwezigheid en meldingen. De Apple Health-sensoren daarvan tonen het totaal van vandaag of de nieuwste meting, en hun geschiedenis begint op de dag dat je ze aanzet. Deze app verstuurt elke meting van 28 types, zet met een backfill je hele geschiedenis in Home Assistant, en stuurt ook naar MQTT of een webhook.</p>
+        <p>Houd de Companion-app voor aanwezigheid en meldingen. De Apple Health-sensoren daarvan tonen het totaal van vandaag of de nieuwste meting, en hun geschiedenis begint op de dag dat je ze aanzet. Deze app verstuurt elke meting van 38 types, zet met een backfill je hele geschiedenis in Home Assistant, en stuurt ook naar MQTT of een webhook.</p>
       </details>
       <details>
         <summary>Kunnen een iPhone en een Android-telefoon dezelfde Home Assistant delen?</summary>
@@ -484,7 +484,7 @@
       <li><a href="/nl/life-dashboard/apple-watch-home-assistant/"><b>Apple Watch in Home Assistant</b><span>Hartslag, HRV, slaapfasen, work-outs en VO2 max van het horloge, via Apple Health.</span></a></li>
       <li><a href="/nl/life-dashboard/apple-health-webhook/"><b>Apple Health naar een webhook</b><span>Ondertekende JSON uit Apple Health, automatisch: de payload, nieuwe pogingen, verwijderingen en Opdrachten.</span></a></li>
       <li><a href="/nl/life-dashboard/apple-health-n8n/"><b>Apple Health naar n8n</b><span>Dezelfde Webhook-node en HMAC-controle als voor Android, en wat er anders is aan een iPhone-payload.</span></a></li>
-      <li><a href="/nl/life-dashboard/apple-health-data-types/"><b>Apple Health-datatypes, app voor app</b><span>Alle 28 types die de iPhone-app leest, met payload-sleutels, eenheden en wat ze schrijft.</span></a></li>
+      <li><a href="/nl/life-dashboard/apple-health-data-types/"><b>Apple Health-datatypes, app voor app</b><span>Alle 38 types die de iPhone-app leest, met payload-sleutels, eenheden en wat ze schrijft.</span></a></li>
       <li><a href="/nl/life-dashboard/health-connect-webhook/"><b>Health Connect naar een webhook</b><span>De JSON-payload, handtekeningen, nieuwe pogingen en ontvangers voor n8n en Node-RED.</span></a></li>
       <li><a href="/nl/life-dashboard/health-data-api/"><b>Een web-API voor Health Connect of Apple Health</b><span>Waarom geen van beide er een heeft, en hoe je de data toch op je server krijgt.</span></a></li>
       <li><a href="/nl/life-dashboard/health-data-own-ai/"><b>Health Connect en Apple Health via MCP</b><span>Met de alleen-lezen MCP-server van de stack leest een lokaal model of Claude je geschiedenis. Werkt ook in Europa.</span></a></li>

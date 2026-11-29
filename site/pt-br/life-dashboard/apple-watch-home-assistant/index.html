@@ -73,7 +73,7 @@
         }
       ],
       "datePublished": "2026-10-21",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-11-29",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
       "timeRequired": "PT6M",
       "isPartOf": {
@@ -253,7 +253,7 @@
 
 <p class="flow-line"><span>Apple Watch</span><span>Apple Health no iPhone</span><span>App Life Dashboard</span><span>Home Assistant</span></p>
       </div>
-      <p class="guide-meta"><span>Por <a href="/pt-br/">Owen Vogelaar</a>, que mantém o Life Dashboard</span> <span><time datetime="2026-11-20">Atualizado em 20 de novembro de 2026</time></span> <span>6 min de leitura</span></p>
+      <p class="guide-meta"><span>Por <a href="/pt-br/">Owen Vogelaar</a>, que mantém o Life Dashboard</span> <span><time datetime="2026-11-29">Atualizado em 29 de novembro de 2026</time></span> <span>6 min de leitura</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-pt-br-guide-apple-watch&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Baixar na App Store" width="120" height="40" loading="lazy"></a></div><p>€&nbsp;6,99 uma única vez na App Store, sem assinatura.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=owen282000&amp;repository=life-dashboard-ha&amp;category=integration">Abrir no Marketplace</a></p>
     </div>
@@ -294,7 +294,7 @@
 
 <h2 id="what-an-apple-watch-records-and-where-it-lands">O que um Apple Watch registra e onde isso vai parar</h2>
 
-<p>Quais dos 28 tipos do app se enchem depende do modelo do seu relógio, das configurações dele e de como você o usa. Esta tabela lista o que a documentação da própria Apple diz que um relógio registra, a chave do payload com que o app envia e o que o Home Assistant faz com isso.</p>
+<p>Quais dos 38 tipos do app se enchem depende do modelo do seu relógio, das configurações dele e de como você o usa. Esta tabela lista o que a documentação da própria Apple diz que um relógio registra, a chave do payload com que o app envia e o que o Home Assistant faz com isso.</p>
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="O que um Apple Watch registra e onde isso vai parar"><table>
   <thead>
@@ -321,6 +321,7 @@
   <li><strong>O oxigênio no sangue</strong> existe no Apple Watch Series 6 e posteriores e em todos os Ultra, mas não em todos os países ou regiões, e a página da Apple descreve como ele funciona em alguns modelos vendidos nos EUA.</li>
   <li><strong>O VO2 máx.</strong> é estimado no Apple Watch Series 3 e posteriores durante um exercício de Caminhada ao Ar Livre, Corrida ao Ar Livre ou Trilha no app Exercício, segundo a página da Apple.</li>
   <li><strong>Os treinos</strong> chegam com o tipo como um nome, como <code>running</code> ou <code>hiit</code>, e o Home Assistant mostra o último com início, fim e minutos.</li>
+  <li><strong>Os anéis de Atividade, o tempo à luz do dia, a temperatura do pulso durante o sono e os distúrbios respiratórios</strong> vêm junto a partir do app 1.15.0, cada um como um sensor com a integração 1.8.0 ou mais recente. <a href="/pt-br/life-dashboard/apple-health-tipos-de-dados/">Tipos de dados do Apple Health</a> traz as chaves deles.</li>
 </ul>
 
 <figure class="shot"><a class="shot-link" href="/life-dashboard/img/H9-health-phone.webp?v=43ebb81f" aria-label="O dashboard Health de exemplo no Home Assistant em um celular, com dados de demonstração: os blocos de hoje e o último treino, tamanho real"><div class="phone"><img src="/life-dashboard/img/H9-health-phone.webp?v=43ebb81f" alt="O dashboard Health de exemplo no Home Assistant em um celular, com dados de demonstração: os blocos de hoje e o último treino" width="720" height="1559" loading="lazy"></div></a></figure>
@@ -328,8 +329,7 @@
 <h2 id="what-doesn-t-come-along">O que não vem junto</h2>
 
 <ul>
-  <li>A temperatura do pulso. O Apple Health guarda a temperatura absoluta à noite, não a variação em relação a uma linha de base que o payload compartilhado carrega, então o app a deixa de fora.</li>
-  <li>Tudo o que está fora dos 28 tipos do app fica no Apple Health.</li>
+  <li>Tudo o que está fora dos 38 tipos do app fica no Apple Health.</li>
   <li>O tempo de tela: o iOS não deixa um app enviá-lo para lugar nenhum.</li>
 </ul>
 

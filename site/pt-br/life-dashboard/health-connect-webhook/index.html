@@ -73,7 +73,7 @@
         }
       ],
       "datePublished": "2026-10-06",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-11-29",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
       "timeRequired": "PT8M",
       "isPartOf": {
@@ -247,11 +247,11 @@
       <nav class="crumbs" aria-label="Trilha de navegação"><a href="/pt-br/life-dashboard/">Life Dashboard</a><span aria-hidden="true">/</span><a href="/pt-br/life-dashboard/guides/">Guias</a><span aria-hidden="true">/</span><span aria-current="page">Conexão Saúde para um webhook</span></nav>
       <h1>Como enviar os dados do Conexão Saúde (Health Connect) para o meu próprio webhook em JSON?</h1>
       <div class="guide-intro">
-<p>O Life Dashboard para Android, um app de código aberto, lê o Conexão Saúde (Health Connect) conforme uma agenda e envia cada registro novo para as URLs que você informar, como um POST HTTPS com corpo em JSON. Cada payload traz os registros dos tipos que você ativou (34 ao todo, de passos e fases do sono a frequência cardíaca, peso e pressão arterial), cada um com um <code>uuid</code> estável e o app que o gravou, além de totais diários que contam uma caminhada uma vez só.</p>
+<p>O Life Dashboard para Android, um app de código aberto, lê o Conexão Saúde (Health Connect) conforme uma agenda e envia cada registro novo para as URLs que você informar, como um POST HTTPS com corpo em JSON. Cada payload traz os registros dos tipos que você ativou (41 ao todo, de passos e fases do sono a frequência cardíaca, peso e pressão arterial), cada um com um <code>uuid</code> estável e o app que o gravou, além de totais diários que contam uma caminhada uma vez só.</p>
 
 <p>Com um segredo definido, toda requisição é assinada com HMAC-SHA256 em um cabeçalho <code>X-Signature</code>, e os payloads que não puderam ser entregues esperam em uma fila de saída no celular até a próxima sincronização. Qualquer receptor que aceite JSON serve, incluindo o n8n, o Node-RED, um script pequeno ou a stack Life Dashboard com Postgres e Grafana.</p>
       </div>
-      <p class="guide-meta"><span>Por <a href="/pt-br/">Owen Vogelaar</a>, que mantém o Life Dashboard</span> <span><time datetime="2026-11-20">Atualizado em 20 de novembro de 2026</time></span> <span>8 min de leitura</span></p>
+      <p class="guide-meta"><span>Por <a href="/pt-br/">Owen Vogelaar</a>, que mantém o Life Dashboard</span> <span><time datetime="2026-11-29">Atualizado em 29 de novembro de 2026</time></span> <span>8 min de leitura</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://play.google.com/store/apps/details?id=com.owen282000.lifedashboard&amp;referrer=utm_source%3Dsite-pt-br-guide-health-connect-webhook%26utm_medium%3Dwebsite"><img class="badge-img" src="/life-dashboard/img/badges/google-play.png?v=a13294f3" alt="Disponível no Google Play" width="564" height="168" loading="lazy"></a><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-pt-br-guide-hc-webhook&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Baixar na App Store" width="120" height="40" loading="lazy"></a></div><p>€&nbsp;4,99 no Google Play, €&nbsp;6,99 na App Store. Uma única vez, sem assinatura.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="/pt-br/life-dashboard/android/#get">Baixar o app para Android</a></p>
     </div>
@@ -335,7 +335,7 @@
   ]
 }</code></pre>
 
-<p>O <code>source</code> de um registro é o nome do pacote do app que o gravou. A <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook.md">referência do payload</a> documenta todos os tipos, e um <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook-schema.json">JSON Schema</a> permite validar o que chega.</p>
+<p>O <code>source</code> de um registro é o nome do pacote do app que o gravou. A <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook.md">referência do payload</a> documenta todos os tipos, e um <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook-schema.json">JSON Schema</a> permite validar o que chega. A partir do app 1.36.0, um treino em <code>exercise</code> também traz <code>kcal</code> e <code>meters</code>, as calorias ativas e a distância que o próprio app dele registrou, enquanto <strong>Calorias ativas queimadas</strong> e <strong>Distância</strong> estão ativados.</p>
 
 <h2 id="check-the-signature">Confira a assinatura</h2>
 

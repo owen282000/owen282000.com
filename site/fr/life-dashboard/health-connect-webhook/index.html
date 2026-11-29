@@ -73,7 +73,7 @@
         }
       ],
       "datePublished": "2026-10-06",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-11-29",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
       "timeRequired": "PT8M",
       "isPartOf": {
@@ -247,11 +247,11 @@
       <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/fr/life-dashboard/">Life Dashboard</a><span aria-hidden="true">/</span><a href="/fr/life-dashboard/guides/">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Santé Connect vers un webhook</span></nav>
       <h1>Comment envoyer les données de Health Connect vers mon propre webhook en JSON&nbsp;?</h1>
       <div class="guide-intro">
-<p>Life Dashboard pour Android, une application open source, lit Health Connect (Santé Connect en français) selon une planification et envoie chaque nouvel enregistrement aux URL que vous saisissez, sous forme de POST HTTPS avec un corps JSON. Chaque payload contient les enregistrements des types que vous avez activés (34 au total, des pas et des phases de sommeil à la fréquence cardiaque, au poids et à la tension artérielle), chacun avec un <code>uuid</code> stable et l’application qui l’a écrit, plus des totaux quotidiens qui ne comptent une marche qu’une fois.</p>
+<p>Life Dashboard pour Android, une application open source, lit Health Connect (Santé Connect en français) selon une planification et envoie chaque nouvel enregistrement aux URL que vous saisissez, sous forme de POST HTTPS avec un corps JSON. Chaque payload contient les enregistrements des types que vous avez activés (41 au total, des pas et des phases de sommeil à la fréquence cardiaque, au poids et à la tension artérielle), chacun avec un <code>uuid</code> stable et l’application qui l’a écrit, plus des totaux quotidiens qui ne comptent une marche qu’une fois.</p>
 
 <p>Avec un secret défini, chaque requête est signée en HMAC-SHA256 dans un en-tête <code>X-Signature</code>, et les payloads qui ne peuvent pas être livrés attendent la synchronisation suivante dans une file d’attente sur le téléphone. Tout récepteur qui accepte du JSON convient, y compris n8n, Node-RED, un petit script ou la stack Life Dashboard avec Postgres et Grafana.</p>
       </div>
-      <p class="guide-meta"><span>Par <a href="/fr/">Owen Vogelaar</a>, qui développe Life Dashboard</span> <span><time datetime="2026-11-20">Mis à jour le 20 novembre 2026</time></span> <span>8 min de lecture</span></p>
+      <p class="guide-meta"><span>Par <a href="/fr/">Owen Vogelaar</a>, qui développe Life Dashboard</span> <span><time datetime="2026-11-29">Mis à jour le 29 novembre 2026</time></span> <span>8 min de lecture</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://play.google.com/store/apps/details?id=com.owen282000.lifedashboard&amp;referrer=utm_source%3Dsite-fr-guide-health-connect-webhook%26utm_medium%3Dwebsite"><img class="badge-img" src="/life-dashboard/img/badges/google-play.png?v=a13294f3" alt="Disponible sur Google Play" width="564" height="168" loading="lazy"></a><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-fr-guide-hc-webhook&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Télécharger dans l’App Store" width="120" height="40" loading="lazy"></a></div><p>4,99&nbsp;€ sur Google Play, 6,99&nbsp;€ sur l’App Store. En achat unique, sans abonnement.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="/fr/life-dashboard/android/#get">Obtenir l’application Android</a></p>
     </div>
@@ -335,7 +335,7 @@
   ]
 }</code></pre>
 
-<p>Le champ <code>source</code> d’un enregistrement est le nom de paquet de l’application qui l’a écrit. La <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook.md">référence du payload</a> documente chaque type, et un <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook-schema.json">schéma JSON</a> vous permet de valider ce qui arrive.</p>
+<p>Le champ <code>source</code> d’un enregistrement est le nom de paquet de l’application qui l’a écrit. La <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook.md">référence du payload</a> documente chaque type, et un <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook-schema.json">schéma JSON</a> vous permet de valider ce qui arrive. À partir de l’application 1.36.0, un entraînement dans <code>exercise</code> porte aussi <code>kcal</code> et <code>meters</code>, les calories actives et la distance que sa propre application a enregistrées, tant que <strong>Calories brûlées en activité</strong> et <strong>Distance</strong> sont activés.</p>
 
 <h2 id="check-the-signature">Vérifier la signature</h2>
 
