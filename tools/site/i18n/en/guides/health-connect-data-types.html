@@ -1,19 +1,19 @@
 <!--
 title: Health Connect data types, app by app | Life Dashboard
-description: All 34 Health Connect data types Life Dashboard sends, with payload keys and units, and which ones Samsung Health, Garmin, Google Health and Oura write.
+description: All 41 Health Connect data types Life Dashboard sends, with payload keys and units, and which ones Samsung Health, Garmin, Google Health and Oura write.
 primary query: health connect data types
 secondary queries: health connect data types list, what does samsung health sync to health connect, garmin health connect what syncs, samsung health connect hrv, fitbit health connect data, oura health connect, withings health connect, gadgetbridge health connect, health connect hrv, health connect payload keys
-updated: 2026-11-20
+updated: 2026-11-29
 published: 2026-10-14
 -->
 
 <h1>Which Health Connect data types can I get, and which apps write them?</h1>
 
-<p>Life Dashboard for Android, an open-source app, reads 34 Health Connect data types and sends each under its own key as JSON, from steps, sleep stages and heart rate to blood pressure, nutrition and cycle tracking. What actually arrives depends on what your watch's app writes to Health Connect: Samsung Health doesn't write heart rate variability or resting heart rate, and Garmin Connect writes neither of those nor oxygen saturation.</p>
+<p>Life Dashboard for Android, an open-source app, reads 41 Health Connect data types and sends each under its own key as JSON, from steps, sleep stages and heart rate to blood pressure, nutrition, cycle tracking, floors climbed and cycling power. What actually arrives depends on what your watch's app writes to Health Connect: Samsung Health doesn't write heart rate variability or resting heart rate, and Garmin Connect writes neither of those nor oxygen saturation.</p>
 
-<p>The iPhone app sends 29 of the 34 keys from its 28 Apple Health types (active energy fills both calorie keys), in the same format and units. Screen time isn't a Health Connect type, but the Android app sends it too, as a payload of its own. The tables below are as of October 2026, from each app's own list of what it writes to Health Connect.</p>
+<p>The iPhone app sends 30 of the 41 keys in the same format and units, plus nine of its own for what only Apple Health has, such as the Activity rings. Screen time isn't a Health Connect type, but the Android app sends it too, as a payload of its own. The tables below are as of October 2026, from each app's own list of what it writes to Health Connect.</p>
 
-<h2>All 34 types at a glance</h2>
+<h2>All 41 types at a glance</h2>
 
 <p>Each type has its own key in the payload, and its unit is fixed, whatever unit the source app used. A type over a period carries <code>start_time</code> and <code>end_time</code>, a type at a moment carries <code>time</code>, and every record carries a <code>uuid</code> and the <code>source</code> app that wrote it.</p>
 
@@ -28,6 +28,13 @@ published: 2026-10-14
     <tr><td><a href="#active_calories">Active calories</a></td><td><code>active_calories</code></td><td>kcal</td><td>Yes</td><td>Yes</td></tr>
     <tr><td><a href="#total_calories">Total calories</a></td><td><code>total_calories</code></td><td>kcal</td><td>Yes</td><td>Yes</td></tr>
     <tr><td><a href="#exercise">Exercise sessions</a></td><td><code>exercise</code></td><td>s</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td><a href="#floors_climbed">Floors climbed</a></td><td><code>floors_climbed</code></td><td>floors</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td><a href="#elevation_gained">Elevation gained</a></td><td><code>elevation_gained</code></td><td>m</td><td>Yes</td><td>No</td></tr>
+    <tr><td><a href="#wheelchair_pushes">Wheelchair pushes</a></td><td><code>wheelchair_pushes</code></td><td>pushes</td><td>Yes</td><td>No</td></tr>
+    <tr><td><a href="#power">Power</a></td><td><code>power</code></td><td>W</td><td>Yes</td><td>No</td></tr>
+    <tr><td><a href="#cycling_pedaling_cadence">Cycling cadence</a></td><td><code>cycling_pedaling_cadence</code></td><td>rpm</td><td>Yes</td><td>No</td></tr>
+    <tr><td><a href="#steps_cadence">Step cadence</a></td><td><code>steps_cadence</code></td><td>steps/min</td><td>Yes</td><td>No</td></tr>
+    <tr><td><a href="#planned_exercise">Planned workouts</a></td><td><code>planned_exercise</code></td><td>s</td><td>Yes</td><td>No</td></tr>
     <tr><td><a href="#weight">Weight</a></td><td><code>weight</code></td><td>kg</td><td>Yes</td><td>Yes</td></tr>
     <tr><td><a href="#height">Height</a></td><td><code>height</code></td><td>m</td><td>Yes</td><td>Yes</td></tr>
     <tr><td><a href="#body_temperature">Body temperature</a></td><td><code>body_temperature</code></td><td>&deg;C</td><td>Yes</td><td>Yes</td></tr>
@@ -109,6 +116,8 @@ published: 2026-10-14
 
 <p>Each app can change what it shares with any update, so look on your own phone under Health Connect &gt; App permissions &gt; the app. Types none of these six apps lists, such as ovulation tests or mindfulness sessions, come from other apps: cycle trackers, food loggers or meditation apps that write to Health Connect.</p>
 
+<p>This table covers the 34 types the app read before version 1.36.0. Of the seven that version added, Garmin Connect writes floors climbed, elevation gained and cycling cadence, Google Health floors climbed, elevation gained and step cadence, Samsung Health power during a workout, and Gadgetbridge elevation gained, power and cadence, as the <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/brands/README.md">brand guides</a> record.</p>
+
 <p>Coros writes to Health Connect too, with one catch seen in October 2026: its total calories hold the active energy only, so the day's total comes out several hundred kcal too low. The <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/brands/coros.md">Coros page</a> has a Home Assistant template that adds the resting part.</p>
 
 <h2>What each app keeps to itself</h2>
@@ -148,7 +157,36 @@ published: 2026-10-14
 
 <h3 id="exercise">Exercise sessions</h3>
 <p>Key <code>exercise</code>: <code>type</code> and <code>duration_seconds</code>, over an interval. Android and iPhone. Android sends Health Connect's exercise type number as a string, such as <code>"56"</code> for running; an iPhone sends a name, such as <code>"running"</code>.</p>
+<p>From Android app 1.36.0 and iPhone app 1.15.0 a session also carries <code>kcal</code> and <code>meters</code>: the active calories and the distance of that workout, from the app that recorded it. Each is sent only while <strong>Active calories</strong> or <strong>Distance</strong> is switched on, and left out when there's no figure, never sent as 0. Integration 1.8.0 or newer uses them for the workout's calories, distance and pace in Home Assistant.</p>
 <p>Written by Samsung Health, Garmin Connect, Google Health, Oura and Gadgetbridge.</p>
+
+<h3 id="floors_climbed">Floors climbed</h3>
+<p>Key <code>floors_climbed</code>: <code>floors</code>, a number, over an interval. Android from app 1.36.0, and iPhone from app 1.15.0, where it holds Apple Health's flights climbed.</p>
+<p>Garmin Connect and Google Health write it. In Home Assistant it's today's total, <code>floors_climbed_today</code>, with integration 1.8.0 or newer or over MQTT.</p>
+
+<h3 id="elevation_gained">Elevation gained</h3>
+<p>Key <code>elevation_gained</code>: <code>meters</code>, the height climbed over an interval; a descent doesn't subtract. Android only, from app 1.36.0. Apple Health counts flights instead.</p>
+<p>Garmin Connect, Google Health and Gadgetbridge write it. In Home Assistant it's today's total in meters, <code>elevation_gained_today</code>, with integration 1.8.0 or newer or over MQTT.</p>
+
+<h3 id="wheelchair_pushes">Wheelchair pushes</h3>
+<p>Key <code>wheelchair_pushes</code>: <code>count</code>, an integer, over an interval: the wheelchair counterpart of steps. Android only, from app 1.36.0. The iPhone app doesn't read pushes yet.</p>
+<p>In Home Assistant it's today's total, <code>wheelchair_pushes_today</code>, with integration 1.8.0 or newer or over MQTT.</p>
+
+<h3 id="power">Power</h3>
+<p>Key <code>power</code>: <code>watts</code>, a number, one object per sample, with the same <code>uuid</code> form as speed. Android only, from app 1.36.0.</p>
+<p>A power meter on a bike or a running watch writes it during a workout; Samsung Health and Gadgetbridge pass it on. In Home Assistant the sensor <code>power</code> holds the latest value in W, with integration 1.8.0 or newer or over MQTT.</p>
+
+<h3 id="cycling_pedaling_cadence">Cycling cadence</h3>
+<p>Key <code>cycling_pedaling_cadence</code>: <code>rpm</code>, revolutions per minute, one object per sample. Android only, from app 1.36.0. Health Connect has no permission of its own for it, so the app reads it with the permission for exercise sessions.</p>
+<p>Garmin Connect writes it. In Home Assistant the sensor <code>cycling_pedaling_cadence</code> holds the latest value, with integration 1.8.0 or newer or over MQTT.</p>
+
+<h3 id="steps_cadence">Step cadence</h3>
+<p>Key <code>steps_cadence</code>: <code>steps_per_minute</code> while walking or running, one object per sample. Android only, from app 1.36.0, read with the permission for steps. Apple Health has no step cadence type.</p>
+<p>Google Health writes it. In Home Assistant the sensor <code>steps_cadence</code> holds the latest value, with integration 1.8.0 or newer or over MQTT.</p>
+
+<h3 id="planned_exercise">Planned workouts</h3>
+<p>Key <code>planned_exercise</code>: <code>type</code>, <code>duration_seconds</code>, <code>has_explicit_time</code> and optional <code>blocks</code>, with the steps, goals and targets a training app planned. Android only, from app 1.36.0. Apple Health holds the workouts you did, not the ones you planned.</p>
+<p>Not every Health Connect has planned workouts yet; on a phone without them the type stays off. A plan isn't a measurement, so Home Assistant makes no sensor of it. A webhook gets it in full.</p>
 
 <h2>Body</h2>
 
@@ -277,21 +315,21 @@ published: 2026-10-14
 
 <h2>Daily totals</h2>
 
-<p>Besides the records, each payload with records carries <code>daily_totals</code>, unless you switch them off: per local day, <code>steps</code>, <code>distance_meters</code>, <code>active_calories</code> and <code>total_calories</code> (kcal), for today and the two days before. They come from Health Connect's own aggregate, which counts a stretch of activity once even when the phone and the watch both recorded it, so they match the Health Connect app. The iPhone app computes them from Apple Health the same way, and sends <code>total_calories</code> only on days with resting energy.</p>
+<p>Besides the records, each payload with records carries <code>daily_totals</code>, unless you switch them off: per local day, <code>steps</code>, <code>distance_meters</code>, <code>active_calories</code> and <code>total_calories</code> (kcal), and from app 1.36.0 <code>floors_climbed</code>, <code>elevation_gained_meters</code> and <code>wheelchair_pushes</code>, for today and the two days before and only for the types you switched on. They come from Health Connect's own aggregate, which counts a stretch of activity once even when the phone and the watch both recorded it, so they match the Health Connect app. The iPhone app computes them from Apple Health the same way, sends <code>total_calories</code> only on days with resting energy, and adds <code>time_in_daylight_minutes</code>.</p>
 
 <h2>Screen time is sent too</h2>
 
-<p>Screen time isn't a Health Connect type. The Android app reads it from Android's usage statistics and sends it as a separate payload with <code>"source": "screen_time"</code>: per day a <code>date</code>, <code>total_screen_time_minutes</code> and <code>apps</code>, each app with <code>package</code>, <code>name</code>, <code>minutes</code> and <code>last_used</code>. Every sync sends the last 7 days again. It works on Android 8.0 or newer, without Health Connect. The iPhone app doesn't send screen time. See <a href="../screen-time-home-assistant/">screen time in Home Assistant</a>.</p>
+<p>Screen time isn't a Health Connect type. The Android app reads it from Android's usage statistics and sends it as a separate payload with <code>"source": "screen_time"</code>: per day a <code>date</code>, <code>total_screen_time_minutes</code> and <code>apps</code>, each app with <code>package</code>, <code>name</code>, <code>minutes</code> and <code>last_used</code>. Every sync sends the last 7 days again. From app 1.35.0 a day can also carry <code>slots</code>: the use per quarter of an hour, per app, for a webhook or the integration. It works on Android 8.0 or newer, without Health Connect. The iPhone app doesn't send screen time. See <a href="../screen-time-home-assistant/">screen time in Home Assistant</a>.</p>
 
 <h2>What the app doesn't send</h2>
 
-<p>Health Connect has more record types than these 34. The app doesn't read floors climbed, power, elevation gained, cadence or exercise routes, even when Samsung Health, Garmin Connect, Google Health or Gadgetbridge writes them.</p>
+<p>Health Connect has more record types than these 41. The app doesn't read exercise routes, even when Google Health or Gadgetbridge writes them.</p>
 
 <h2>Choose which types go out</h2>
 
 <ul>
   <li>Switch types on and off under <strong>What to send</strong> on the <strong>Health</strong> tab, and grant each one in Health Connect. The setup wizard's <strong>The essentials</strong> preset turns on only steps, sleep, heart rate, resting heart rate, distance, calories and weight.</li>
-  <li>Under <strong>What to send</strong> &gt; <strong>Data resolution</strong>, heart rate, heart rate variability, oxygen saturation, respiratory rate and skin temperature can go out as averages per 1, 5 or 15 minutes or per hour, and steps, distance and calories as sums. Every record is the default.</li>
+  <li>Under <strong>What to send</strong> &gt; <strong>Data resolution</strong>, heart rate, speed, power, both cadences, heart rate variability, oxygen saturation, respiratory rate and skin temperature can go out as averages per 1, 5 or 15 minutes or per hour, and steps, distance, calories, floors climbed, elevation gained and wheelchair pushes as sums. Every record is the default.</li>
   <li><strong>Preview payload</strong> under <strong>What to send</strong> on the <strong>Health</strong> tab shows what the next sync would send. <a href="../health-connect-webhook/">Health Connect to a webhook</a> covers receiving it, and <a href="../health-connect-n8n/">Health Connect to n8n</a> a complete n8n workflow.</li>
 </ul>
 
@@ -307,7 +345,7 @@ published: 2026-10-14
   </details>
   <details>
     <summary>Does the iPhone app send the same types?</summary>
-    <p>It sends 29 of the 34 keys from Apple Health, in the same format and units. It doesn't send <code>speed</code>, <code>bone_mass</code>, <code>body_water_mass</code>, <code>skin_temperature</code> or <code>basal_metabolic_rate</code>, and its heart rate variability is SDNN where Android sends RMSSD.</p>
+    <p>It sends 30 of the 41 keys from Apple Health, in the same format and units. It doesn't send <code>speed</code>, <code>power</code>, the two cadences, <code>wheelchair_pushes</code>, <code>elevation_gained</code>, <code>planned_exercise</code>, <code>bone_mass</code>, <code>body_water_mass</code>, <code>skin_temperature</code> or <code>basal_metabolic_rate</code>, and its heart rate variability is SDNN where Android sends RMSSD. Nine keys come from an iPhone only; <a href="../apple-health-data-types/">Apple Health data types</a> lists them.</p>
   </details>
   <details>
     <summary>Can I get these types as a CSV file?</summary>

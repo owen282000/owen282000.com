@@ -132,7 +132,7 @@
         "operatingSystem": "Android 8.0 or newer (health data: Android 9 or newer with Health Connect)",
         "applicationSubCategory": "Home automation",
         "featureList": [
-          "Reads 34 Health Connect data types",
+          "Reads 41 Health Connect data types",
           "Screen time per app",
           "Home Assistant integration with QR pairing and all your history",
           "MQTT Discovery for Home Assistant",
@@ -154,7 +154,7 @@
           "name": "Which Health Connect types become Home Assistant sensors?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "27 of the 34 through the integration, 25 over MQTT. Mindfulness, sexual activity and the five cycle tracking types are events rather than values, so they get no sensor; the integration counts mindfulness time per day. In the integration, workouts get a last workout sensor and the minutes of today and yesterday, and from version 1.2.0 your meals add up to the calories, protein, carbs and fat you ate today. A webhook of your own gets those records in full."
+            "text": "33 of the 41 through the integration, from version 1.8.0, and 31 over MQTT. Mindfulness, sexual activity, the five cycle tracking types and planned workouts are events rather than values, so they get no sensor; the integration counts mindfulness time per day. In the integration, workouts get a last workout sensor and the minutes of today and yesterday, and from version 1.2.0 your meals add up to the calories, protein, carbs and fat you ate today. A webhook of your own gets those records in full."
           }
         },
         {
@@ -370,7 +370,7 @@
   <div class="wrap">
     <h2 class="sr-only">What it does</h2>
     <div class="highlights">
-        <div class="hl-lead"><h3>34 Health Connect types</h3><p>Steps, sleep stages, heart rate, HRV, weight, blood pressure, glucose, workouts, nutrition and cycle tracking, each with its own switch.</p></div>
+        <div class="hl-lead"><h3>41 Health Connect types</h3><p>Steps, floors climbed, sleep stages, heart rate, HRV, weight, blood pressure, glucose, workouts with their calories and distance, cycling power, nutrition and cycle tracking, each with its own switch.</p></div>
         <ul class="hl-list"><li><h3>Every record, with its source</h3><p>Each record goes out with a stable ID and the app that wrote it. Daily totals count a walk once.</p></li><li><h3>All your history</h3><p>Backfill from 30 days up to 5 years, or everything Health Connect has. In Home Assistant each day lands on its own date in long-term statistics.</p></li><li><h3>Screen time per app</h3><p>Foreground minutes for every app, with a day boundary you choose and a filter that keeps the apps you pick out of what&#x27;s sent.</p></li><li><h3>Three ways out</h3><p>The Life Dashboard integration, MQTT with Home Assistant Discovery, or any webhook that accepts a JSON POST. Several at once works too, and the Health and Screen Time tabs open on whether your data arrives at each, with today&#x27;s figures below.</p></li><li><h3>Receive into Health Connect</h3><p>Scale and blood pressure readings from Home Assistant go into Health Connect, where Samsung Health and Google Health read weight.</p></li></ul>
     </div>
   </div>
@@ -384,7 +384,7 @@
         <h2>Into Home Assistant, with or without a broker</h2>
         <p>The Life Dashboard integration pairs with one QR code and keeps every day in long-term statistics. MQTT with Home Assistant Discovery suits a setup that already runs a broker and only needs current values.</p>
         <ul class="ticks">
-          <li>Sensors for 27 of the 34 types <span>Today's steps, distance and calories, the latest heart rate, sleep, weight, blood pressure, glucose and more, the last workout and what you ate today. MQTT gets 25, without the workout and the food.</span></li>
+          <li>Sensors for 33 of the 41 types <span>Today's steps, distance and calories, the latest heart rate, sleep, weight, blood pressure, glucose and more, the last workout and what you ate today. MQTT gets 31, without the workout and the food.</span></li>
           <li>Screen time in total and per app <span>Both routes get the totals. The sensor per app comes with the integration.</span></li>
           <li>Two phones on one broker <span>Give each a Phone name under More > Advanced, and each gets its own device and topics.</span></li>
         </ul>
@@ -456,7 +456,7 @@
       <div class="faq">
       <details>
         <summary>Which Health Connect types become Home Assistant sensors?</summary>
-        <p>27 of the 34 through the integration, 25 over MQTT. Mindfulness, sexual activity and the five cycle tracking types are events rather than values, so they get no sensor; the integration counts mindfulness time per day. In the integration, workouts get a last workout sensor and the minutes of today and yesterday, and from version 1.2.0 your meals add up to the calories, protein, carbs and fat you ate today. A <a href="/life-dashboard/health-connect-webhook/">webhook of your own</a> gets those records in full.</p>
+        <p>33 of the 41 through the integration, from version 1.8.0, and 31 over MQTT. Mindfulness, sexual activity, the five cycle tracking types and planned workouts are events rather than values, so they get no sensor; the integration counts mindfulness time per day. In the integration, workouts get a last workout sensor and the minutes of today and yesterday, and from version 1.2.0 your meals add up to the calories, protein, carbs and fat you ate today. A <a href="/life-dashboard/health-connect-webhook/">webhook of your own</a> gets those records in full.</p>
       </details>
       <details>
         <summary>Can it send to Home Assistant and a webhook at the same time?</summary>

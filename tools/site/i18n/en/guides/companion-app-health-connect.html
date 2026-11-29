@@ -1,15 +1,15 @@
 <!--
 title: Home Assistant companion app or the Life Dashboard app? | Life Dashboard
-description: The companion app's 36 Health Connect sensors show the latest value. The Life Dashboard app adds history on the right dates, 34 types and write-back.
+description: The companion app's 36 Health Connect sensors show the latest value. The Life Dashboard app adds history on the right dates, 41 types and write-back.
 primary query: home assistant companion app health connect
 secondary queries: health connect sensors home assistant history, home assistant companion app health connect only latest value, companion app health connect long term statistics, health connect backfill home assistant, companion app health connect sleep stages, companion app health connect exercise
-updated: 2026-11-28
+updated: 2026-11-29
 published: 2026-10-14
 -->
 
 <h1>Is the Home Assistant companion app enough for Health Connect data?</h1>
 
-<p>For the latest value, yes. The Android companion app has 36 Health Connect sensors, each with the newest reading or today's total. It has no way to load older data, it files a value at the moment the sensor updates rather than on the day it belongs to, and it doesn't write into Health Connect. Life Dashboard reads 34 types and adds a backfill of all your history on the right dates, scale and blood pressure readings written back, and screen time per app. The two run side by side.</p>
+<p>For the latest value, yes. The Android companion app has 36 Health Connect sensors, each with the newest reading or today's total. It has no way to load older data, it files a value at the moment the sensor updates rather than on the day it belongs to, and it doesn't write into Health Connect. Life Dashboard reads 41 types and adds a backfill of all your history on the right dates, scale and blood pressure readings written back, and screen time per app. The two run side by side.</p>
 
 <p class="note">Looking for Life Dashboard Companion? That was the earlier name of the Life Dashboard app. It's the same app, and it's the one this page sets beside Home Assistant's own companion app.</p>
 
@@ -44,7 +44,6 @@ published: 2026-10-14
   <li>You want the latest weight, heart rate or last night's sleep in an automation or on a tile.</li>
   <li>You want today's steps, and a chart of the days since you switched the sensor on is fine.</li>
   <li>You already run the companion app for presence, notifications and device sensors, and don't want another app.</li>
-  <li>You want floors climbed or elevation gained. Life Dashboard doesn't read those two types.</li>
 </ul>
 
 <p>If that's all you need, stay with the companion app. Nothing below is required for it.</p>
@@ -65,7 +64,7 @@ published: 2026-10-14
 <p>Life Dashboard is an open-source app, Life Dashboard for Android, plus the <a href="../home-assistant/">Life Dashboard integration</a> from the Marketplace (HACS before Home Assistant 2026.11). The app reads Health Connect and sends every record with its own time, and the integration files it on that date.</p>
 
 <ul>
-  <li><strong>34 types, 27 as sensors.</strong> That includes three sensors for workouts, the last one and the minutes of today and yesterday, and since integration 1.2.0 the calories, protein, carbs and fat you ate today. Over MQTT it's 25, without the workouts and the food. Single meals, mindfulness, sexual activity and cycle tracking have no single value to show; a webhook of your own gets them as records.</li>
+  <li><strong>41 types, 33 as sensors.</strong> That includes three sensors for workouts, the last one and the minutes of today and yesterday, and since integration 1.2.0 the calories, protein, carbs and fat you ate today. Over MQTT it's 31, without the workouts and the food. Single meals, planned workouts, mindfulness, sexual activity and cycle tracking have no single value to show; a webhook of your own gets them as records.</li>
   <li><strong>Sleep stages for every night.</strong> Hours of deep, light, REM and awake per night in long-term statistics, as far back as your history goes, where the companion app holds the last night.</li>
   <li><strong>History on the right day.</strong> Daily totals land on their own date, and readings such as heart rate and weight get a mean, minimum and maximum per hour. Data that arrives late is filed where it belongs: each sync reaches back a week for records a source writes late.</li>
   <li><strong>A backfill of your history.</strong> <strong>Send history</strong> under <strong>What to send</strong> on the <strong>Health</strong> tab sends 30 days up to 5 years, or <strong>All history</strong>, of every enabled type, so your graphs start full. Home Assistant files every day of it on its own date.</li>
@@ -85,9 +84,9 @@ published: 2026-10-14
     <tr><th></th><th>Home Assistant companion app</th><th>Life Dashboard</th></tr>
   </thead>
   <tbody>
-    <tr><td>Health Connect</td><td>36 sensors from 25 types</td><td>34 types; 27 become sensors, and a webhook gets every record</td></tr>
+    <tr><td>Health Connect</td><td>36 sensors from 25 types</td><td>41 types; 33 become sensors, and a webhook gets every record</td></tr>
     <tr><td>Sleep stages</td><td>The last night, in minutes per stage</td><td>Every night, in long-term statistics, and the last night with its timeline</td></tr>
-    <tr><td>Types the other lacks</td><td>Floors climbed, elevation gained</td><td>Exercise sessions, nutrition, cycle tracking, mindfulness, skin temperature</td></tr>
+    <tr><td>Types the other lacks</td><td>None since app 1.36.0</td><td>Exercise sessions, nutrition, cycle tracking, mindfulness, skin temperature</td></tr>
     <tr><td>Where a value is filed</td><td>At the moment the sensor updates</td><td>On the date and hour it belongs to</td></tr>
     <tr><td>Long-term statistics</td><td>The six daily totals</td><td>Every type with a sensor, plus mindfulness time</td></tr>
     <tr><td>Older data</td><td>None; history starts when you enable a sensor</td><td>Backfill of all your history</td></tr>
@@ -115,7 +114,6 @@ published: 2026-10-14
 
 <ul>
   <li>Life Dashboard is a second app on the phone, next to the companion app.</li>
-  <li>It doesn't read floors climbed or elevation gained.</li>
   <li>Single meals, mindfulness sessions and cycle tracking get no sensor. They go to a webhook as records; what you ate today adds up in four sensors, and mindfulness counts toward the day statistics.</li>
   <li>MQTT carries only the newest value and has no workout sensors. The backfill and the statistics need the integration.</li>
   <li>A home network address only syncs at home. A public HTTPS address or Home Assistant Cloud works everywhere.</li>

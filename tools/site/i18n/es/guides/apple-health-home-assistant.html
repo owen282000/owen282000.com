@@ -3,7 +3,7 @@ title: Apple Health a Home Assistant con historial | Life Dashboard
 description: Los datos de Apple Health de tu iPhone y tu Apple Watch como sensores de Home Assistant, con todo tu historial: una integración del Marketplace y un código QR.
 primary query: apple health home assistant
 secondary queries: integrar apple health en home assistant, datos de salud iphone home assistant, home assistant healthkit, sensores apple health home assistant, apple health estadísticas a largo plazo, home assistant pasos iphone, home assistant sueño iphone
-updated: 2026-11-20
+updated: 2026-11-29
 published: 2026-10-21
 -->
 
@@ -43,7 +43,7 @@ published: 2026-10-21
 <h2>Qué obtienes</h2>
 
 <ul>
-  <li><strong>Sensores para 20 de los 28 tipos</strong>, con la presión arterial como dos: los pasos, la distancia, las calorías activas y las calorías totales de hoy (como <code>sensor.alex_s_iphone_steps_today</code>), y los últimos valores de frecuencia cardíaca, frecuencia cardíaca en reposo, HRV, último sueño, peso, altura, presión arterial, glucosa en sangre, saturación de oxígeno, frecuencia respiratoria, temperatura corporal, temperatura corporal basal, grasa corporal, masa corporal magra, VO2 máx. y la última bebida. Cada último valor lleva la hora a la que corresponde y la app o el dispositivo que lo escribió.</li>
+  <li><strong>Sensores para 30 de los 38 tipos</strong>, con la presión arterial como dos: los pasos, la distancia, las calorías activas, las calorías totales, los pisos subidos, el tiempo a la luz del día y los anillos de actividad de hoy (como <code>sensor.alex_s_iphone_steps_today</code>), y los últimos valores de frecuencia cardíaca, frecuencia cardíaca en reposo, HRV, último sueño, peso, altura, presión arterial, glucosa en sangre, saturación de oxígeno, frecuencia respiratoria, temperatura corporal, temperatura corporal basal, grasa corporal, masa corporal magra, VO2 máx., los tipos sobre la forma de caminar, la temperatura de la muñeca durante el sueño, las alteraciones de la respiración y la última bebida. Los diez más nuevos necesitan la app 1.15.0 y la integración 1.8.0. Cada último valor lleva la hora a la que corresponde y la app o el dispositivo que lo escribió.</li>
   <li><strong>Fases del sueño.</strong> Con la integración 1.1.0 o posterior, el sueño profundo, ligero y REM, el tiempo despierto y el tiempo dormido de cada noche se convierten en sensores y estadísticas, y la <a href="../sleep-stages-home-assistant/">Life Dashboard Sleep Card</a> dibuja la noche como un hipnograma.</li>
   <li><strong>Entrenamientos</strong>: el último entrenamiento y los minutos de hoy y de ayer, con el tipo, el inicio y el fin de cada sesión.</li>
   <li><strong>Lo que comes.</strong> Con la integración 1.2.0 o posterior, las calorías, las proteínas, los carbohidratos y las grasas de las comidas de hoy, desde la app en la que anotas tu comida, con cada día como una estadística.</li>
@@ -83,7 +83,7 @@ entities:
 
 <p>La app Companion de Home Assistant para iOS también lee Apple Health. Sus sensores de Apple Health (<a href="https://github.com/home-assistant/iOS/pull/5272">#5272</a>, <a href="https://github.com/home-assistant/iOS/pull/5638">#5638</a>) cubren los pasos, la frecuencia cardíaca, el peso, la presión arterial, las fases del sueño y más, cada uno como un sensor con el total de hoy o la medición más reciente. Su historial en Home Assistant empieza el día en que los activas, y los detalles de los entrenamientos, las comidas y el seguimiento del ciclo no están entre ellos.</p>
 
-<p>Son suficientes cuando quieres los pasos de hoy o el último peso en una automatización o en una tarjeta Tile, y te basta un gráfico desde el día en que los activaste. Life Dashboard agrega los 28 tipos con cada registro y la app o el dispositivo que lo escribió, un backfill de todo tu historial con cada día en su propia fecha, y MQTT o un webhook junto a Home Assistant. Conserva la app Companion en cualquier caso: se ocupa de la presencia, las notificaciones y los sensores del dispositivo, y las dos funcionan a la vez.</p>
+<p>Son suficientes cuando quieres los pasos de hoy o el último peso en una automatización o en una tarjeta Tile, y te basta un gráfico desde el día en que los activaste. Life Dashboard agrega los 38 tipos con cada registro y la app o el dispositivo que lo escribió, un backfill de todo tu historial con cada día en su propia fecha, y MQTT o un webhook junto a Home Assistant. Conserva la app Companion en cualquier caso: se ocupa de la presencia, las notificaciones y los sensores del dispositivo, y las dos funcionan a la vez.</p>
 
 <p>Otras apps para iPhone también envían Apple Health a Home Assistant. <a href="../apple-health-home-assistant-apps/">Cuatro apps comparadas</a> pone una junto a otra la app Companion, HealthSync for Home Assistant, Health Assistant Link y Life Dashboard.</p>
 
@@ -95,7 +95,7 @@ entities:
 
 <h2>MQTT como alternativa</h2>
 
-<p>Si ya tienes un broker MQTT en marcha, toca en su lugar <strong>Agregar destino</strong> en la pestaña <strong>Salud</strong> y después <strong>Broker MQTT</strong>. Activa <strong>Activar publicación MQTT</strong>, introduce los datos de tu broker y toca <strong>Guardar</strong>. Aparece un dispositivo llamado <strong>Life Dashboard Companion (iOS)</strong> con 21 sensores para los mismos 20 tipos, mediante MQTT Discovery y sin YAML. Elige una sola ruta: con las dos tendrías dos dispositivos con los mismos números.</p>
+<p>Si ya tienes un broker MQTT en marcha, toca en su lugar <strong>Agregar destino</strong> en la pestaña <strong>Salud</strong> y después <strong>Broker MQTT</strong>. Activa <strong>Activar publicación MQTT</strong>, introduce los datos de tu broker y toca <strong>Guardar</strong>. Aparece un dispositivo llamado <strong>Life Dashboard Companion (iOS)</strong> con 33 sensores para los mismos 30 tipos, mediante MQTT Discovery y sin YAML. Elige una sola ruta: con las dos tendrías dos dispositivos con los mismos números.</p>
 
 <table>
   <thead>

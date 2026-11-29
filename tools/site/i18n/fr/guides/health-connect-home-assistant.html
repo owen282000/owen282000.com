@@ -3,7 +3,7 @@ title: Intégration Health Connect pour Home Assistant | Life Dashboard
 description: Pas, sommeil, fréquence cardiaque et poids de Samsung Health, Garmin, Fitbit ou Oura dans Home Assistant via Santé Connect, chaque jour à sa date, par QR code.
 primary query: health connect home assistant
 secondary queries: santé connect home assistant, données de santé home assistant, garmin home assistant santé connect, oura home assistant, withings home assistant, capteur de pas home assistant, capteur sommeil home assistant, capteur fréquence cardiaque home assistant, intégration health connect home assistant, health connect home assistant integration
-updated: 2026-11-20
+updated: 2026-11-29
 published: 2026-10-06
 -->
 
@@ -65,7 +65,7 @@ published: 2026-10-06
 <h2>Ce que vous obtenez</h2>
 
 <ul>
-  <li><strong>Des capteurs</strong> pour 27 des 34 types&nbsp;: les pas, la distance et les calories du jour (par exemple <code>sensor.pixel_8_steps_today</code>), et les dernières valeurs de fréquence cardiaque, de fréquence cardiaque au repos, de variabilité de la fréquence cardiaque, le dernier sommeil, le poids, la tension artérielle, la glycémie, le dernier entraînement, ce que vous avez mangé aujourd’hui et d’autres encore. Les dernières valeurs nomment l’application qui les a écrites. Ceux que vous obtenez dépendent de l’application de votre montre&nbsp;; voyez le tableau ci-dessus.</li>
+  <li><strong>Des capteurs</strong> pour 33 des 41 types&nbsp;: les pas, la distance et les calories du jour (par exemple <code>sensor.pixel_8_steps_today</code>), et les dernières valeurs de fréquence cardiaque, de fréquence cardiaque au repos, de variabilité de la fréquence cardiaque, le dernier sommeil, le poids, la tension artérielle, la glycémie, le dernier entraînement, ce que vous avez mangé aujourd’hui et d’autres encore. Les dernières valeurs nomment l’application qui les a écrites. Ceux que vous obtenez dépendent de l’application de votre montre&nbsp;; voyez le tableau ci-dessus.</li>
   <li><strong>L’historique</strong> dans les statistiques à long terme&nbsp;: une valeur par jour pour les pas, la distance en km, les calories, le temps de sommeil, d’exercice et de pleine conscience en heures, l’hydratation et le temps d’écran en heures, et une moyenne, un minimum et un maximum par heure pour la fréquence cardiaque, le poids et les autres mesures. Utilisez la carte <strong>Graphique de statistiques</strong> ; la page <a href="https://github.com/owen282000/life-dashboard-ha/blob/main/docs/entities.md">Capteurs et statistiques</a> énumère chaque entité.</li>
   <li><strong>Les phases de sommeil.</strong> Avec l’intégration 1.1.0 ou plus récente, le sommeil profond, léger et paradoxal, les éveils et le temps de sommeil de chaque nuit deviennent des capteurs et des statistiques, et la <a href="../sleep-stages-home-assistant/">Life Dashboard Sleep Card</a> dessine la nuit sous forme d’hypnogramme.</li>
   <li><strong>Pas de double comptage.</strong> Les pas, la distance et les calories reprennent les totaux quotidiens de Santé Connect&nbsp;: une marche enregistrée par le téléphone et la montre n’est comptée qu’une fois.</li>
@@ -90,7 +90,7 @@ published: 2026-10-06
 
 <h2>MQTT comme alternative</h2>
 
-<p>Si vous avez déjà un broker MQTT, touchez plutôt <strong>Ajouter une destination</strong> (ou <strong>Utiliser votre propre serveur</strong> si rien n’est encore configuré) dans l’onglet <strong>Santé</strong>, puis <strong>Broker MQTT</strong>, activez <strong>Activer la publication MQTT</strong>, renseignez le broker et touchez <strong>Enregistrer</strong>. Des capteurs pour 25 types et le temps d’écran apparaissent sous un appareil nommé Life Dashboard Companion, sans YAML. Choisissez une seule voie&nbsp;; avec les deux, vous obtenez deux appareils avec les mêmes chiffres.</p>
+<p>Si vous avez déjà un broker MQTT, touchez plutôt <strong>Ajouter une destination</strong> (ou <strong>Utiliser votre propre serveur</strong> si rien n’est encore configuré) dans l’onglet <strong>Santé</strong>, puis <strong>Broker MQTT</strong>, activez <strong>Activer la publication MQTT</strong>, renseignez le broker et touchez <strong>Enregistrer</strong>. Des capteurs pour 31 types et le temps d’écran apparaissent sous un appareil nommé Life Dashboard Companion, sans YAML. Choisissez une seule voie&nbsp;; avec les deux, vous obtenez deux appareils avec les mêmes chiffres.</p>
 
 <table>
   <thead>

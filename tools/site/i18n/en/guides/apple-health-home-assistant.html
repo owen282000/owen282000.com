@@ -3,7 +3,7 @@ title: Apple Health in Home Assistant with history | Life Dashboard
 description: Apple Health data from your iPhone and Apple Watch as Home Assistant sensors, with all your history: an integration from the Marketplace and one QR code.
 primary query: apple health home assistant
 secondary queries: apple health home assistant integration, iphone health data home assistant, home assistant healthkit, apple health sensors home assistant, apple health long term statistics, home assistant steps iphone, home assistant sleep iphone
-updated: 2026-11-20
+updated: 2026-11-29
 published: 2026-10-21
 -->
 
@@ -43,7 +43,7 @@ published: 2026-10-21
 <h2>What you get</h2>
 
 <ul>
-  <li><strong>Sensors for 20 of the 28 types</strong>, with blood pressure as two: today's steps, distance, active calories and total calories (such as <code>sensor.alex_s_iphone_steps_today</code>), and the latest heart rate, resting heart rate, HRV, last sleep, weight, height, blood pressure, blood glucose, oxygen saturation, respiratory rate, body temperature, basal body temperature, body fat, lean body mass, VO2 max and the last drink. Each latest value carries the time it describes and the app or device that wrote it.</li>
+  <li><strong>Sensors for 30 of the 38 types</strong>, with blood pressure as two: today's steps, distance, active calories, total calories, flights climbed, time in daylight and Activity rings (such as <code>sensor.alex_s_iphone_steps_today</code>), and the latest heart rate, resting heart rate, HRV, last sleep, weight, height, blood pressure, blood glucose, oxygen saturation, respiratory rate, body temperature, basal body temperature, body fat, lean body mass, VO2 max, the walking types, wrist temperature during sleep, breathing disturbances and the last drink. The ten newest need app 1.15.0 and integration 1.8.0. Each latest value carries the time it describes and the app or device that wrote it.</li>
   <li><strong>Sleep stages.</strong> With the integration 1.1.0 or newer, deep, light, REM, awake and time asleep per night become sensors and statistics, and the <a href="../sleep-stages-home-assistant/">Life Dashboard Sleep Card</a> draws the night as a hypnogram.</li>
   <li><strong>Workouts</strong>: the last workout, and the minutes of today and yesterday, with every session's kind, start and end.</li>
   <li><strong>What you eat.</strong> With the integration 1.2.0 or newer, the calories, protein, carbs and fat of today's meals, from the app you log your food in, with every day as a statistic.</li>
@@ -83,7 +83,7 @@ entities:
 
 <p>The Home Assistant companion app for iOS reads Apple Health too. Its Apple Health sensors (<a href="https://github.com/home-assistant/iOS/pull/5272">#5272</a>, <a href="https://github.com/home-assistant/iOS/pull/5638">#5638</a>) cover steps, heart rate, weight, blood pressure, sleep stages and more, each as one sensor with today's total or the newest reading. Their history in Home Assistant starts the day you switch them on, and workout details, meals and cycle tracking aren't among them.</p>
 
-<p>They're enough when you want today's steps or the latest weight in an automation or on a tile, and a chart from the day you switched them on is fine. Life Dashboard adds the 28 types with every record and the app or device that wrote it, a backfill of all your history with each day on its own date, and MQTT or a webhook next to Home Assistant. Keep the companion app either way: it does presence, notifications and device sensors, and the two run side by side.</p>
+<p>They're enough when you want today's steps or the latest weight in an automation or on a tile, and a chart from the day you switched them on is fine. Life Dashboard adds the 38 types with every record and the app or device that wrote it, a backfill of all your history with each day on its own date, and MQTT or a webhook next to Home Assistant. Keep the companion app either way: it does presence, notifications and device sensors, and the two run side by side.</p>
 
 <p>Other iPhone apps send Apple Health to Home Assistant too. <a href="../apple-health-home-assistant-apps/">Four apps compared</a> puts the companion app, HealthSync for Home Assistant, Health Assistant Link and Life Dashboard next to each other.</p>
 
@@ -95,7 +95,7 @@ entities:
 
 <h2>MQTT as the alternative</h2>
 
-<p>With an MQTT broker already running, tap <strong>Add destination</strong> on the <strong>Health</strong> tab instead, then <strong>MQTT broker</strong>. Switch on <strong>Enable MQTT publishing</strong>, fill in your broker and tap <strong>Save</strong>. A device named <strong>Life Dashboard Companion (iOS)</strong> appears with 21 sensors for the same 20 types, through MQTT Discovery and without YAML. Pick one route: running both gives you two devices with the same numbers.</p>
+<p>With an MQTT broker already running, tap <strong>Add destination</strong> on the <strong>Health</strong> tab instead, then <strong>MQTT broker</strong>. Switch on <strong>Enable MQTT publishing</strong>, fill in your broker and tap <strong>Save</strong>. A device named <strong>Life Dashboard Companion (iOS)</strong> appears with 33 sensors for the same 30 types, through MQTT Discovery and without YAML. Pick one route: running both gives you two devices with the same numbers.</p>
 
 <table>
   <thead>

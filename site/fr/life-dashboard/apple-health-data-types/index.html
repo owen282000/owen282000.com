@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Types de données Apple Health, par application | Life Dashboard</title>
-<meta name="description" content="Les 28 types Apple Health (Santé) qu’envoie l’application iPhone Life Dashboard, avec clés et unités, ce qu’en fait Home Assistant et ce qu’écrit une Apple Watch.">
+<meta name="description" content="Les 38 types Apple Health (Santé) qu’envoie l’application iPhone Life Dashboard, avec clés et unités, ce qu’en fait Home Assistant et ce qu’écrit une Apple Watch.">
 <link rel="canonical" href="https://owen282000.com/fr/life-dashboard/apple-health-data-types/">
 <link rel="alternate" hreflang="en" href="https://owen282000.com/life-dashboard/apple-health-data-types/">
 <link rel="alternate" hreflang="nl" href="https://owen282000.com/nl/life-dashboard/apple-health-data-types/">
@@ -31,7 +31,7 @@
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:site_name" content="Life Dashboard">
 <meta property="og:title" content="Quels types de données Apple Health Life Dashboard envoie-t-il ?">
-<meta property="og:description" content="Les 28 types Apple Health (Santé) qu’envoie l’application iPhone Life Dashboard, avec clés et unités, ce qu’en fait Home Assistant et ce qu’écrit une Apple Watch.">
+<meta property="og:description" content="Les 38 types Apple Health (Santé) qu’envoie l’application iPhone Life Dashboard, avec clés et unités, ce qu’en fait Home Assistant et ce qu’écrit une Apple Watch.">
 <meta property="og:url" content="https://owen282000.com/fr/life-dashboard/apple-health-data-types/">
 <meta property="og:image" content="https://owen282000.com/life-dashboard/img/social.png">
 <meta property="og:image:width" content="1280">
@@ -39,7 +39,7 @@
 <meta property="og:image:alt" content="Life Dashboard : vos données de santé, votre serveur. Sans cloud.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Quels types de données Apple Health Life Dashboard envoie-t-il ?">
-<meta name="twitter:description" content="Les 28 types Apple Health (Santé) qu’envoie l’application iPhone Life Dashboard, avec clés et unités, ce qu’en fait Home Assistant et ce qu’écrit une Apple Watch.">
+<meta name="twitter:description" content="Les 38 types Apple Health (Santé) qu’envoie l’application iPhone Life Dashboard, avec clés et unités, ce qu’en fait Home Assistant et ce qu’écrit une Apple Watch.">
 <meta name="twitter:image" content="https://owen282000.com/life-dashboard/img/social.png">
 <meta name="twitter:image:alt" content="Life Dashboard : vos données de santé, votre serveur. Sans cloud.">
 <script type="application/ld+json">
@@ -50,7 +50,7 @@
       "@type": "TechArticle",
       "@id": "https://owen282000.com/fr/life-dashboard/apple-health-data-types/#article",
       "headline": "Quels types de données Apple Health Life Dashboard envoie-t-il ?",
-      "description": "Les 28 types Apple Health (Santé) qu’envoie l’application iPhone Life Dashboard, avec clés et unités, ce qu’en fait Home Assistant et ce qu’écrit une Apple Watch.",
+      "description": "Les 38 types Apple Health (Santé) qu’envoie l’application iPhone Life Dashboard, avec clés et unités, ce qu’en fait Home Assistant et ce qu’écrit une Apple Watch.",
       "url": "https://owen282000.com/fr/life-dashboard/apple-health-data-types/",
       "mainEntityOfPage": "https://owen282000.com/fr/life-dashboard/apple-health-data-types/",
       "inLanguage": "fr",
@@ -68,9 +68,9 @@
         }
       ],
       "datePublished": "2026-10-21",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-11-29",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
-      "timeRequired": "PT10M",
+      "timeRequired": "PT15M",
       "isPartOf": {
         "@id": "https://owen282000.com/life-dashboard/#website"
       }
@@ -155,7 +155,7 @@
           "name": "Combien de types Apple Santé l’application iPhone lit-elle ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "28, chacun désactivé tant que vous ne l’activez pas sous Données à envoyer. Les règles envoient deux clés, le flux et les périodes : un iPhone envoie donc 29 clés de payload."
+            "text": "38 à partir de l’application 1.15.0, chacun désactivé tant que vous ne l’activez pas sous Données à envoyer. Sous iOS 17, il y en a 37, sans les troubles respiratoires. Les règles envoient deux clés, le flux et les périodes : un iPhone peut donc envoyer 39 clés de payload."
           }
         },
         {
@@ -163,7 +163,7 @@
           "name": "Pourquoi l’iPhone n’envoie-t-il ni la masse osseuse ni la température cutanée ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Apple Santé n’a pas de type pour la masse osseuse ni pour l’eau corporelle, et il enregistre la température absolue au poignet pendant le sommeil plutôt que l’écart par rapport à une valeur de référence que transporte le payload commun. Le métabolisme de base part dans total_calories."
+            "text": "Apple Santé n’a pas de type pour la masse osseuse ni pour l’eau corporelle, et il enregistre la température absolue au poignet pendant le sommeil plutôt que l’écart par rapport à une valeur de référence que transporte le payload commun. Cette température part sous sa propre clé, sleeping_wrist_temperature. Le métabolisme de base part dans total_calories."
           }
         },
         {
@@ -179,7 +179,7 @@
           "name": "Quels types deviennent des capteurs dans Home Assistant ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "20 des 28, la tension artérielle comptant pour deux capteurs. Les entraînements donnent un capteur du dernier entraînement et les minutes d’aujourd’hui et d’hier, et les entraînements et la pleine conscience comptent dans les statistiques quotidiennes, en heures. À partir de l’intégration 1.2.0, vos repas s’additionnent pour donner les calories, les protéines, les glucides et les lipides consommés aujourd’hui. Les repas pris un par un et le suivi du cycle n’ont pas de capteur ; un webhook les reçoit en entier."
+            "text": "30 des 38 avec l’intégration 1.8.0 ou plus récente, la tension artérielle comptant pour deux capteurs et les anneaux d’activité pour trois. Avec MQTT, cela fait 33 capteurs pour ces 30 types. Les entraînements donnent un capteur du dernier entraînement et les minutes d’aujourd’hui et d’hier, et les entraînements et la pleine conscience comptent dans les statistiques quotidiennes, en heures. À partir de l’intégration 1.2.0, vos repas s’additionnent pour donner les calories, les protéines, les glucides et les lipides consommés aujourd’hui. Les repas pris un par un et le suivi du cycle n’ont pas de capteur ; un webhook les reçoit en entier."
           }
         },
         {
@@ -187,7 +187,7 @@
           "name": "L’application lit-elle le Temps d’écran ou l’ECG ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Non. Le Temps d’écran ne peut pas quitter l’iPhone : iOS ne le montre qu’à l’intérieur d’un bac à sable qui ne peut rien envoyer vers l’extérieur. Tout ce qui ne fait pas partie des 28 types reste dans Apple Santé."
+            "text": "Non. Le Temps d’écran ne peut pas quitter l’iPhone : iOS ne le montre qu’à l’intérieur d’un bac à sable qui ne peut rien envoyer vers l’extérieur. Tout ce qui ne fait pas partie des 38 types reste dans Apple Santé."
           }
         }
       ]
@@ -242,11 +242,11 @@
       <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/fr/life-dashboard/">Life Dashboard</a><span aria-hidden="true">/</span><a href="/fr/life-dashboard/guides/">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Les types de données d’Apple Santé, application par application</span></nav>
       <h1>Quels types de données Apple Health Life Dashboard envoie-t-il&nbsp;?</h1>
       <div class="guide-intro">
-<p>L’application iPhone lit 28 types d’Apple Health (l’app Santé de l’iPhone), et chacun est désactivé tant que vous ne l’activez pas sous <strong>Données à envoyer</strong>, par catégorie ou avec <strong>L’essentiel</strong> ou <strong>Tous les types</strong>. Elle les envoie sous les clés de payload de l’application Android, avec les mêmes champs et les mêmes unités&nbsp;: pas, distance et calories, entraînements, poids et composition corporelle, fréquence cardiaque, fréquence cardiaque au repos et variabilité de la fréquence cardiaque, tension artérielle, glycémie, saturation en oxygène, fréquence respiratoire, VO2 max, sommeil avec ses phases, hydratation, nutrition, pleine conscience, température corporelle et suivi du cycle. Les règles partent sous deux clés&nbsp;: un iPhone envoie donc 29 des 34 clés de l’application Android.</p>
+<p>L’application iPhone lit 38 types d’Apple Health (l’app Santé de l’iPhone), et chacun est désactivé tant que vous ne l’activez pas sous <strong>Données à envoyer</strong>, par catégorie ou avec <strong>L’essentiel</strong> ou <strong>Tous les types</strong>. Elle en envoie 29 sous les clés de payload de l’application Android, avec les mêmes champs et les mêmes unités&nbsp;: pas, distance et calories, étages gravis, entraînements, poids et composition corporelle, fréquence cardiaque, fréquence cardiaque au repos et variabilité de la fréquence cardiaque, tension artérielle, glycémie, saturation en oxygène, fréquence respiratoire, VO2 max, sommeil avec ses phases, hydratation, nutrition, pleine conscience, température corporelle et suivi du cycle. Les règles partent sous deux clés&nbsp;: un iPhone envoie donc 30 des 41 clés de l’application Android. Les neuf autres n’ont pas d’équivalent dans Santé Connect (Health Connect) et partent sous des clés que seul un iPhone envoie&nbsp;: les anneaux d’activité, le temps à la lumière du jour, cinq types liés à la marche, la température du poignet pendant le sommeil et les troubles respiratoires. Ces neuf types et les étages gravis sont arrivés avec l’application 1.15.0.</p>
 
 <p>Chaque enregistrement porte un <code>uuid</code>, celui de l’échantillon dans Apple Santé, et un champ <code>source</code> : le nom qu’Apple Santé donne à l’application ou à l’appareil qui l’a écrit. L’application ne fait que lire&nbsp;; elle n’écrit jamais dans Apple Santé.</p>
       </div>
-      <p class="guide-meta"><span>Par <a href="/fr/">Owen Vogelaar</a>, qui développe Life Dashboard</span> <span><time datetime="2026-11-20">Mis à jour le 20 novembre 2026</time></span> <span>10 min de lecture</span></p>
+      <p class="guide-meta"><span>Par <a href="/fr/">Owen Vogelaar</a>, qui développe Life Dashboard</span> <span><time datetime="2026-11-29">Mis à jour le 29 novembre 2026</time></span> <span>15 min de lecture</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-fr-guide-apple-health-data-types&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Télécharger dans l’App Store" width="120" height="40" loading="lazy"></a></div><p>6,99&nbsp;€ en achat unique sur l’App Store, sans abonnement.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="/fr/life-dashboard/ios/#get">Obtenir l’application iPhone</a></p>
     </div>
@@ -263,7 +263,7 @@
         <li><a href="#sleep-and-mind">Sommeil et esprit</a></li>
         <li><a href="#food-and-drink">Alimentation et boissons</a></li>
         <li><a href="#cycle-tracking">Suivi du cycle</a></li>
-        <li><a href="#the-five-android-keys-an-iphone-never-sends">Les cinq clés Android qu’un iPhone n’envoie jamais</a></li>
+        <li><a href="#the-eleven-android-keys-an-iphone-never-sends">Les onze clés Android qu’un iPhone n’envoie jamais</a></li>
         <li><a href="#numbers-limits-and-resolution">Nombres, limites et résolution</a></li>
         <li><a href="#faq">Questions fréquentes</a></li>
       </ol>
@@ -282,7 +282,14 @@
     <tr><th scope="row"><a href="#distance">Distance</a></th><td><code>distance</code></td><td><code>meters</code></td><td>Total du jour</td><td>Oui, ainsi que l’iPhone</td></tr>
     <tr><th scope="row"><a href="#active_calories">Énergie active</a></th><td><code>active_calories</code></td><td><code>calories</code>, kcal</td><td>Total du jour</td><td>Oui</td></tr>
     <tr><th scope="row"><a href="#total_calories">Énergie totale</a></th><td><code>total_calories</code></td><td><code>calories</code>, kcal</td><td>Total du jour</td><td>Oui</td></tr>
-    <tr><th scope="row"><a href="#exercise">Entraînements</a></th><td><code>exercise</code></td><td><code>type</code>, <code>duration_seconds</code></td><td>Dernier entraînement, minutes d’aujourd’hui et d’hier</td><td>Oui</td></tr>
+    <tr><th scope="row"><a href="#exercise">Entraînements</a></th><td><code>exercise</code></td><td><code>type</code>, <code>duration_seconds</code>, <code>kcal</code>, <code>meters</code></td><td>Dernier entraînement, minutes d’aujourd’hui et d’hier</td><td>Oui</td></tr>
+    <tr><th scope="row"><a href="#activity_rings">Anneaux d’activité</a></th><td><code>activity_rings</code></td><td><code>move_kcal</code>, <code>exercise_minutes</code>, <code>stand_hours</code>, chacun avec son objectif</td><td>Anneaux Bouger, M’entraîner et Me lever du jour</td><td>Oui&nbsp;; un iPhone seul n’a que l’anneau Bouger</td></tr>
+    <tr><th scope="row"><a href="#floors_climbed">Étages gravis</a></th><td><code>floors_climbed</code></td><td><code>floors</code></td><td>Total du jour</td><td>Inconnu</td></tr>
+    <tr><th scope="row"><a href="#walking_speed">Vitesse de marche</a></th><td><code>walking_speed</code></td><td><code>meters_per_second</code></td><td>Dernière valeur</td><td>Non, l’iPhone</td></tr>
+    <tr><th scope="row"><a href="#walking_step_length">Longueur de pas à la marche</a></th><td><code>walking_step_length</code></td><td><code>meters</code></td><td>Dernière valeur</td><td>Non, l’iPhone</td></tr>
+    <tr><th scope="row"><a href="#walking_asymmetry">Asymétrie de la marche</a></th><td><code>walking_asymmetry</code></td><td><code>percentage</code></td><td>Dernière valeur</td><td>Non, l’iPhone</td></tr>
+    <tr><th scope="row"><a href="#walking_double_support">Temps de double appui</a></th><td><code>walking_double_support</code></td><td><code>percentage</code></td><td>Dernière valeur</td><td>Non, l’iPhone</td></tr>
+    <tr><th scope="row"><a href="#walking_steadiness">Stabilité de la marche</a></th><td><code>walking_steadiness</code></td><td><code>percentage</code>, <code>classification</code></td><td>Dernière valeur</td><td>Inconnu</td></tr>
     <tr><th scope="row"><a href="#weight">Poids</a></th><td><code>weight</code></td><td><code>kilograms</code></td><td>Dernière valeur</td><td>Non</td></tr>
     <tr><th scope="row"><a href="#height">Taille</a></th><td><code>height</code></td><td><code>meters</code></td><td>Dernière valeur</td><td>Non</td></tr>
     <tr><th scope="row"><a href="#body_fat">Pourcentage de graisse corporelle</a></th><td><code>body_fat</code></td><td><code>percentage</code></td><td>Dernière valeur</td><td>Non</td></tr>
@@ -298,6 +305,9 @@
     <tr><th scope="row"><a href="#blood_glucose">Glycémie</a></th><td><code>blood_glucose</code></td><td><code>mmol_per_liter</code></td><td>Dernière valeur</td><td>Non</td></tr>
     <tr><th scope="row"><a href="#vo2_max">VO2 max</a></th><td><code>vo2_max</code></td><td><code>vo2_ml_per_min_per_kg</code></td><td>Dernière valeur</td><td>Oui, pendant certains entraînements</td></tr>
     <tr><th scope="row"><a href="#sleep">Sommeil</a></th><td><code>sleep</code></td><td><code>duration_seconds</code>, <code>stages</code></td><td>Durée du dernier sommeil, temps de sommeil et heures par phase</td><td>Oui, avec les phases</td></tr>
+    <tr><th scope="row"><a href="#sleeping_wrist_temperature">Température du poignet pendant le sommeil</a></th><td><code>sleeping_wrist_temperature</code></td><td><code>celsius</code></td><td>Dernière valeur</td><td>Oui, pendant le sommeil</td></tr>
+    <tr><th scope="row"><a href="#breathing_disturbances">Troubles respiratoires</a></th><td><code>breathing_disturbances</code></td><td><code>count</code>, par heure de sommeil</td><td>Dernière valeur, une par nuit</td><td>Series 9, Ultra 2 ou SE 3 et modèles suivants</td></tr>
+    <tr><th scope="row"><a href="#time_in_daylight">Temps à la lumière du jour</a></th><td><code>time_in_daylight</code></td><td><code>minutes</code></td><td>Total du jour</td><td>Oui</td></tr>
     <tr><th scope="row"><a href="#mindfulness">Pleine conscience</a></th><td><code>mindfulness</code></td><td><code>duration_seconds</code></td><td>Minutes par jour, dans les statistiques</td><td>Inconnu</td></tr>
     <tr><th scope="row"><a href="#hydration">Eau</a></th><td><code>hydration</code></td><td><code>liters</code></td><td>Dernière boisson</td><td>Non</td></tr>
     <tr><th scope="row"><a href="#nutrition">Nutrition</a></th><td><code>nutrition</code></td><td><code>calories</code>, grammes et 34 autres nutriments</td><td>Calories, protéines, glucides et lipides consommés aujourd’hui</td><td>Non</td></tr>
@@ -314,8 +324,8 @@
 <h2 id="which-source-writes-which-type">Quelle source écrit quel type</h2>
 
 <ul>
-  <li><strong>Apple Watch</strong> : pas, distance, énergie active et au repos, entraînements, fréquence cardiaque, fréquence cardiaque au repos, variabilité de la fréquence cardiaque, sommeil avec ses phases, fréquence respiratoire pendant le sommeil, VO2 max pendant certains entraînements en extérieur, et oxygène sanguin sur les modèles et dans les régions où il existe. Le guide <a href="/fr/life-dashboard/apple-watch-home-assistant/">L’Apple Watch dans Home Assistant</a> donne les détails et les pages d’Apple.</li>
-  <li><strong>iPhone</strong> : pas et distance. Un iPhone sans montre n’enregistre généralement pas d’énergie au repos&nbsp;: <code>total_calories</code> vient donc surtout avec une montre.</li>
+  <li><strong>Apple Watch</strong> : pas, distance, énergie active et au repos, entraînements, fréquence cardiaque, fréquence cardiaque au repos, variabilité de la fréquence cardiaque, sommeil avec ses phases, fréquence respiratoire pendant le sommeil, VO2 max pendant certains entraînements en extérieur, et oxygène sanguin sur les modèles et dans les régions où il existe, et à partir de l’application 1.15.0 les anneaux d’activité, le temps à la lumière du jour, la température du poignet pendant le sommeil et, sur les modèles récents, les troubles respiratoires. Le guide <a href="/fr/life-dashboard/apple-watch-home-assistant/">L’Apple Watch dans Home Assistant</a> donne les détails et les pages d’Apple.</li>
+  <li><strong>iPhone</strong> : pas, distance et types liés à la marche. Un iPhone sans montre n’enregistre généralement pas d’énergie au repos&nbsp;: <code>total_calories</code> vient donc surtout avec une montre.</li>
   <li><strong>Autres applications et appareils</strong> : les applications d’autres montres, bagues et balances, comme Garmin Connect, Oura et Withings, peuvent écrire dans Apple Santé, tout comme les applications où vous notez votre alimentation, l’eau, votre cycle ou vos méditations. Ce qu’elles écrivent dépend de l’application et de vos réglages dans celle-ci&nbsp;; chaque enregistrement nomme l’application dans <code>source</code>.</li>
 </ul>
 
@@ -337,6 +347,35 @@
 
 <h3 id="exercise">Entraînements</h3>
 <p>Clé <code>exercise</code>&nbsp;: <code>type</code>, <code>start_time</code>, <code>end_time</code> et <code>duration_seconds</code>, d’après les entraînements d’Apple Santé. <code>type</code> est l’activité en snake_case, par exemple <code>running</code>, <code>walking</code>, <code>downhill_skiing</code> ou <code>hiit</code> ; <code>other</code> correspond au type Autre d’Apple, ou à une activité d’un iOS plus récent que l’application. <code>duration_seconds</code> inclut les pauses et peut donc dépasser la durée d’entraînement qu’affiche l’app Santé. Android envoie ici un numéro sous forme de chaîne, par exemple <code>"56"</code> pour la course à pied.</p>
+<p>À partir de l’application 1.15.0, un entraînement porte aussi <code>kcal</code>, son énergie active, et <code>meters</code>, sa distance&nbsp;: ce sont les chiffres d’Apple Santé pour cet entraînement, ceux qu’affiche l’app Forme. <code>kcal</code> n’est envoyé que si <strong>Énergie active</strong> est activé, et <code>meters</code> que si <strong>Distance</strong> l’est. Un entraînement sans ce chiffre, par exemple une séance de musculation pour <code>meters</code>, n’a pas ce champ plutôt qu’un 0. L’intégration 1.8.0 ou plus récente s’en sert pour les calories, la distance et l’allure de l’entraînement dans Home Assistant.</p>
+
+<h3 id="activity_rings">Anneaux d’activité</h3>
+<p>Clé <code>activity_rings</code>&nbsp;: un enregistrement par jour, avec <code>date</code>, <code>move_kcal</code> et <code>move_goal_kcal</code>, <code>exercise_minutes</code> et <code>exercise_goal_minutes</code>, <code>stand_hours</code> et <code>stand_goal_hours</code>. Seul un iPhone l’envoie, à partir de l’application 1.15.0. Les chiffres viennent du résumé d’activité d’Apple Santé&nbsp;: ils correspondent donc à ceux de l’app Forme.</p>
+<ul>
+  <li>Un jour n’a pas d’<code>uuid</code>. Il revient chaque fois qu’il a changé&nbsp;: remplacez donc ce que vous avez pour cette <code>date</code>.</li>
+  <li>Un objectif est envoyé quand Apple Santé en a un, et un anneau sans objectif ni progression est laissé de côté. Un iPhone sans Apple Watch n’a que l’anneau Bouger.</li>
+  <li>Dans Home Assistant, avec l’intégration 1.8.0 ou plus récente, le jour devient <code>move_ring_today</code> en kcal, <code>exercise_ring_today</code> en minutes et <code>stand_ring_today</code> en heures, chacun avec son objectif en attribut et une statistique par jour.</li>
+</ul>
+
+<h3 id="floors_climbed">Étages gravis</h3>
+<p>Clé <code>floors_climbed</code>&nbsp;: <code>floors</code>, un nombre entier, sur un intervalle. Ce sont les étages gravis d’Apple Santé, environ 3 mètres de montée chacun, sous la clé de l’application Android. À partir de l’application 1.15.0. Le total du jour est <code>floors_climbed</code> dans <code>daily_totals</code>, et dans Home Assistant le capteur <code>floors_climbed_today</code>, avec l’intégration 1.8.0 ou plus récente.</p>
+
+<h3 id="walking_speed">Vitesse de marche</h3>
+<p>Clé <code>walking_speed</code>&nbsp;: <code>meters_per_second</code>, sur un tronçon allant de <code>start_time</code> à <code>end_time</code>. Un iPhone porté dans une poche près de la taille la mesure quand vous marchez sur terrain plat. Le <code>speed</code> d’Android est un autre enregistrement, la vitesse pendant un entraînement&nbsp;: la vitesse de marche a donc sa propre clé.</p>
+
+<h3 id="walking_step_length">Longueur de pas à la marche</h3>
+<p>Clé <code>walking_step_length</code>&nbsp;: <code>meters</code>, sur un tronçon de marche.</p>
+
+<h3 id="walking_asymmetry">Asymétrie de la marche</h3>
+<p>Clé <code>walking_asymmetry</code>&nbsp;: <code>percentage</code>, de 0 à 100&nbsp;: la part d’une marche pendant laquelle un pied a avancé plus vite que l’autre.</p>
+
+<h3 id="walking_double_support">Temps de double appui</h3>
+<p>Clé <code>walking_double_support</code>&nbsp;: <code>percentage</code>, de 0 à 100&nbsp;: la part d’une marche pendant laquelle les deux pieds sont au sol.</p>
+
+<h3 id="walking_steadiness">Stabilité de la marche</h3>
+<p>Clé <code>walking_steadiness</code>&nbsp;: <code>percentage</code>, le score d’Apple Santé de 0 à 100 sur plusieurs jours, et <code>classification</code>, le niveau sous lequel l’app Santé le désigne&nbsp;: <code>ok</code>, <code>low</code> ou <code>very_low</code>.</p>
+
+<p>Les cinq types liés à la marche ne viennent que d’un iPhone, à partir de l’application 1.15.0. Dans Home Assistant, chacun est un capteur avec la dernière valeur, avec l’intégration 1.8.0 ou plus récente, et une moyenne, un minimum et un maximum par heure dans les statistiques.</p>
 
 <h2 id="body">Corps</h2>
 
@@ -361,7 +400,7 @@
 <p>Clé <code>resting_heart_rate</code>&nbsp;: <code>bpm</code>, un nombre entier, à un instant donné.</p>
 
 <h3 id="heart_rate_variability">Variabilité de la fréquence cardiaque</h3>
-<p>Clé <code>heart_rate_variability</code>&nbsp;: <code>heart_rate_variability_millis</code>, à un instant donné. C’est le SDNN, la mesure qu’Apple Santé enregistre. Android envoie sous la même clé le RMSSD, celle que Santé Connect (Health Connect) enregistre&nbsp;; ce n’est pas le même chiffre&nbsp;: gardez-les donc séparés. Jusqu’à 500 nouveaux enregistrements par synchronisation.</p>
+<p>Clé <code>heart_rate_variability</code>&nbsp;: <code>heart_rate_variability_millis</code>, à un instant donné. C’est le SDNN, la mesure qu’Apple Santé enregistre. Android envoie sous la même clé le RMSSD, celle que Santé Connect enregistre&nbsp;; ce n’est pas le même chiffre&nbsp;: gardez-les donc séparés. Jusqu’à 500 nouveaux enregistrements par synchronisation.</p>
 
 <h3 id="blood_pressure">Tension artérielle</h3>
 <p>Clé <code>blood_pressure</code>&nbsp;: <code>systolic</code> et <code>diastolic</code> en mmHg, à un instant donné, par mesure&nbsp;: les deux valeurs qu’une application a enregistrées ensemble. Pour les rares applications qui les enregistrent séparément, elles sont appariées quand elles se suivent à moins d’une seconde. Une valeur sans son autre moitié n’est pas envoyée. <code>uuid</code> est celui de l’échantillon systolique.</p>
@@ -397,6 +436,20 @@
 <h3 id="mindfulness">Pleine conscience</h3>
 <p>Clé <code>mindfulness</code>&nbsp;: <code>start_time</code>, <code>end_time</code> et <code>duration_seconds</code>, d’après les applications qui écrivent des séances de pleine conscience dans Apple Santé. Pas de <code>title</code>, qu’Android peut envoyer.</p>
 
+<h3 id="sleeping_wrist_temperature">Température du poignet pendant le sommeil</h3>
+<p>Clé <code>sleeping_wrist_temperature</code>&nbsp;: <code>celsius</code>, sur une nuit allant de <code>start_time</code> à <code>end_time</code>, telle qu’une Apple Watch l’a mesurée au poignet. Seul un iPhone l’envoie, à partir de l’application 1.15.0. C’est la température elle-même&nbsp;: l’app Santé affiche l’écart par rapport à votre propre valeur de référence, qu’Apple Santé ne donne pas aux applications. Dans Home Assistant, c’est un capteur avec la dernière valeur, avec l’intégration 1.8.0 ou plus récente.</p>
+
+<h3 id="breathing_disturbances">Troubles respiratoires</h3>
+<p>Clé <code>breathing_disturbances</code>&nbsp;: <code>count</code>, un enregistrement par nuit. C’est le nombre de troubles respiratoires par heure de sommeil, avec 2 décimales&nbsp;: une nuit donne donc 6.24 et non un nombre entier. Seul un iPhone l’envoie, à partir de l’application 1.15.0. C’est une estimation tirée des mouvements du poignet, pas un diagnostic.</p>
+<ul>
+  <li>Il faut iOS 18 et une Apple Watch Series 9 ou un modèle suivant, une Ultra 2 ou un modèle suivant, ou une SE 3, sous watchOS 11 ou plus récent, portée pendant qu’elle suit le sommeil. Sous iOS 17, l’application n’a pas d’interrupteur pour ce type.</li>
+  <li>L’app Santé qualifie une nuit de Non élevés ou d’Élevés. Cette mention ne figure pas dans le payload, seulement le chiffre sur lequel elle repose.</li>
+  <li>Dans Home Assistant, c’est un capteur en événements par heure, une valeur par nuit, avec l’intégration 1.8.0 ou plus récente.</li>
+</ul>
+
+<h3 id="time_in_daylight">Temps à la lumière du jour</h3>
+<p>Clé <code>time_in_daylight</code>&nbsp;: <code>minutes</code>, sur un intervalle, telles qu’une Apple Watch les a mesurées. Seul un iPhone l’envoie, à partir de l’application 1.15.0. Le total du jour est <code>time_in_daylight_minutes</code> dans <code>daily_totals</code>, et dans Home Assistant le capteur <code>time_in_daylight_today</code>, en minutes, avec l’intégration 1.8.0 ou plus récente.</p>
+
 <h2 id="food-and-drink">Alimentation et boissons</h2>
 
 <h3 id="hydration">Eau</h3>
@@ -429,17 +482,23 @@
 
 <p>Avec MQTT, les entrées du suivi du cycle ne sont pas publiées, car un topic retained n’est pas un endroit pour des données de santé reproductive&nbsp;; la température basale, elle, l’est. L’intégration Home Assistant et un webhook les reçoivent toutes.</p>
 
-<h2 id="the-five-android-keys-an-iphone-never-sends">Les cinq clés Android qu’un iPhone n’envoie jamais</h2>
+<h2 id="the-eleven-android-keys-an-iphone-never-sends">Les onze clés Android qu’un iPhone n’envoie jamais</h2>
 
-<div class="table-wrap" tabindex="0" role="region" aria-label="Les cinq clés Android qu’un iPhone n’envoie jamais"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Les onze clés Android qu’un iPhone n’envoie jamais"><table>
   <thead>
     <tr><th scope="col">Clé Android</th><th scope="col">Pourquoi</th></tr>
   </thead>
   <tbody>
     <tr><th scope="row"><code>speed</code></th><td>L’application iPhone ne lit pas encore la vitesse.</td></tr>
+    <tr><th scope="row"><code>power</code></th><td>Pas encore lue. Apple Santé a la puissance à vélo et en course à pied.</td></tr>
+    <tr><th scope="row"><code>cycling_pedaling_cadence</code></th><td>Pas encore lue.</td></tr>
+    <tr><th scope="row"><code>wheelchair_pushes</code></th><td>Pas encore lue.</td></tr>
+    <tr><th scope="row"><code>steps_cadence</code></th><td>Apple Santé n’a pas de type pour la cadence de pas.</td></tr>
+    <tr><th scope="row"><code>elevation_gained</code></th><td>Apple Santé n’a pas de type propre pour le dénivelé. Il compte les étages, qui partent sous <code>floors_climbed</code>.</td></tr>
+    <tr><th scope="row"><code>planned_exercise</code></th><td>Apple Santé contient les entraînements effectués, pas ceux qui sont planifiés.</td></tr>
     <tr><th scope="row"><code>bone_mass</code></th><td>Apple Santé n’a pas de type pour la masse osseuse.</td></tr>
     <tr><th scope="row"><code>body_water_mass</code></th><td>Apple Santé n’a pas de type pour l’eau corporelle.</td></tr>
-    <tr><th scope="row"><code>skin_temperature</code></th><td>Apple Santé enregistre la température absolue au poignet pendant le sommeil, pas l’écart par rapport à une valeur de référence que transporte cette clé.</td></tr>
+    <tr><th scope="row"><code>skin_temperature</code></th><td>Apple Santé enregistre la température absolue au poignet pendant le sommeil, pas l’écart par rapport à une valeur de référence que transporte cette clé. La température elle-même part sous <code>sleeping_wrist_temperature</code>.</td></tr>
     <tr><th scope="row"><code>basal_metabolic_rate</code></th><td>Apple Santé enregistre l’énergie au repos par intervalle, pas un taux par jour. Elle part dans <code>total_calories</code>.</td></tr>
   </tbody>
 </table></div>
@@ -473,11 +532,11 @@
   <h2 id="faq">Questions fréquentes</h2>
   <details>
     <summary>Combien de types Apple Santé l’application iPhone lit-elle&nbsp;?</summary>
-    <p>28, chacun désactivé tant que vous ne l’activez pas sous <strong>Données à envoyer</strong>. Les règles envoient deux clés, le flux et les périodes&nbsp;: un iPhone envoie donc 29 clés de payload.</p>
+    <p>38 à partir de l’application 1.15.0, chacun désactivé tant que vous ne l’activez pas sous <strong>Données à envoyer</strong>. Sous iOS 17, il y en a 37, sans les troubles respiratoires. Les règles envoient deux clés, le flux et les périodes&nbsp;: un iPhone peut donc envoyer 39 clés de payload.</p>
   </details>
   <details>
     <summary>Pourquoi l’iPhone n’envoie-t-il ni la masse osseuse ni la température cutanée&nbsp;?</summary>
-    <p>Apple Santé n’a pas de type pour la masse osseuse ni pour l’eau corporelle, et il enregistre la température absolue au poignet pendant le sommeil plutôt que l’écart par rapport à une valeur de référence que transporte le payload commun. Le métabolisme de base part dans <code>total_calories</code>.</p>
+    <p>Apple Santé n’a pas de type pour la masse osseuse ni pour l’eau corporelle, et il enregistre la température absolue au poignet pendant le sommeil plutôt que l’écart par rapport à une valeur de référence que transporte le payload commun. Cette température part sous sa propre clé, <code>sleeping_wrist_temperature</code>. Le métabolisme de base part dans <code>total_calories</code>.</p>
   </details>
   <details>
     <summary>La variabilité de la fréquence cardiaque (HRV) d’un iPhone est-elle la même que celle d’Android&nbsp;?</summary>
@@ -485,11 +544,11 @@
   </details>
   <details>
     <summary>Quels types deviennent des capteurs dans Home Assistant&nbsp;?</summary>
-    <p>20 des 28, la tension artérielle comptant pour deux capteurs. Les entraînements donnent un capteur du dernier entraînement et les minutes d’aujourd’hui et d’hier, et les entraînements et la pleine conscience comptent dans les statistiques quotidiennes, en heures. À partir de l’intégration 1.2.0, vos repas s’additionnent pour donner les calories, les protéines, les glucides et les lipides consommés aujourd’hui. Les repas pris un par un et le suivi du cycle n’ont pas de capteur&nbsp;; un webhook les reçoit en entier.</p>
+    <p>30 des 38 avec l’intégration 1.8.0 ou plus récente, la tension artérielle comptant pour deux capteurs et les anneaux d’activité pour trois. Avec MQTT, cela fait 33 capteurs pour ces 30 types. Les entraînements donnent un capteur du dernier entraînement et les minutes d’aujourd’hui et d’hier, et les entraînements et la pleine conscience comptent dans les statistiques quotidiennes, en heures. À partir de l’intégration 1.2.0, vos repas s’additionnent pour donner les calories, les protéines, les glucides et les lipides consommés aujourd’hui. Les repas pris un par un et le suivi du cycle n’ont pas de capteur&nbsp;; un webhook les reçoit en entier.</p>
   </details>
   <details>
     <summary>L’application lit-elle le Temps d’écran ou l’ECG&nbsp;?</summary>
-    <p>Non. Le Temps d’écran ne peut pas quitter l’iPhone&nbsp;: iOS ne le montre qu’à l’intérieur d’un bac à sable qui ne peut rien envoyer vers l’extérieur. Tout ce qui ne fait pas partie des 28 types reste dans Apple Santé.</p>
+    <p>Non. Le Temps d’écran ne peut pas quitter l’iPhone&nbsp;: iOS ne le montre qu’à l’intérieur d’un bac à sable qui ne peut rien envoyer vers l’extérieur. Tout ce qui ne fait pas partie des 38 types reste dans Apple Santé.</p>
   </details>
 </section>
     </article>

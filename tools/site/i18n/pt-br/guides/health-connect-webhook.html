@@ -3,13 +3,13 @@ title: Health Connect webhook: seus dados em JSON | Life Dashboard
 description: O Life Dashboard para Android, app de código aberto, envia os dados do Health Connect para o seu webhook em JSON assinado, do Samsung Health, Garmin e outros.
 primary query: health connect webhook
 secondary queries: exportar dados health connect, health connect json, health connect api, health connect node-red, health connect grafana, health connect influxdb, dados de saúde no próprio servidor
-updated: 2026-11-20
+updated: 2026-11-29
 published: 2026-10-06
 -->
 
 <h1>Como enviar os dados do Conexão Saúde (Health Connect) para o meu próprio webhook em JSON?</h1>
 
-<p>O Life Dashboard para Android, um app de código aberto, lê o Conexão Saúde (Health Connect) conforme uma agenda e envia cada registro novo para as URLs que você informar, como um POST HTTPS com corpo em JSON. Cada payload traz os registros dos tipos que você ativou (34 ao todo, de passos e fases do sono a frequência cardíaca, peso e pressão arterial), cada um com um <code>uuid</code> estável e o app que o gravou, além de totais diários que contam uma caminhada uma vez só.</p>
+<p>O Life Dashboard para Android, um app de código aberto, lê o Conexão Saúde (Health Connect) conforme uma agenda e envia cada registro novo para as URLs que você informar, como um POST HTTPS com corpo em JSON. Cada payload traz os registros dos tipos que você ativou (41 ao todo, de passos e fases do sono a frequência cardíaca, peso e pressão arterial), cada um com um <code>uuid</code> estável e o app que o gravou, além de totais diários que contam uma caminhada uma vez só.</p>
 
 <p>Com um segredo definido, toda requisição é assinada com HMAC-SHA256 em um cabeçalho <code>X-Signature</code>, e os payloads que não puderam ser entregues esperam em uma fila de saída no celular até a próxima sincronização. Qualquer receptor que aceite JSON serve, incluindo o n8n, o Node-RED, um script pequeno ou a stack Life Dashboard com Postgres e Grafana.</p>
 
@@ -74,7 +74,7 @@ published: 2026-10-06
   ]
 }</code></pre>
 
-<p>O <code>source</code> de um registro é o nome do pacote do app que o gravou. A <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook.md">referência do payload</a> documenta todos os tipos, e um <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook-schema.json">JSON Schema</a> permite validar o que chega.</p>
+<p>O <code>source</code> de um registro é o nome do pacote do app que o gravou. A <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook.md">referência do payload</a> documenta todos os tipos, e um <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook-schema.json">JSON Schema</a> permite validar o que chega. A partir do app 1.36.0, um treino em <code>exercise</code> também traz <code>kcal</code> e <code>meters</code>, as calorias ativas e a distância que o próprio app dele registrou, enquanto <strong>Calorias ativas queimadas</strong> e <strong>Distância</strong> estão ativados.</p>
 
 <h2>Confira a assinatura</h2>
 

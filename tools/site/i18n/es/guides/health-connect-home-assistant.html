@@ -3,7 +3,7 @@ title: Health Connect en Home Assistant: integración | Life Dashboard
 description: Pasos, sueño, frecuencia cardíaca y peso de Samsung Health, Garmin, Fitbit u Oura como sensores de Home Assistant, cada día en su fecha, con un código QR.
 primary query: health connect home assistant
 secondary queries: garmin home assistant health connect, oura home assistant, withings home assistant, sensor de pasos home assistant, sensor de sueño home assistant, sensor de frecuencia cardíaca home assistant, integración health connect home assistant, health connect home assistant integration
-updated: 2026-11-20
+updated: 2026-11-29
 published: 2026-10-06
 -->
 
@@ -65,7 +65,7 @@ published: 2026-10-06
 <h2>Qué obtienes</h2>
 
 <ul>
-  <li><strong>Sensores</strong> para 27 de los 34 tipos: los pasos, la distancia y las calorías de hoy (por ejemplo <code>sensor.pixel_8_steps_today</code>), y la última frecuencia cardíaca, la frecuencia cardíaca en reposo, la HRV, el último sueño, el peso, la presión arterial, la glucosa, el último entrenamiento, lo que comiste hoy y más. Los valores más recientes indican la app que los escribió. Cuáles recibes depende de la app de tu reloj; consulta la tabla de arriba.</li>
+  <li><strong>Sensores</strong> para 33 de los 41 tipos: los pasos, la distancia y las calorías de hoy (por ejemplo <code>sensor.pixel_8_steps_today</code>), y la última frecuencia cardíaca, la frecuencia cardíaca en reposo, la HRV, el último sueño, el peso, la presión arterial, la glucosa, el último entrenamiento, lo que comiste hoy y más. Los valores más recientes indican la app que los escribió. Cuáles recibes depende de la app de tu reloj; consulta la tabla de arriba.</li>
   <li><strong>Historial</strong> en las estadísticas a largo plazo: un valor por día para los pasos, la distancia en km, las calorías, el tiempo de sueño, de ejercicio y de mindfulness en horas, la hidratación y el tiempo de pantalla en horas, y la media, el mínimo y el máximo por hora para la frecuencia cardíaca, el peso y otras mediciones. Usa la tarjeta <strong>Gráfico de estadísticas</strong>; <a href="https://github.com/owen282000/life-dashboard-ha/blob/main/docs/entities.md">Sensores y estadísticas</a> enumera cada entidad.</li>
   <li><strong>Fases del sueño.</strong> Con la integración 1.1.0 o posterior, el sueño profundo, ligero y REM, el tiempo despierto y el tiempo dormido de cada noche se convierten en sensores y estadísticas, y la <a href="../sleep-stages-home-assistant/">Life Dashboard Sleep Card</a> dibuja la noche como un hipnograma.</li>
   <li><strong>Sin contar dos veces.</strong> Los pasos, la distancia y las calorías usan los totales diarios de Health Connect, así que un paseo que registran el teléfono y el reloj se cuenta una sola vez.</li>
@@ -90,7 +90,7 @@ published: 2026-10-06
 
 <h2>MQTT como alternativa</h2>
 
-<p>Si ya tienes un broker MQTT en marcha, toca en su lugar <strong>Agregar destino</strong> (si aún no hay nada configurado, <strong>Usar tu propio servidor</strong>) en la pestaña <strong>Salud</strong>, después <strong>Broker MQTT</strong>, activa <strong>Activar publicación MQTT</strong>, rellena los datos del broker y toca <strong>Guardar</strong>. Los sensores de 25 tipos y del tiempo de pantalla aparecen en un dispositivo llamado Life Dashboard Companion, sin YAML. Elige una sola ruta; con las dos a la vez tendrás dos dispositivos con los mismos números.</p>
+<p>Si ya tienes un broker MQTT en marcha, toca en su lugar <strong>Agregar destino</strong> (si aún no hay nada configurado, <strong>Usar tu propio servidor</strong>) en la pestaña <strong>Salud</strong>, después <strong>Broker MQTT</strong>, activa <strong>Activar publicación MQTT</strong>, rellena los datos del broker y toca <strong>Guardar</strong>. Los sensores de 31 tipos y del tiempo de pantalla aparecen en un dispositivo llamado Life Dashboard Companion, sin YAML. Elige una sola ruta; con las dos a la vez tendrás dos dispositivos con los mismos números.</p>
 
 <table>
   <thead>

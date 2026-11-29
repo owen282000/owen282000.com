@@ -178,7 +178,7 @@
           "name": "¿En qué se diferencia de los sensores de Apple Health de la app Companion de Home Assistant?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Conserva la app Companion para la presencia y las notificaciones. Sus sensores de Apple Health muestran el total de hoy o la lectura más reciente, y su historial empieza el día en que los activas. Esta app envía cada registro de 28 tipos, rellena todo tu historial en Home Assistant con un backfill y además envía a MQTT o a un webhook."
+            "text": "Conserva la app Companion para la presencia y las notificaciones. Sus sensores de Apple Health muestran el total de hoy o la lectura más reciente, y su historial empieza el día en que los activas. Esta app envía cada registro de 38 tipos, rellena todo tu historial en Home Assistant con un backfill y además envía a MQTT o a un webhook."
           }
         },
         {
@@ -327,7 +327,7 @@
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Ruta de navegación"><a href="/es/life-dashboard/">Life Dashboard</a><span aria-hidden="true">/</span><span aria-current="page">App para iPhone</span></nav>
       <h1>Apple Health, enviado desde tu iPhone a tu propio servidor</h1>
-      <p class="lead">Life Dashboard para iPhone es una app de código abierto (licencia MIT) que lee 28 tipos de Apple Health (la app Salud) y los envía a Home Assistant, a un broker MQTT o a tu propio webhook. Envía el mismo payload que la app para Android, así que los dos teléfonos pueden compartir un mismo servidor.</p>
+      <p class="lead">Life Dashboard para iPhone es una app de código abierto (licencia MIT) que lee 38 tipos de Apple Health (la app Salud) y los envía a Home Assistant, a un broker MQTT o a tu propio webhook. Envía el mismo payload que la app para Android, así que los dos teléfonos pueden compartir un mismo servidor.</p>
       <div class="badges"><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-es-ios&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Descárgala en App Store" width="120" height="40" loading="lazy"></a></div>
       <p class="fineprint">6,99&nbsp;€, pago único, en App Store, sin suscripción.</p>
       <p class="fineprint"><a class="nowrap" href="https://github.com/owen282000/life-dashboard-companion-app-ios#build-and-install">Compilar con Xcode</a></p>
@@ -343,7 +343,7 @@
   <div class="wrap">
     <h2 class="sr-only">Qué hace</h2>
     <div class="highlights">
-        <div class="hl-lead"><h3>28 tipos de Apple Health</h3><p>Pasos, fases del sueño, frecuencia cardíaca, HRV, peso, presión arterial, glucosa, VO2 máx., entrenamientos, nutrición y seguimiento del ciclo. Todos empiezan desactivados.</p></div>
+        <div class="hl-lead"><h3>38 tipos de Apple Health</h3><p>Los anillos de actividad con sus objetivos, pasos, fases del sueño, frecuencia cardíaca, HRV, peso, presión arterial, glucosa, VO2 máx., entrenamientos, métricas de la forma de caminar, nutrición y seguimiento del ciclo. Todos empiezan desactivados, y los diez más nuevos llegan con la versión 1.15.0.</p></div>
         <ul class="hl-list"><li><h3>Cada registro, más los totales diarios</h3><p>Cada registro indica la app o el dispositivo que lo escribió. Los totales diarios cuentan una sola vez un paseo que registraron el iPhone y el Apple Watch.</p></li><li><h3>Todo tu historial</h3><p>Un backfill, el envío de tu historial anterior, desde 30 días hasta 5 años, o todo lo que tenga Apple Health. Un registro que borras en Apple Health se comunica a tu servidor en la siguiente sincronización.</p></li><li><h3>El mismo payload que en Android</h3><p>Las claves, las unidades y la firma de la app para Android, así que un mismo Home Assistant o un mismo receptor acepta los dos teléfonos.</p></li><li><h3>Sincroniza en segundo plano</h3><p>Un intervalo u horas fijas, con horas de silencio. La mayoría de las sincronizaciones llegan al desbloquear el iPhone; una automatización de Atajos te da una hora exacta.</p></li><li><h3>Widget, Centro de control, Siri</h3><p>Consulta la última sincronización en tu pantalla de inicio y sincroniza desde ahí, desde el Centro de control en iOS 18 o con Siri.</p></li></ul>
     </div>
   </div>
@@ -357,7 +357,7 @@
         <h2>Apple Health en Home Assistant, con un código QR o por MQTT</h2>
         <p>La integración Life Dashboard se vincula con un código QR y guarda cada día en las estadísticas a largo plazo. Por MQTT, Home Assistant Discovery crea los sensores sin YAML, desde la primera sincronización.</p>
         <ul class="ticks">
-          <li>20 de los 28 tipos como sensores <span>Los pasos, la distancia y las calorías de hoy, y la última frecuencia cardíaca, HRV, sueño, peso, presión arterial, glucosa y VO2 máx. La integración agrega el último entrenamiento, las fases del sueño y lo que has comido hoy.</span></li>
+          <li>30 de los 38 tipos como sensores <span>Los pasos, la distancia, las calorías y los anillos de actividad de hoy, y la última frecuencia cardíaca, HRV, sueño, peso, presión arterial, glucosa y VO2 máx. La integración agrega el último entrenamiento, las fases del sueño y lo que has comido hoy.</span></li>
           <li>Todo tu historial <span>Con la integración, los días del backfill quedan en su propia fecha, hasta donde Apple Health tenga datos. Los entrenamientos y el mindfulness cuentan como horas por día.</span></li>
           <li>Su propio dispositivo MQTT y su topic base <span>lifedashboard-ios, así que un iPhone nunca choca con un teléfono Android en el mismo broker.</span></li>
         </ul>
@@ -448,7 +448,7 @@
       </details>
       <details>
         <summary>¿En qué se diferencia de los sensores de Apple Health de la app Companion de Home Assistant?</summary>
-        <p>Conserva la app Companion para la presencia y las notificaciones. Sus sensores de Apple Health muestran el total de hoy o la lectura más reciente, y su historial empieza el día en que los activas. Esta app envía cada registro de 28 tipos, rellena todo tu historial en Home Assistant con un backfill y además envía a MQTT o a un webhook.</p>
+        <p>Conserva la app Companion para la presencia y las notificaciones. Sus sensores de Apple Health muestran el total de hoy o la lectura más reciente, y su historial empieza el día en que los activas. Esta app envía cada registro de 38 tipos, rellena todo tu historial en Home Assistant con un backfill y además envía a MQTT o a un webhook.</p>
       </details>
       <details>
         <summary>¿Pueden un iPhone y un teléfono Android compartir un mismo Home Assistant?</summary>
@@ -484,7 +484,7 @@
       <li><a href="/es/life-dashboard/apple-watch-home-assistant/"><b>Apple Watch en Home Assistant</b><span>Frecuencia cardíaca, HRV, fases del sueño, entrenamientos y VO2 máx. del reloj, a través de Apple Health.</span></a></li>
       <li><a href="/es/life-dashboard/apple-health-webhook/"><b>Apple Health a un webhook</b><span>JSON firmado desde Apple Health, de forma automática: el payload, los reintentos, los borrados y Atajos.</span></a></li>
       <li><a href="/es/life-dashboard/apple-health-n8n/"><b>Apple Health a n8n</b><span>El mismo nodo Webhook y la misma comprobación HMAC que en Android, y lo que cambia en el payload de un iPhone.</span></a></li>
-      <li><a href="/es/life-dashboard/apple-health-tipos-de-datos/"><b>Tipos de datos de Apple Health, app por app</b><span>Los 28 tipos que lee la app para iPhone, con las claves del payload, las unidades y qué los escribe.</span></a></li>
+      <li><a href="/es/life-dashboard/apple-health-tipos-de-datos/"><b>Tipos de datos de Apple Health, app por app</b><span>Los 38 tipos que lee la app para iPhone, con las claves del payload, las unidades y qué los escribe.</span></a></li>
       <li><a href="/es/life-dashboard/health-connect-webhook/"><b>Health Connect a un webhook</b><span>El payload JSON, las firmas, los reintentos y receptores para n8n y Node-RED.</span></a></li>
       <li><a href="/es/life-dashboard/api-health-connect-apple-health/"><b>Una API web para Health Connect o Apple Health</b><span>Por qué ninguno de los dos tiene una, y cómo llevar los datos a tu servidor de todos modos.</span></a></li>
       <li><a href="/es/life-dashboard/datos-de-salud-mcp/"><b>Health Connect y Apple Health por MCP</b><span>El servidor MCP de solo lectura del stack permite que un modelo local o Claude lea tu historial. También funciona en Europa.</span></a></li>

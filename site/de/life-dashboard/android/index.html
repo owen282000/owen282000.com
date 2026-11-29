@@ -132,7 +132,7 @@
         "operatingSystem": "Android 8.0 oder neuer (Gesundheitsdaten: Android 9 oder neuer mit Health Connect)",
         "applicationSubCategory": "Hausautomation",
         "featureList": [
-          "Liest 34 Datentypen aus Health Connect",
+          "Liest 41 Datentypen aus Health Connect",
           "Bildschirmzeit pro App",
           "Home-Assistant-Integration mit QR-Kopplung und deinem ganzen Verlauf",
           "MQTT Discovery für Home Assistant",
@@ -154,7 +154,7 @@
           "name": "Welche Health-Connect-Typen werden zu Sensoren in Home Assistant?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "27 der 34 über die Integration, 25 über MQTT. Achtsamkeit, sexuelle Aktivität und die fünf Typen des Zyklusprotokolls sind Ereignisse und keine Werte, deshalb bekommen sie keinen Sensor; die Integration zählt die Achtsamkeitszeit pro Tag. In der Integration bekommen Trainings einen Sensor für das letzte Training und die Minuten von heute und gestern, und ab Version 1.2.0 summieren sich deine Mahlzeiten zu den Kalorien, dem Eiweiß, den Kohlenhydraten und dem Fett, die du heute gegessen hast. Ein eigener Webhook bekommt diese Datensätze vollständig."
+            "text": "33 der 41 über die Integration, ab Version 1.8.0, und 31 über MQTT. Achtsamkeit, sexuelle Aktivität, die fünf Typen des Zyklusprotokolls und geplante Trainings sind Ereignisse und keine Werte, deshalb bekommen sie keinen Sensor; die Integration zählt die Achtsamkeitszeit pro Tag. In der Integration bekommen Trainings einen Sensor für das letzte Training und die Minuten von heute und gestern, und ab Version 1.2.0 summieren sich deine Mahlzeiten zu den Kalorien, dem Eiweiß, den Kohlenhydraten und dem Fett, die du heute gegessen hast. Ein eigener Webhook bekommt diese Datensätze vollständig."
           }
         },
         {
@@ -370,7 +370,7 @@
   <div class="wrap">
     <h2 class="sr-only">Was es kann</h2>
     <div class="highlights">
-        <div class="hl-lead"><h3>34 Health-Connect-Typen</h3><p>Schritte, Schlafphasen, Herzfrequenz, HRV, Gewicht, Blutdruck, Blutzucker, Trainings, Ernährung und Zyklusprotokoll, jeder Typ mit eigenem Schalter.</p></div>
+        <div class="hl-lead"><h3>41 Health-Connect-Typen</h3><p>Schritte, erklommene Stockwerke, Schlafphasen, Herzfrequenz, HRV, Gewicht, Blutdruck, Blutzucker, Trainings mit ihren Kalorien und ihrer Distanz, Leistung beim Radfahren, Ernährung und Zyklusprotokoll, jeder Typ mit eigenem Schalter.</p></div>
         <ul class="hl-list"><li><h3>Jeder Datensatz, mit seiner Quelle</h3><p>Jeder Datensatz geht mit einer festen ID und der App raus, die ihn geschrieben hat. Die Tagessummen zählen einen Spaziergang nur einmal.</p></li><li><h3>Dein ganzer Verlauf</h3><p>Ein Backfill trägt nach, von 30 Tagen bis 5 Jahren oder alles, was Health Connect hat. In Home Assistant landet jeder Tag auf seinem eigenen Datum in den Langzeitstatistiken.</p></li><li><h3>Bildschirmzeit pro App</h3><p>Minuten im Vordergrund für jede App, mit einer Tagesgrenze, die du festlegst, und einem Filter, der ausgewählte Apps aus dem Gesendeten heraushält.</p></li><li><h3>Drei Wege nach draußen</h3><p>Die Life-Dashboard-Integration, MQTT mit Home Assistant Discovery oder ein beliebiger Webhook, der einen JSON-POST annimmt. Mehrere zugleich gehen auch. Die Tabs Gesundheit und Bildschirmzeit zeigen als Erstes, ob deine Daten bei jedem Ziel ankommen, darunter stehen die Werte von heute.</p></li><li><h3>Empfangen in Health Connect</h3><p>Messwerte von Waage und Blutdruckmessgerät aus Home Assistant gehen in Health Connect, wo Samsung Health und Google Health das Gewicht lesen.</p></li></ul>
     </div>
   </div>
@@ -384,7 +384,7 @@
         <h2>In Home Assistant, mit oder ohne Broker</h2>
         <p>Die Life-Dashboard-Integration wird mit einem QR-Code gekoppelt und hält jeden Tag in den Langzeitstatistiken fest. MQTT mit Home Assistant Discovery passt zu einem Setup, in dem schon ein Broker läuft und das nur aktuelle Werte braucht.</p>
         <ul class="ticks">
-          <li>Sensoren für 27 der 34 Typen <span>Schritte, Distanz und Kalorien von heute, die letzte Herzfrequenz, Schlaf, Gewicht, Blutdruck, Blutzucker und mehr, das letzte Training und was du heute gegessen hast. Über MQTT sind es 25, ohne das Training und das Essen.</span></li>
+          <li>Sensoren für 33 der 41 Typen <span>Schritte, Distanz und Kalorien von heute, die letzte Herzfrequenz, Schlaf, Gewicht, Blutdruck, Blutzucker und mehr, das letzte Training und was du heute gegessen hast. Über MQTT sind es 31, ohne das Training und das Essen.</span></li>
           <li>Bildschirmzeit insgesamt und pro App <span>Beide Wege bekommen die Summen. Den Sensor pro App gibt es mit der Integration.</span></li>
           <li>Zwei Telefone an einem Broker <span>Gib jedem unter Mehr > Erweitert einen Telefonnamen, dann bekommt jedes sein eigenes Gerät und eigene Topics.</span></li>
         </ul>
@@ -456,7 +456,7 @@
       <div class="faq">
       <details>
         <summary>Welche Health-Connect-Typen werden zu Sensoren in Home Assistant?</summary>
-        <p>27 der 34 über die Integration, 25 über MQTT. Achtsamkeit, sexuelle Aktivität und die fünf Typen des Zyklusprotokolls sind Ereignisse und keine Werte, deshalb bekommen sie keinen Sensor; die Integration zählt die Achtsamkeitszeit pro Tag. In der Integration bekommen Trainings einen Sensor für das letzte Training und die Minuten von heute und gestern, und ab Version 1.2.0 summieren sich deine Mahlzeiten zu den Kalorien, dem Eiweiß, den Kohlenhydraten und dem Fett, die du heute gegessen hast. Ein <a href="/de/life-dashboard/health-connect-daten-exportieren/">eigener Webhook</a> bekommt diese Datensätze vollständig.</p>
+        <p>33 der 41 über die Integration, ab Version 1.8.0, und 31 über MQTT. Achtsamkeit, sexuelle Aktivität, die fünf Typen des Zyklusprotokolls und geplante Trainings sind Ereignisse und keine Werte, deshalb bekommen sie keinen Sensor; die Integration zählt die Achtsamkeitszeit pro Tag. In der Integration bekommen Trainings einen Sensor für das letzte Training und die Minuten von heute und gestern, und ab Version 1.2.0 summieren sich deine Mahlzeiten zu den Kalorien, dem Eiweiß, den Kohlenhydraten und dem Fett, die du heute gegessen hast. Ein <a href="/de/life-dashboard/health-connect-daten-exportieren/">eigener Webhook</a> bekommt diese Datensätze vollständig.</p>
       </details>
       <details>
         <summary>Kann die App gleichzeitig an Home Assistant und einen Webhook senden?</summary>

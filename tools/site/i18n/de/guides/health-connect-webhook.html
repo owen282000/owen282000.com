@@ -5,13 +5,13 @@ title: Health-Connect-Daten exportieren per Webhook | Life Dashboard
 description: Die Life-Dashboard-App sendet Health-Connect-Daten von Samsung Health, Garmin und Fitbit als signiertes JSON an deinen eigenen Server. Ohne Konto, ohne Cloud.
 primary query: health connect daten exportieren
 secondary queries: health connect export, samsung health daten exportieren, health connect json, health connect webhook, health connect api, samsung health export server, garmin daten exportieren health connect
-updated: 2026-11-20
+updated: 2026-11-29
 published: 2026-11-20
 -->
 
 <h1>Wie exportiere ich Health-Connect-Daten auf meinen eigenen Server?</h1>
 
-<p>Life Dashboard für Android, eine Open-Source-App, liest Health Connect nach einem Zeitplan und sendet jeden neuen Datensatz an die Adressen, die du einträgst: als HTTPS-POST mit JSON. Jede Sendung enthält die Datensätze der Typen, die du eingeschaltet hast (34 insgesamt, von Schritten und Schlafphasen bis Herzfrequenz, Gewicht und Blutdruck), jeden mit einer festen <code>uuid</code> und der App, die ihn geschrieben hat. Dazu kommen Tagessummen, die einen Spaziergang nur einmal zählen.</p>
+<p>Life Dashboard für Android, eine Open-Source-App, liest Health Connect nach einem Zeitplan und sendet jeden neuen Datensatz an die Adressen, die du einträgst: als HTTPS-POST mit JSON. Jede Sendung enthält die Datensätze der Typen, die du eingeschaltet hast (41 insgesamt, von Schritten und Schlafphasen bis Herzfrequenz, Gewicht und Blutdruck), jeden mit einer festen <code>uuid</code> und der App, die ihn geschrieben hat. Dazu kommen Tagessummen, die einen Spaziergang nur einmal zählen.</p>
 
 <p>Das ist kein einmaliger Export in eine Datei, sondern eine laufende Synchronisierung: Die erste sendet die letzten 7 Tage, jede weitere, was neu ist oder sich geändert hat, und <strong>Verlauf senden</strong> holt alles nach, was Health Connect hat. Du brauchst kein Konto, und es gibt keine Cloud dazwischen: Das Telefon sendet direkt an deinen Server.</p>
 
@@ -81,7 +81,7 @@ published: 2026-11-20
   ]
 }</code></pre>
 
-<p><code>source</code> ist der Paketname der App, die den Datensatz geschrieben hat, hier Samsung Health. Die <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook.md" hreflang="en">Payload-Referenz (Englisch)</a> beschreibt jeden Typ, und mit dem <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook-schema.json">JSON-Schema</a> prüfst du, was ankommt.</p>
+<p><code>source</code> ist der Paketname der App, die den Datensatz geschrieben hat, hier Samsung Health. Die <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook.md" hreflang="en">Payload-Referenz (Englisch)</a> beschreibt jeden Typ, und mit dem <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook-schema.json">JSON-Schema</a> prüfst du, was ankommt. Ab Version 1.36.0 der App trägt ein Training in <code>exercise</code> außerdem <code>kcal</code> und <code>meters</code>, die aktiven Kalorien und die Distanz, die seine eigene App aufgezeichnet hat, solange <strong>Aktivitätsenergie</strong> und <strong>Distanz</strong> eingeschaltet sind.</p>
 
 <h2>Die Signatur prüfen</h2>
 

@@ -1,15 +1,15 @@
 <!--
 title: Home Assistant Companion App und Health Connect | Life Dashboard
-description: Die 36 Health-Connect-Sensoren der Companion-App zeigen den letzten Wert. Life Dashboard ergänzt den Verlauf am richtigen Datum, 34 Typen und das Zurückschreiben.
+description: Die 36 Health-Connect-Sensoren der Companion-App zeigen den letzten Wert. Life Dashboard ergänzt den Verlauf am richtigen Datum, 41 Typen und das Zurückschreiben.
 primary query: home assistant companion app health connect
 secondary queries: health connect sensoren home assistant verlauf, home assistant companion app health connect nur letzter wert, companion app health connect langzeitstatistik, health connect backfill home assistant, companion app health connect schlafphasen, companion app health connect training
-updated: 2026-11-20
+updated: 2026-11-29
 published: 2026-10-14
 -->
 
 <h1>Reicht die Companion-App von Home Assistant für Health-Connect-Daten?</h1>
 
-<p>Für den letzten Wert: ja. Die Companion-App für Android hat 36 Health-Connect-Sensoren, jeder mit dem neuesten Messwert oder der Summe von heute. Ältere Daten kann sie nicht laden, sie legt einen Wert in dem Moment ab, in dem sich der Sensor aktualisiert, statt an dem Tag, zu dem er gehört, und sie schreibt nicht in Health Connect. Life Dashboard liest 34 Typen und ergänzt einen Backfill, also das Nachtragen deines ganzen Verlaufs am richtigen Datum, dazu zurückgeschriebene Messwerte von Waage und Blutdruckmessgerät und die Bildschirmzeit pro App. Beide laufen nebeneinander.</p>
+<p>Für den letzten Wert: ja. Die Companion-App für Android hat 36 Health-Connect-Sensoren, jeder mit dem neuesten Messwert oder der Summe von heute. Ältere Daten kann sie nicht laden, sie legt einen Wert in dem Moment ab, in dem sich der Sensor aktualisiert, statt an dem Tag, zu dem er gehört, und sie schreibt nicht in Health Connect. Life Dashboard liest 41 Typen und ergänzt einen Backfill, also das Nachtragen deines ganzen Verlaufs am richtigen Datum, dazu zurückgeschriebene Messwerte von Waage und Blutdruckmessgerät und die Bildschirmzeit pro App. Beide laufen nebeneinander.</p>
 
 <p class="flow-line"><span>Health Connect</span><span>Life-Dashboard-App</span><span>Life-Dashboard-Integration</span><span>Jeder Tag auf seinem eigenen Datum</span></p>
 
@@ -42,7 +42,6 @@ published: 2026-10-14
   <li>Du willst das letzte Gewicht, die letzte Herzfrequenz oder den Schlaf der letzten Nacht in einer Automation oder auf einer Kachel.</li>
   <li>Du willst die Schritte von heute, und ein Diagramm der Tage, seit du den Sensor eingeschaltet hast, genügt dir.</li>
   <li>Du nutzt die Companion-App schon für Anwesenheit, Benachrichtigungen und Gerätesensoren und willst keine weitere App.</li>
-  <li>Du willst gestiegene Stockwerke oder Höhenmeter. Diese beiden Typen liest Life Dashboard nicht.</li>
 </ul>
 
 <p>Wenn dir das reicht, bleib bei der Companion-App. Nichts von dem, was unten steht, ist dafür nötig.</p>
@@ -63,7 +62,7 @@ published: 2026-10-14
 <p>Life Dashboard besteht aus einer Open-Source-App, Life Dashboard für Android, und der <a href="../home-assistant/">Life-Dashboard-Integration</a> aus dem Marketplace (vor Home Assistant 2026.11: HACS). Die App liest Health Connect und sendet jeden Datensatz mit seiner eigenen Zeit, und die Integration legt ihn auf diesem Datum ab.</p>
 
 <ul>
-  <li><strong>34 Typen, 27 als Sensoren.</strong> Dazu gehören drei Sensoren für Trainings, das letzte und die Minuten von heute und gestern, und seit Version 1.2.0 der Integration die Kalorien, das Eiweiß, die Kohlenhydrate und das Fett, die du heute gegessen hast. Über MQTT sind es 25, ohne die Trainings und das Essen. Einzelne Mahlzeiten, Achtsamkeit, sexuelle Aktivität und Zyklusprotokoll lassen sich nicht als einzelner Wert zeigen; ein eigener Webhook bekommt sie als Datensätze.</li>
+  <li><strong>41 Typen, 33 als Sensoren.</strong> Dazu gehören drei Sensoren für Trainings, das letzte und die Minuten von heute und gestern, und seit Version 1.2.0 der Integration die Kalorien, das Eiweiß, die Kohlenhydrate und das Fett, die du heute gegessen hast. Über MQTT sind es 31, ohne die Trainings und das Essen. Einzelne Mahlzeiten, geplante Trainings, Achtsamkeit, sexuelle Aktivität und Zyklusprotokoll lassen sich nicht als einzelner Wert zeigen; ein eigener Webhook bekommt sie als Datensätze.</li>
   <li><strong>Schlafphasen für jede Nacht.</strong> Stunden für tief, leicht, REM und wach pro Nacht in den Langzeitstatistiken, so weit zurück, wie dein Verlauf reicht, während die Companion-App die letzte Nacht hält.</li>
   <li><strong>Verlauf am richtigen Tag.</strong> Tagessummen landen auf ihrem eigenen Datum, und Messwerte wie Herzfrequenz und Gewicht bekommen Mittelwert, Minimum und Maximum pro Stunde. Daten, die spät ankommen, werden dort abgelegt, wo sie hingehören: Jede Synchronisierung greift eine Woche zurück, für Datensätze, die eine Quelle spät schreibt.</li>
   <li><strong>Ein Backfill deines Verlaufs.</strong> <strong>Verlauf senden</strong> unter <strong>Was senden</strong> auf dem Tab <strong>Gesundheit</strong> sendet 30 Tage bis 5 Jahre oder <strong>Alles</strong>, für jeden eingeschalteten Typ. Deine Diagramme sind also von Anfang an gefüllt. Home Assistant legt jeden Tag davon auf seinem eigenen Datum ab.</li>
@@ -83,9 +82,9 @@ published: 2026-10-14
     <tr><th></th><th>Companion-App von Home Assistant</th><th>Life Dashboard</th></tr>
   </thead>
   <tbody>
-    <tr><td>Health Connect</td><td>36 Sensoren aus 25 Typen</td><td>34 Typen; 27 werden zu Sensoren, und ein Webhook bekommt jeden Datensatz</td></tr>
+    <tr><td>Health Connect</td><td>36 Sensoren aus 25 Typen</td><td>41 Typen; 33 werden zu Sensoren, und ein Webhook bekommt jeden Datensatz</td></tr>
     <tr><td>Schlafphasen</td><td>Die letzte Nacht, in Minuten pro Phase</td><td>Jede Nacht, in den Langzeitstatistiken, und die letzte Nacht mit ihrem zeitlichen Ablauf</td></tr>
-    <tr><td>Typen, die dem anderen fehlen</td><td>Gestiegene Stockwerke, Höhenmeter</td><td>Trainings, Ernährung, Zyklusprotokoll, Achtsamkeit, Hauttemperatur</td></tr>
+    <tr><td>Typen, die dem anderen fehlen</td><td>Keine seit Version 1.36.0 der App</td><td>Trainings, Ernährung, Zyklusprotokoll, Achtsamkeit, Hauttemperatur</td></tr>
     <tr><td>Wo ein Wert abgelegt wird</td><td>In dem Moment, in dem sich der Sensor aktualisiert</td><td>Auf dem Datum und der Stunde, zu denen er gehört</td></tr>
     <tr><td>Langzeitstatistiken</td><td>Die sechs Tagessummen</td><td>Jeder Typ mit einem Sensor, dazu die Achtsamkeitszeit</td></tr>
     <tr><td>Ältere Daten</td><td>Keine; der Verlauf beginnt, wenn du einen Sensor aktivierst</td><td>Backfill deines ganzen Verlaufs</td></tr>
@@ -113,7 +112,6 @@ published: 2026-10-14
 
 <ul>
   <li>Life Dashboard ist eine zweite App auf dem Telefon, neben der Companion-App.</li>
-  <li>Gestiegene Stockwerke und Höhenmeter liest es nicht.</li>
   <li>Einzelne Mahlzeiten, Achtsamkeitseinheiten und Zyklusprotokoll bekommen keinen Sensor. Sie gehen als Datensätze an einen Webhook; was du heute gegessen hast, summiert sich in vier Sensoren, und Achtsamkeit zählt in den Tagesstatistiken mit.</li>
   <li>MQTT transportiert nur den neuesten Wert und hat keine Trainingssensoren. Der Backfill und die Statistiken brauchen die Integration.</li>
   <li>Eine Adresse im Heimnetz synchronisiert nur zu Hause. Eine öffentliche HTTPS-Adresse oder Home Assistant Cloud funktioniert überall.</li>

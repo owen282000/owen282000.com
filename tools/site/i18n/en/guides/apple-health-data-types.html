@@ -1,15 +1,15 @@
 <!--
 title: Apple Health data types, app by app | Life Dashboard
-description: All 28 Apple Health types the Life Dashboard iPhone app sends, with payload keys and units, what Home Assistant makes of each, and what an Apple Watch writes.
+description: All 38 Apple Health types the Life Dashboard iPhone app sends, with payload keys and units, what Home Assistant makes of each, and what an Apple Watch writes.
 primary query: apple health data types
 secondary queries: apple health data types list, healthkit data types, apple health export fields, apple health json keys, apple watch data types, healthkit types home assistant, apple health units
-updated: 2026-11-20
+updated: 2026-11-29
 published: 2026-10-21
 -->
 
 <h1>Which Apple Health data types does Life Dashboard send?</h1>
 
-<p>The iPhone app reads 28 Apple Health types, and each one is off until you switch it on under <strong>What to send</strong>, by category or with <strong>Essentials</strong> or <strong>All types</strong>. It sends them under the Android app's payload keys, with the same fields and units: steps, distance and calories, workouts, weight and body composition, heart rate, resting heart rate and HRV, blood pressure, glucose, oxygen saturation, respiratory rate, VO2 max, sleep with stages, hydration, nutrition, mindfulness, body temperature and cycle tracking. Menstruation goes out as two keys, so an iPhone sends 29 of the Android app's 34 keys.</p>
+<p>The iPhone app reads 38 Apple Health types, and each one is off until you switch it on under <strong>What to send</strong>, by category or with <strong>Essentials</strong> or <strong>All types</strong>. It sends 29 of them under the Android app's payload keys, with the same fields and units: steps, distance and calories, flights climbed, workouts, weight and body composition, heart rate, resting heart rate and HRV, blood pressure, glucose, oxygen saturation, respiratory rate, VO2 max, sleep with stages, hydration, nutrition, mindfulness, body temperature and cycle tracking. Menstruation goes out as two keys, so an iPhone sends 30 of the Android app's 41 keys. The other nine have no counterpart in Health Connect and go out under keys only an iPhone sends: the Activity rings, time in daylight, five walking types, wrist temperature during sleep and breathing disturbances. Those nine and flights climbed came with app 1.15.0.</p>
 
 <p>Every record carries a <code>uuid</code>, the Apple Health sample's own, and a <code>source</code>: the name Apple Health gives the app or device that wrote it. The app only reads; it never writes into Apple Health.</p>
 
@@ -26,7 +26,14 @@ published: 2026-10-21
     <tr><td><a href="#distance">Distance</a></td><td><code>distance</code></td><td><code>meters</code></td><td>Today's total</td><td>Yes, and the iPhone</td></tr>
     <tr><td><a href="#active_calories">Active Calories</a></td><td><code>active_calories</code></td><td><code>calories</code>, kcal</td><td>Today's total</td><td>Yes</td></tr>
     <tr><td><a href="#total_calories">Total Calories</a></td><td><code>total_calories</code></td><td><code>calories</code>, kcal</td><td>Today's total</td><td>Yes</td></tr>
-    <tr><td><a href="#exercise">Exercise Sessions</a></td><td><code>exercise</code></td><td><code>type</code>, <code>duration_seconds</code></td><td>Last workout, minutes today and yesterday</td><td>Yes</td></tr>
+    <tr><td><a href="#exercise">Exercise Sessions</a></td><td><code>exercise</code></td><td><code>type</code>, <code>duration_seconds</code>, <code>kcal</code>, <code>meters</code></td><td>Last workout, minutes today and yesterday</td><td>Yes</td></tr>
+    <tr><td><a href="#activity_rings">Activity Rings</a></td><td><code>activity_rings</code></td><td><code>move_kcal</code>, <code>exercise_minutes</code>, <code>stand_hours</code>, each with its goal</td><td>Move, Exercise and Stand ring of today</td><td>Yes; an iPhone alone has the Move ring</td></tr>
+    <tr><td><a href="#floors_climbed">Flights Climbed</a></td><td><code>floors_climbed</code></td><td><code>floors</code></td><td>Today's total</td><td>Unknown</td></tr>
+    <tr><td><a href="#walking_speed">Walking Speed</a></td><td><code>walking_speed</code></td><td><code>meters_per_second</code></td><td>Latest value</td><td>No, the iPhone</td></tr>
+    <tr><td><a href="#walking_step_length">Walking Step Length</a></td><td><code>walking_step_length</code></td><td><code>meters</code></td><td>Latest value</td><td>No, the iPhone</td></tr>
+    <tr><td><a href="#walking_asymmetry">Walking Asymmetry</a></td><td><code>walking_asymmetry</code></td><td><code>percentage</code></td><td>Latest value</td><td>No, the iPhone</td></tr>
+    <tr><td><a href="#walking_double_support">Double Support Time</a></td><td><code>walking_double_support</code></td><td><code>percentage</code></td><td>Latest value</td><td>No, the iPhone</td></tr>
+    <tr><td><a href="#walking_steadiness">Walking Steadiness</a></td><td><code>walking_steadiness</code></td><td><code>percentage</code>, <code>classification</code></td><td>Latest value</td><td>Unknown</td></tr>
     <tr><td><a href="#weight">Weight</a></td><td><code>weight</code></td><td><code>kilograms</code></td><td>Latest value</td><td>No</td></tr>
     <tr><td><a href="#height">Height</a></td><td><code>height</code></td><td><code>meters</code></td><td>Latest value</td><td>No</td></tr>
     <tr><td><a href="#body_fat">Body Fat</a></td><td><code>body_fat</code></td><td><code>percentage</code></td><td>Latest value</td><td>No</td></tr>
@@ -42,6 +49,9 @@ published: 2026-10-21
     <tr><td><a href="#blood_glucose">Blood Glucose</a></td><td><code>blood_glucose</code></td><td><code>mmol_per_liter</code></td><td>Latest value</td><td>No</td></tr>
     <tr><td><a href="#vo2_max">VO2 Max</a></td><td><code>vo2_max</code></td><td><code>vo2_ml_per_min_per_kg</code></td><td>Latest value</td><td>Yes, during some workouts</td></tr>
     <tr><td><a href="#sleep">Sleep</a></td><td><code>sleep</code></td><td><code>duration_seconds</code>, <code>stages</code></td><td>Last sleep duration, time asleep and hours per stage</td><td>Yes, with stages</td></tr>
+    <tr><td><a href="#sleeping_wrist_temperature">Wrist Temperature During Sleep</a></td><td><code>sleeping_wrist_temperature</code></td><td><code>celsius</code></td><td>Latest value</td><td>Yes, while you sleep</td></tr>
+    <tr><td><a href="#breathing_disturbances">Breathing Disturbances</a></td><td><code>breathing_disturbances</code></td><td><code>count</code>, per hour of sleep</td><td>Latest value, one per night</td><td>Series 9, Ultra 2 or SE 3 and later</td></tr>
+    <tr><td><a href="#time_in_daylight">Time in Daylight</a></td><td><code>time_in_daylight</code></td><td><code>minutes</code></td><td>Today's total</td><td>Yes</td></tr>
     <tr><td><a href="#mindfulness">Mindfulness</a></td><td><code>mindfulness</code></td><td><code>duration_seconds</code></td><td>Minutes per day, in the statistics</td><td>Unknown</td></tr>
     <tr><td><a href="#hydration">Hydration</a></td><td><code>hydration</code></td><td><code>liters</code></td><td>Last drink</td><td>No</td></tr>
     <tr><td><a href="#nutrition">Nutrition</a></td><td><code>nutrition</code></td><td><code>calories</code>, grams and 34 more nutrients</td><td>Calories, protein, carbs and fat eaten today</td><td>No</td></tr>
@@ -58,8 +68,8 @@ published: 2026-10-21
 <h2>Which source writes which type</h2>
 
 <ul>
-  <li><strong>Apple Watch</strong>: steps, distance, active and resting energy, workouts, heart rate, resting heart rate, HRV, sleep with stages, respiratory rate while you sleep, VO2 max during some outdoor workouts, and blood oxygen on models and in regions that have it. <a href="../apple-watch-home-assistant/">Apple Watch in Home Assistant</a> has the details and Apple's pages.</li>
-  <li><strong>iPhone</strong>: steps and distance. An iPhone without a watch usually records no resting energy, so <code>total_calories</code> mostly comes with a watch.</li>
+  <li><strong>Apple Watch</strong>: steps, distance, active and resting energy, workouts, heart rate, resting heart rate, HRV, sleep with stages, respiratory rate while you sleep, VO2 max during some outdoor workouts, and blood oxygen on models and in regions that have it, and from app 1.15.0 the Activity rings, time in daylight, wrist temperature during sleep and, on newer models, breathing disturbances. <a href="../apple-watch-home-assistant/">Apple Watch in Home Assistant</a> has the details and Apple's pages.</li>
+  <li><strong>iPhone</strong>: steps, distance and the walking types. An iPhone without a watch usually records no resting energy, so <code>total_calories</code> mostly comes with a watch.</li>
   <li><strong>Other apps and devices</strong>: the apps of other watches, rings and scales, such as Garmin Connect, Oura and Withings, can write into Apple Health, and so can apps you log food, water, cycle tracking or meditation in. What they write depends on the app and your settings there; each record names the app in <code>source</code>.</li>
 </ul>
 
@@ -81,6 +91,35 @@ published: 2026-10-21
 
 <h3 id="exercise">Exercise Sessions</h3>
 <p>Key <code>exercise</code>: <code>type</code>, <code>start_time</code>, <code>end_time</code> and <code>duration_seconds</code>, from Apple Health's workouts. <code>type</code> is the activity in snake_case, such as <code>running</code>, <code>walking</code>, <code>downhill_skiing</code> or <code>hiit</code>; <code>other</code> is Apple's own Other, or an activity from an iOS newer than the app. <code>duration_seconds</code> includes pauses, so it can be longer than the workout time the Health app shows. Android sends a number as a string here instead, such as <code>"56"</code> for running.</p>
+<p>From app 1.15.0 a workout also carries <code>kcal</code>, its active energy, and <code>meters</code>, its distance: Apple Health's own figures for the workout, the ones the Fitness app shows. <code>kcal</code> is sent only while <strong>Active Calories</strong> is on and <code>meters</code> only while <strong>Distance</strong> is on. A workout without that figure, such as a strength session for <code>meters</code>, has no such field rather than a 0. Integration 1.8.0 or newer uses them for the workout's calories, distance and pace in Home Assistant.</p>
+
+<h3 id="activity_rings">Activity Rings</h3>
+<p>Key <code>activity_rings</code>: one record per day, with <code>date</code>, <code>move_kcal</code> and <code>move_goal_kcal</code>, <code>exercise_minutes</code> and <code>exercise_goal_minutes</code>, <code>stand_hours</code> and <code>stand_goal_hours</code>. Only an iPhone sends it, from app 1.15.0. The figures are Apple Health's own activity summary, so they match the Fitness app.</p>
+<ul>
+  <li>A day has no <code>uuid</code>. It comes again whenever it changed, so replace what you hold for that <code>date</code>.</li>
+  <li>A goal is sent when Apple Health has one, and a ring with neither a goal nor progress is left out. An iPhone without an Apple Watch has a Move ring only.</li>
+  <li>In Home Assistant, with integration 1.8.0 or newer, the day becomes <code>move_ring_today</code> in kcal, <code>exercise_ring_today</code> in minutes and <code>stand_ring_today</code> in hours, each with its goal as an attribute and a statistic per day.</li>
+</ul>
+
+<h3 id="floors_climbed">Flights Climbed</h3>
+<p>Key <code>floors_climbed</code>: <code>floors</code>, a whole number, over an interval. Apple Health's flights climbed, about 3 meters of climb each, under the Android app's key. From app 1.15.0. The day's total is <code>floors_climbed</code> in <code>daily_totals</code>, and in Home Assistant the sensor <code>floors_climbed_today</code>, with integration 1.8.0 or newer.</p>
+
+<h3 id="walking_speed">Walking Speed</h3>
+<p>Key <code>walking_speed</code>: <code>meters_per_second</code>, over a stretch from <code>start_time</code> to <code>end_time</code>. An iPhone carried in a pocket near the waist measures it while you walk on flat ground. Android's <code>speed</code> is a different record, the speed during a workout, so walking speed has a key of its own.</p>
+
+<h3 id="walking_step_length">Walking Step Length</h3>
+<p>Key <code>walking_step_length</code>: <code>meters</code>, over a stretch of walking.</p>
+
+<h3 id="walking_asymmetry">Walking Asymmetry</h3>
+<p>Key <code>walking_asymmetry</code>: <code>percentage</code>, 0 to 100: the share of a walk in which one foot stepped faster than the other.</p>
+
+<h3 id="walking_double_support">Double Support Time</h3>
+<p>Key <code>walking_double_support</code>: <code>percentage</code>, 0 to 100: the share of a walk with both feet on the ground.</p>
+
+<h3 id="walking_steadiness">Walking Steadiness</h3>
+<p>Key <code>walking_steadiness</code>: <code>percentage</code>, Apple Health's score from 0 to 100 over a number of days, and <code>classification</code>, the level the Health app names it by: <code>ok</code>, <code>low</code> or <code>very_low</code>.</p>
+
+<p>The five walking types come only from an iPhone, from app 1.15.0. In Home Assistant each is a sensor with the latest value, with integration 1.8.0 or newer, and a mean, minimum and maximum per hour in the statistics.</p>
 
 <h2>Body</h2>
 
@@ -141,6 +180,20 @@ published: 2026-10-21
 <h3 id="mindfulness">Mindfulness</h3>
 <p>Key <code>mindfulness</code>: <code>start_time</code>, <code>end_time</code> and <code>duration_seconds</code>, from apps that write mindful sessions to Apple Health. No <code>title</code>, which Android can send.</p>
 
+<h3 id="sleeping_wrist_temperature">Wrist Temperature During Sleep</h3>
+<p>Key <code>sleeping_wrist_temperature</code>: <code>celsius</code>, over a night from <code>start_time</code> to <code>end_time</code>, as an Apple Watch measured it at the wrist. Only an iPhone sends it, from app 1.15.0. It's the temperature itself: the Health app shows the change against your own baseline, which Apple Health doesn't give to apps. In Home Assistant it's a sensor with the latest value, with integration 1.8.0 or newer.</p>
+
+<h3 id="breathing_disturbances">Breathing Disturbances</h3>
+<p>Key <code>breathing_disturbances</code>: <code>count</code>, one record per night: the breathing disturbances per hour of sleep, with 2 decimals, so a night reads 6.24 and not a whole number. Only an iPhone sends it, from app 1.15.0. It's an estimate from wrist movement, not a diagnosis.</p>
+<ul>
+  <li>It needs iOS 18 and an Apple Watch Series 9 or later, Ultra 2 or later, or SE 3, on watchOS 11 or later, worn while it tracks sleep. On iOS 17 the app has no switch for it.</li>
+  <li>The Health app calls a night Not Elevated or Elevated. That label isn't in the payload, only the figure behind it.</li>
+  <li>In Home Assistant it's a sensor in events per hour, one value per night, with integration 1.8.0 or newer.</li>
+</ul>
+
+<h3 id="time_in_daylight">Time in Daylight</h3>
+<p>Key <code>time_in_daylight</code>: <code>minutes</code>, over an interval, as an Apple Watch measured them. Only an iPhone sends it, from app 1.15.0. The day's total is <code>time_in_daylight_minutes</code> in <code>daily_totals</code>, and in Home Assistant the sensor <code>time_in_daylight_today</code>, in minutes, with integration 1.8.0 or newer.</p>
+
 <h2>Food and drink</h2>
 
 <h3 id="hydration">Hydration</h3>
@@ -173,7 +226,7 @@ published: 2026-10-21
 
 <p>Over MQTT, the cycle tracking entries aren't published, because a retained topic is no place for reproductive data; basal body temperature is. Home Assistant's integration and a webhook get them all.</p>
 
-<h2>The five Android keys an iPhone never sends</h2>
+<h2>The eleven Android keys an iPhone never sends</h2>
 
 <table>
   <thead>
@@ -181,9 +234,15 @@ published: 2026-10-21
   </thead>
   <tbody>
     <tr><td><code>speed</code></td><td>The iPhone app doesn't read speed yet.</td></tr>
+    <tr><td><code>power</code></td><td>Not read yet. Apple Health has cycling and running power.</td></tr>
+    <tr><td><code>cycling_pedaling_cadence</code></td><td>Not read yet.</td></tr>
+    <tr><td><code>wheelchair_pushes</code></td><td>Not read yet.</td></tr>
+    <tr><td><code>steps_cadence</code></td><td>Apple Health has no step cadence type.</td></tr>
+    <tr><td><code>elevation_gained</code></td><td>Apple Health has no elevation type of its own. It counts flights, which go out as <code>floors_climbed</code>.</td></tr>
+    <tr><td><code>planned_exercise</code></td><td>Apple Health holds the workouts that were done, not the ones that are planned.</td></tr>
     <tr><td><code>bone_mass</code></td><td>Apple Health has no bone mass type.</td></tr>
     <tr><td><code>body_water_mass</code></td><td>Apple Health has no body water type.</td></tr>
-    <tr><td><code>skin_temperature</code></td><td>Apple Health stores the absolute wrist temperature during sleep, not the change against a baseline that this key carries.</td></tr>
+    <tr><td><code>skin_temperature</code></td><td>Apple Health stores the absolute wrist temperature during sleep, not the change against a baseline that this key carries. The temperature itself goes out as <code>sleeping_wrist_temperature</code>.</td></tr>
     <tr><td><code>basal_metabolic_rate</code></td><td>Apple Health stores resting energy per interval, not a rate per day. It goes out as part of <code>total_calories</code>.</td></tr>
   </tbody>
 </table>
@@ -202,11 +261,11 @@ published: 2026-10-21
   <h2>FAQ</h2>
   <details>
     <summary>How many Apple Health types does the iPhone app read?</summary>
-    <p>28, each off until you switch it on under <strong>What to send</strong>. Menstruation sends two keys, flow and periods, so an iPhone sends 29 payload keys.</p>
+    <p>38 from app 1.15.0, each off until you switch it on under <strong>What to send</strong>. On iOS 17 it's 37, without breathing disturbances. Menstruation sends two keys, flow and periods, so an iPhone can send 39 payload keys.</p>
   </details>
   <details>
     <summary>Why doesn't the iPhone send bone mass or skin temperature?</summary>
-    <p>Apple Health has no bone mass or body water type, and it stores the absolute wrist temperature during sleep rather than the change against a baseline that the shared payload carries. Basal metabolic rate goes out inside <code>total_calories</code>.</p>
+    <p>Apple Health has no bone mass or body water type, and it stores the absolute wrist temperature during sleep rather than the change against a baseline that the shared payload carries. That temperature goes out under a key of its own, <code>sleeping_wrist_temperature</code>. Basal metabolic rate goes out inside <code>total_calories</code>.</p>
   </details>
   <details>
     <summary>Is HRV from an iPhone the same as from Android?</summary>
@@ -214,10 +273,10 @@ published: 2026-10-21
   </details>
   <details>
     <summary>Which types become sensors in Home Assistant?</summary>
-    <p>20 of the 28, with blood pressure as two sensors. Workouts get a last workout sensor and the minutes of today and yesterday, and workouts and mindfulness count toward the day statistics, in hours. From integration 1.2.0, your meals add up to the calories, protein, carbs and fat you ate today. Single meals and cycle tracking get no sensor; a webhook gets them in full.</p>
+    <p>30 of the 38 with integration 1.8.0 or newer, with blood pressure as two sensors and the Activity rings as three. Over MQTT it's 33 sensors for those 30 types. Workouts get a last workout sensor and the minutes of today and yesterday, and workouts and mindfulness count toward the day statistics, in hours. From integration 1.2.0, your meals add up to the calories, protein, carbs and fat you ate today. Single meals and cycle tracking get no sensor; a webhook gets them in full.</p>
   </details>
   <details>
     <summary>Does the app read Screen Time or the ECG?</summary>
-    <p>No. Screen Time can't leave the iPhone: iOS shows it only inside a sandbox that can't send anything out. Anything outside the 28 types stays in Apple Health.</p>
+    <p>No. Screen Time can't leave the iPhone: iOS shows it only inside a sandbox that can't send anything out. Anything outside the 38 types stays in Apple Health.</p>
   </details>
 </section>

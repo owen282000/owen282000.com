@@ -3,13 +3,13 @@ title: Apple Health a un webhook, automáticamente | Life Dashboard
 description: La app Life Dashboard envía los datos de Apple Health de tu iPhone a tu webhook como JSON firmado, en segundo plano, con reintentos, borrados y Atajos.
 primary query: apple health webhook
 secondary queries: exportar apple health automáticamente, apple health json, exportar apple health a un servidor, api apple health autoalojada, healthkit webhook, apple health node-red, apple health postgres, enviar datos de apple health a un servidor
-updated: 2026-11-20
+updated: 2026-11-29
 published: 2026-10-21
 -->
 
 <h1>¿Cómo envío los datos de Apple Health a un webhook automáticamente?</h1>
 
-<p>Instala la app Life Dashboard en tu iPhone, agrega tu URL con <strong>Agregar destino</strong> en la pestaña <strong>Salud</strong> y elige en <strong>Qué enviar</strong> los tipos de Apple Health (la app Salud del iPhone) que quieres enviar. A partir de ahí la app lee Apple Health en segundo plano según el horario que definas y envía cada registro nuevo a tu URL como JSON: pasos, sueño con sus fases, frecuencia cardíaca, HRV, peso, presión arterial, entrenamientos y más, 28 tipos en total, cada registro con un <code>uuid</code> estable y la app o el dispositivo que lo escribió.</p>
+<p>Instala la app Life Dashboard en tu iPhone, agrega tu URL con <strong>Agregar destino</strong> en la pestaña <strong>Salud</strong> y elige en <strong>Qué enviar</strong> los tipos de Apple Health (la app Salud del iPhone) que quieres enviar. A partir de ahí la app lee Apple Health en segundo plano según el horario que definas y envía cada registro nuevo a tu URL como JSON: pasos, sueño con sus fases, frecuencia cardíaca, HRV, peso, presión arterial, entrenamientos y más, 38 tipos en total, cada registro con un <code>uuid</code> estable y la app o el dispositivo que lo escribió.</p>
 
 <p>Con un secreto definido, cada petición va firmada con HMAC-SHA256 en un encabezado <code>X-Signature</code>. Un payload que no se puede entregar espera en una cola en el iPhone, y un registro que borras en Apple Health aparece nombrado en el siguiente payload. El payload es el de la app para Android, así que un solo receptor acepta por igual un iPhone y un teléfono Android. La app es de código abierto (licencia MIT) y cuesta 6,99&nbsp;€ en App Store, pago único, sin suscripción.</p>
 
@@ -70,7 +70,7 @@ published: 2026-10-21
   <li><code>daily_totals</code> contiene los pasos, la distancia y las calorías por día local, para hoy y los dos días anteriores, calculados con las estadísticas propias de Apple Health. Un paseo registrado tanto por el iPhone como por el reloj cuenta ahí una sola vez; al sumar los registros en bruto se cuenta dos veces.</li>
 </ul>
 
-<p>Las claves, los campos y las unidades son los de la app para Android. La <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook.md">referencia del payload</a> de la app para Android documenta cada tipo, y su <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook-schema.json">JSON Schema</a> cubre las dos apps. <a href="../apple-health-data-types/">Tipos de datos de Apple Health</a> enumera lo que envía un iPhone, clave por clave.</p>
+<p>Las claves, los campos y las unidades son los de la app para Android. La <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook.md">referencia del payload</a> de la app para Android documenta cada tipo, y su <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/webhook-schema.json">JSON Schema</a> cubre las dos apps. <a href="../apple-health-data-types/">Tipos de datos de Apple Health</a> enumera lo que envía un iPhone, clave por clave. Desde la app 1.15.0, un entrenamiento en <code>exercise</code> lleva también <code>kcal</code> y <code>meters</code>, la energía activa y la distancia que el propio Apple Health tiene de él, mientras <strong>Energía activa</strong> y <strong>Distancia</strong> están activadas.</p>
 
 <h2>Comprueba la firma</h2>
 
@@ -161,6 +161,7 @@ valid = hmac.compare_digest(expected.encode(), presented.encode())</code></pre>
   <li>La variabilidad de la frecuencia cardíaca (HRV) es SDNN, la medida que guarda Apple Health. Android envía RMSSD bajo la misma clave; no son el mismo número.</li>
   <li>El <code>type</code> de un entrenamiento es un nombre como <code>running</code> o <code>hiit</code>; Android envía un número como cadena.</li>
   <li>Las fases del sueño incluyen <code>in_bed</code>, el tiempo en la cama alrededor de las fases, que solo envía un iPhone.</li>
+  <li>Nueve claves vienen solo de un iPhone, como <code>activity_rings</code> y <code>time_in_daylight</code>, y once claves de Android no llegan nunca de uno.</li>
   <li>No hay payload de tiempo de pantalla ni bloque <code>_diagnostics</code>.</li>
 </ul>
 

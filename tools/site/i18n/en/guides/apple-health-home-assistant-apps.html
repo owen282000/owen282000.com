@@ -3,7 +3,7 @@ title: Apple Health in Home Assistant: four apps compared | Life Dashboard
 description: Four iPhone apps that send Apple Health to Home Assistant, side by side: price, subscription, what arrives as sensors, history, workouts and open source.
 primary query: apple health home assistant app
 secondary queries: best app apple health home assistant, healthsync vs health assistant link, healthsync home assistant alternative, health assistant link alternative, home assistant companion app apple health sensors, apple health home assistant without subscription, apple health home assistant history
-updated: 2026-11-20
+updated: 2026-11-29
 published: 2026-11-20
 -->
 
@@ -70,7 +70,7 @@ published: 2026-11-20
 
 <ul>
   <li><strong>Price.</strong> €6.99 once (US$5.99) on the <a href="{{app_store_url}}">App Store</a>, with no subscription and nothing to buy inside the app. There's no free version in the store. Building it from source costs nothing extra if you already have an Apple Developer Program membership.</li>
-  <li><strong>What arrives.</strong> The app reads 28 data types. 20 of them become sensors, plus sleep stages per night, three workout sensors and what you ate today. <a href="../apple-health-data-types/">Apple Health data types, app by app</a> lists each one.</li>
+  <li><strong>What arrives.</strong> The app reads 38 data types. 30 of them become sensors, plus sleep stages per night, three workout sensors and what you ate today. <a href="../apple-health-data-types/">Apple Health data types, app by app</a> lists each one.</li>
   <li><strong>History.</strong> <strong>Send history</strong> sends 30 days up to everything Apple Health holds. The integration files it in long-term statistics: one value per day for steps, distance, calories and sleep, and a mean, minimum and maximum per hour for readings such as heart rate and weight, each on its own date.</li>
   <li><strong>Day totals.</strong> Steps, distance and calories come from Apple Health's own statistics, so a walk recorded by the iPhone and the Watch counts once. Every sync sends today and the two days before, and a day is replaced, not added to.</li>
   <li><strong>Other destinations.</strong> The same data can go to an MQTT broker or any URL that accepts a JSON POST, next to Home Assistant or without it.</li>
@@ -92,7 +92,7 @@ published: 2026-11-20
     <tr><td>Subscription</td><td>No</td><td>No</td><td>For automatic sync</td><td>No</td></tr>
     <tr><td>What's free</td><td>Everything</td><td>Manual sync of every metric</td><td>Manual sync</td><td>Building it from source, with an Apple Developer Program membership</td></tr>
     <tr><td>Account or cloud of the maker</td><td>None</td><td>None</td><td>None</td><td>None</td></tr>
-    <tr><td>Apple Health data</td><td>33 sensors, four in beta</td><td>27 metrics</td><td>Over 80 metrics</td><td>28 types, 20 as sensors</td></tr>
+    <tr><td>Apple Health data</td><td>33 sensors, four in beta</td><td>27 metrics</td><td>Over 80 metrics</td><td>38 types, 30 as sensors</td></tr>
     <tr><td>Workouts</td><td>Not among its sensors</td><td>The last one, and the ten most recent</td><td>Yes</td><td>The last one, and the minutes of today and yesterday</td></tr>
     <tr><td>Sleep stages</td><td>Last night, minutes per stage</td><td>Last night, minutes per stage as attributes</td><td>Stage totals and a stage-by-stage timeline</td><td>Every night in long-term statistics, and the last night with its timeline</td></tr>
     <tr><td>Older data</td><td>No import described</td><td>Months or years, with Sync History</td><td>Backfill of up to 14 days</td><td>Backfill of 30 days up to all history</td></tr>

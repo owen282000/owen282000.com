@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apple Health-datatypes, app voor app | Life Dashboard</title>
-<meta name="description" content="De 28 Apple Health-types die de iPhone-app van Life Dashboard verstuurt: payload-sleutels, eenheden, wat Home Assistant ermee doet en wat een Apple Watch schrijft.">
+<meta name="description" content="De 38 Apple Health-types die de iPhone-app van Life Dashboard verstuurt: payload-sleutels, eenheden, wat Home Assistant ermee doet en wat een Apple Watch schrijft.">
 <link rel="canonical" href="https://owen282000.com/nl/life-dashboard/apple-health-data-types/">
 <link rel="alternate" hreflang="en" href="https://owen282000.com/life-dashboard/apple-health-data-types/">
 <link rel="alternate" hreflang="nl" href="https://owen282000.com/nl/life-dashboard/apple-health-data-types/">
@@ -31,7 +31,7 @@
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:site_name" content="Life Dashboard">
 <meta property="og:title" content="Welke Apple Health-datatypes verstuurt Life Dashboard?">
-<meta property="og:description" content="De 28 Apple Health-types die de iPhone-app van Life Dashboard verstuurt: payload-sleutels, eenheden, wat Home Assistant ermee doet en wat een Apple Watch schrijft.">
+<meta property="og:description" content="De 38 Apple Health-types die de iPhone-app van Life Dashboard verstuurt: payload-sleutels, eenheden, wat Home Assistant ermee doet en wat een Apple Watch schrijft.">
 <meta property="og:url" content="https://owen282000.com/nl/life-dashboard/apple-health-data-types/">
 <meta property="og:image" content="https://owen282000.com/life-dashboard/img/social.png">
 <meta property="og:image:width" content="1280">
@@ -39,7 +39,7 @@
 <meta property="og:image:alt" content="Life Dashboard: jouw gezondheidsdata, jouw server. Geen cloud.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Welke Apple Health-datatypes verstuurt Life Dashboard?">
-<meta name="twitter:description" content="De 28 Apple Health-types die de iPhone-app van Life Dashboard verstuurt: payload-sleutels, eenheden, wat Home Assistant ermee doet en wat een Apple Watch schrijft.">
+<meta name="twitter:description" content="De 38 Apple Health-types die de iPhone-app van Life Dashboard verstuurt: payload-sleutels, eenheden, wat Home Assistant ermee doet en wat een Apple Watch schrijft.">
 <meta name="twitter:image" content="https://owen282000.com/life-dashboard/img/social.png">
 <meta name="twitter:image:alt" content="Life Dashboard: jouw gezondheidsdata, jouw server. Geen cloud.">
 <script type="application/ld+json">
@@ -50,7 +50,7 @@
       "@type": "TechArticle",
       "@id": "https://owen282000.com/nl/life-dashboard/apple-health-data-types/#article",
       "headline": "Welke Apple Health-datatypes verstuurt Life Dashboard?",
-      "description": "De 28 Apple Health-types die de iPhone-app van Life Dashboard verstuurt: payload-sleutels, eenheden, wat Home Assistant ermee doet en wat een Apple Watch schrijft.",
+      "description": "De 38 Apple Health-types die de iPhone-app van Life Dashboard verstuurt: payload-sleutels, eenheden, wat Home Assistant ermee doet en wat een Apple Watch schrijft.",
       "url": "https://owen282000.com/nl/life-dashboard/apple-health-data-types/",
       "mainEntityOfPage": "https://owen282000.com/nl/life-dashboard/apple-health-data-types/",
       "inLanguage": "nl",
@@ -68,9 +68,9 @@
         }
       ],
       "datePublished": "2026-10-21",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-11-29",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
-      "timeRequired": "PT9M",
+      "timeRequired": "PT13M",
       "isPartOf": {
         "@id": "https://owen282000.com/life-dashboard/#website"
       }
@@ -155,7 +155,7 @@
           "name": "Hoeveel Apple Health-types leest de iPhone-app?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "28, elk uit tot je het aanzet onder Wat versturen. Menstruatie verstuurt twee sleutels, bloedverlies en periodes, dus een iPhone verstuurt 29 payload-sleutels."
+            "text": "38 vanaf app 1.15.0, elk uit tot je het aanzet onder Wat versturen. Op iOS 17 zijn het er 37, zonder ademhalingsstoornissen. Menstruatie verstuurt twee sleutels, bloedverlies en periodes, dus een iPhone kan 39 payload-sleutels versturen."
           }
         },
         {
@@ -163,7 +163,7 @@
           "name": "Waarom verstuurt de iPhone geen botmassa of huidtemperatuur?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Apple Health heeft geen type voor botmassa of lichaamswater, en het bewaart de absolute polstemperatuur tijdens de slaap in plaats van de afwijking ten opzichte van een basislijn die de gedeelde payload bevat. Het basaal metabolisme gaat mee in total_calories."
+            "text": "Apple Health heeft geen type voor botmassa of lichaamswater, en het bewaart de absolute polstemperatuur tijdens de slaap in plaats van de afwijking ten opzichte van een basislijn die de gedeelde payload bevat. Die temperatuur gaat mee onder een eigen sleutel, sleeping_wrist_temperature. Het basaal metabolisme gaat mee in total_calories."
           }
         },
         {
@@ -179,7 +179,7 @@
           "name": "Welke types worden sensoren in Home Assistant?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "20 van de 28, met bloeddruk als twee sensoren. Work-outs krijgen een sensor voor de laatste work-out en de minuten van vandaag en gisteren, en work-outs en mindfulness tellen mee in de dagstatistieken, in uren. Vanaf versie 1.2.0 van de integratie tellen je maaltijden op tot de calorieën, eiwitten, koolhydraten en vetten die je vandaag hebt gegeten. Losse maaltijden en cyclusgegevens krijgen geen sensor; een webhook krijgt ze volledig."
+            "text": "30 van de 38 met integratie 1.8.0 of nieuwer, met bloeddruk als twee sensoren en de activiteitenringen als drie. Via MQTT zijn het 33 sensoren voor die 30 types. Work-outs krijgen een sensor voor de laatste work-out en de minuten van vandaag en gisteren, en work-outs en mindfulness tellen mee in de dagstatistieken, in uren. Vanaf versie 1.2.0 van de integratie tellen je maaltijden op tot de calorieën, eiwitten, koolhydraten en vetten die je vandaag hebt gegeten. Losse maaltijden en cyclusgegevens krijgen geen sensor; een webhook krijgt ze volledig."
           }
         },
         {
@@ -187,7 +187,7 @@
           "name": "Leest de app Schermtijd of het ecg?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nee. Schermtijd kan de iPhone niet verlaten: iOS toont het alleen binnen een sandbox die niets naar buiten kan sturen. Alles buiten de 28 types blijft in Apple Health."
+            "text": "Nee. Schermtijd kan de iPhone niet verlaten: iOS toont het alleen binnen een sandbox die niets naar buiten kan sturen. Alles buiten de 38 types blijft in Apple Health."
           }
         }
       ]
@@ -242,11 +242,11 @@
       <nav class="crumbs" aria-label="Kruimelpad"><a href="/nl/life-dashboard/">Life Dashboard</a><span aria-hidden="true">/</span><a href="/nl/life-dashboard/guides/">Gidsen</a><span aria-hidden="true">/</span><span aria-current="page">Apple Health-datatypes, app voor app</span></nav>
       <h1>Welke Apple Health-datatypes verstuurt Life Dashboard?</h1>
       <div class="guide-intro">
-<p>De iPhone-app leest 28 Apple Health-types, en elk type staat uit tot je het aanzet onder <strong>Wat versturen</strong>, per categorie of met <strong>De basis</strong> of <strong>Alle types</strong>. Hij verstuurt ze onder de payload-sleutels van de Android-app, met dezelfde velden en eenheden: stappen, afstand en calorieën, work-outs, gewicht en lichaamssamenstelling, hartslag, hartslag in rust en HRV, bloeddruk, glucose, zuurstofsaturatie, ademfrequentie, VO2 max, slaap met fasen, water, voeding, mindfulness, lichaamstemperatuur en cyclusgegevens. Menstruatie gaat als twee sleutels de deur uit, dus een iPhone verstuurt 29 van de 34 sleutels van de Android-app.</p>
+<p>De iPhone-app leest 38 Apple Health-types, en elk type staat uit tot je het aanzet onder <strong>Wat versturen</strong>, per categorie of met <strong>De basis</strong> of <strong>Alle types</strong>. Hij verstuurt er 29 onder de payload-sleutels van de Android-app, met dezelfde velden en eenheden: stappen, afstand en calorieën, beklommen trappen, work-outs, gewicht en lichaamssamenstelling, hartslag, hartslag in rust en HRV, bloeddruk, glucose, zuurstofsaturatie, ademfrequentie, VO2 max, slaap met fasen, water, voeding, mindfulness, lichaamstemperatuur en cyclusgegevens. Menstruatie gaat als twee sleutels de deur uit, dus een iPhone verstuurt 30 van de 41 sleutels van de Android-app. De andere negen hebben geen tegenhanger in Health Connect en gaan de deur uit onder sleutels die alleen een iPhone verstuurt: de activiteitenringen, tijd in daglicht, vijf looptypes, polstemperatuur tijdens de slaap en ademhalingsstoornissen. Die negen en beklommen trappen kwamen met app 1.15.0.</p>
 
 <p>Elke meting heeft een <code>uuid</code>, die van de Apple Health-sample zelf, en een <code>source</code>: de naam die Apple Health geeft aan de app of het apparaat dat haar schreef. De app leest alleen; hij schrijft nooit naar Apple Health.</p>
       </div>
-      <p class="guide-meta"><span>Door <a href="/nl/">Owen Vogelaar</a>, de maker van Life Dashboard</span> <span><time datetime="2026-11-20">Bijgewerkt op 20 november 2026</time></span> <span>9 min leestijd</span></p>
+      <p class="guide-meta"><span>Door <a href="/nl/">Owen Vogelaar</a>, de maker van Life Dashboard</span> <span><time datetime="2026-11-29">Bijgewerkt op 29 november 2026</time></span> <span>13 min leestijd</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-nl-guide-apple-health-data-types&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Download in de App Store" width="120" height="40" loading="lazy"></a></div><p>€&nbsp;6,99 eenmalig in de App Store, geen abonnement.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="/nl/life-dashboard/ios/#get">Download de iPhone-app</a></p>
     </div>
@@ -263,7 +263,7 @@
         <li><a href="#sleep-and-mind">Slaap en mindfulness</a></li>
         <li><a href="#food-and-drink">Eten en drinken</a></li>
         <li><a href="#cycle-tracking">Cyclus bijhouden</a></li>
-        <li><a href="#the-five-android-keys-an-iphone-never-sends">De vijf Android-sleutels die een iPhone nooit verstuurt</a></li>
+        <li><a href="#the-eleven-android-keys-an-iphone-never-sends">De elf Android-sleutels die een iPhone nooit verstuurt</a></li>
         <li><a href="#numbers-limits-and-resolution">Getallen, limieten en resolutie</a></li>
         <li><a href="#faq">Veelgestelde vragen</a></li>
       </ol>
@@ -282,7 +282,14 @@
     <tr><th scope="row"><a href="#distance">Afstand</a></th><td><code>distance</code></td><td><code>meters</code></td><td>Het totaal van vandaag</td><td>Ja, en de iPhone</td></tr>
     <tr><th scope="row"><a href="#active_calories">Actieve energie</a></th><td><code>active_calories</code></td><td><code>calories</code>, kcal</td><td>Het totaal van vandaag</td><td>Ja</td></tr>
     <tr><th scope="row"><a href="#total_calories">Totale energie</a></th><td><code>total_calories</code></td><td><code>calories</code>, kcal</td><td>Het totaal van vandaag</td><td>Ja</td></tr>
-    <tr><th scope="row"><a href="#exercise">Work-outs</a></th><td><code>exercise</code></td><td><code>type</code>, <code>duration_seconds</code></td><td>Laatste work-out, de minuten van vandaag en gisteren</td><td>Ja</td></tr>
+    <tr><th scope="row"><a href="#exercise">Work-outs</a></th><td><code>exercise</code></td><td><code>type</code>, <code>duration_seconds</code>, <code>kcal</code>, <code>meters</code></td><td>Laatste work-out, de minuten van vandaag en gisteren</td><td>Ja</td></tr>
+    <tr><th scope="row"><a href="#activity_rings">Activiteitenringen</a></th><td><code>activity_rings</code></td><td><code>move_kcal</code>, <code>exercise_minutes</code>, <code>stand_hours</code>, elk met zijn doel</td><td>De ringen Beweeg, Train en Sta van vandaag</td><td>Ja; een iPhone alleen heeft de ring Beweeg</td></tr>
+    <tr><th scope="row"><a href="#floors_climbed">Beklommen trappen</a></th><td><code>floors_climbed</code></td><td><code>floors</code></td><td>Het totaal van vandaag</td><td>Onbekend</td></tr>
+    <tr><th scope="row"><a href="#walking_speed">Loopsnelheid</a></th><td><code>walking_speed</code></td><td><code>meters_per_second</code></td><td>Laatste waarde</td><td>Nee, de iPhone</td></tr>
+    <tr><th scope="row"><a href="#walking_step_length">Staplengte wandelen</a></th><td><code>walking_step_length</code></td><td><code>meters</code></td><td>Laatste waarde</td><td>Nee, de iPhone</td></tr>
+    <tr><th scope="row"><a href="#walking_asymmetry">Loopasymmetrie</a></th><td><code>walking_asymmetry</code></td><td><code>percentage</code></td><td>Laatste waarde</td><td>Nee, de iPhone</td></tr>
+    <tr><th scope="row"><a href="#walking_double_support">Dubbele steuntijd</a></th><td><code>walking_double_support</code></td><td><code>percentage</code></td><td>Laatste waarde</td><td>Nee, de iPhone</td></tr>
+    <tr><th scope="row"><a href="#walking_steadiness">Loopstabiliteit</a></th><td><code>walking_steadiness</code></td><td><code>percentage</code>, <code>classification</code></td><td>Laatste waarde</td><td>Onbekend</td></tr>
     <tr><th scope="row"><a href="#weight">Gewicht</a></th><td><code>weight</code></td><td><code>kilograms</code></td><td>Laatste waarde</td><td>Nee</td></tr>
     <tr><th scope="row"><a href="#height">Lengte</a></th><td><code>height</code></td><td><code>meters</code></td><td>Laatste waarde</td><td>Nee</td></tr>
     <tr><th scope="row"><a href="#body_fat">Percentage lichaamsvet</a></th><td><code>body_fat</code></td><td><code>percentage</code></td><td>Laatste waarde</td><td>Nee</td></tr>
@@ -298,6 +305,9 @@
     <tr><th scope="row"><a href="#blood_glucose">Bloedsuikerspiegel</a></th><td><code>blood_glucose</code></td><td><code>mmol_per_liter</code></td><td>Laatste waarde</td><td>Nee</td></tr>
     <tr><th scope="row"><a href="#vo2_max">VO2max</a></th><td><code>vo2_max</code></td><td><code>vo2_ml_per_min_per_kg</code></td><td>Laatste waarde</td><td>Ja, tijdens sommige work-outs</td></tr>
     <tr><th scope="row"><a href="#sleep">Slaap</a></th><td><code>sleep</code></td><td><code>duration_seconds</code>, <code>stages</code></td><td>De duur van de laatste slaap, de slaaptijd en de uren per fase</td><td>Ja, met fasen</td></tr>
+    <tr><th scope="row"><a href="#sleeping_wrist_temperature">Polstemperatuur tijdens slaap</a></th><td><code>sleeping_wrist_temperature</code></td><td><code>celsius</code></td><td>Laatste waarde</td><td>Ja, terwijl je slaapt</td></tr>
+    <tr><th scope="row"><a href="#breathing_disturbances">Ademhalingsstoornissen</a></th><td><code>breathing_disturbances</code></td><td><code>count</code>, per uur slaap</td><td>Laatste waarde, één per nacht</td><td>Series 9, Ultra 2 of SE 3 en later</td></tr>
+    <tr><th scope="row"><a href="#time_in_daylight">Tijd in daglicht</a></th><td><code>time_in_daylight</code></td><td><code>minutes</code></td><td>Het totaal van vandaag</td><td>Ja</td></tr>
     <tr><th scope="row"><a href="#mindfulness">Mindfulness</a></th><td><code>mindfulness</code></td><td><code>duration_seconds</code></td><td>Minuten per dag, in de statistieken</td><td>Onbekend</td></tr>
     <tr><th scope="row"><a href="#hydration">Water</a></th><td><code>hydration</code></td><td><code>liters</code></td><td>Laatste drankje</td><td>Nee</td></tr>
     <tr><th scope="row"><a href="#nutrition">Voeding</a></th><td><code>nutrition</code></td><td><code>calories</code>, grammen en 34 andere voedingsstoffen</td><td>De calorieën, eiwitten, koolhydraten en vetten die je vandaag hebt gegeten</td><td>Nee</td></tr>
@@ -314,8 +324,8 @@
 <h2 id="which-source-writes-which-type">Welke bron welk type schrijft</h2>
 
 <ul>
-  <li><strong>Apple Watch</strong>: stappen, afstand, actieve energie en energie in rust, work-outs, hartslag, hartslag in rust, HRV, slaap met fasen, ademfrequentie terwijl je slaapt, VO2 max tijdens sommige work-outs buiten, en zuurstofsaturatie op modellen en in regio's die het hebben. <a href="/nl/life-dashboard/apple-watch-home-assistant/">Apple Watch in Home Assistant</a> heeft de details en de pagina's van Apple.</li>
-  <li><strong>iPhone</strong>: stappen en afstand. Een iPhone zonder horloge legt meestal geen energie in rust vast, dus <code>total_calories</code> krijg je vooral met een horloge.</li>
+  <li><strong>Apple Watch</strong>: stappen, afstand, actieve energie en energie in rust, work-outs, hartslag, hartslag in rust, HRV, slaap met fasen, ademfrequentie terwijl je slaapt, VO2 max tijdens sommige work-outs buiten, en zuurstofsaturatie op modellen en in regio's die het hebben, en vanaf app 1.15.0 de activiteitenringen, tijd in daglicht, polstemperatuur tijdens de slaap en, op nieuwere modellen, ademhalingsstoornissen. <a href="/nl/life-dashboard/apple-watch-home-assistant/">Apple Watch in Home Assistant</a> heeft de details en de pagina's van Apple.</li>
+  <li><strong>iPhone</strong>: stappen, afstand en de looptypes. Een iPhone zonder horloge legt meestal geen energie in rust vast, dus <code>total_calories</code> krijg je vooral met een horloge.</li>
   <li><strong>Andere apps en apparaten</strong>: de apps van andere horloges, ringen en weegschalen, zoals Garmin Connect, Oura en Withings, kunnen naar Apple Health schrijven, net als apps waarin je eten, water, je cyclus of meditatie bijhoudt. Wat ze schrijven hangt af van de app en je instellingen daar; elke meting noemt de app in <code>source</code>.</li>
 </ul>
 
@@ -337,6 +347,35 @@
 
 <h3 id="exercise">Work-outs</h3>
 <p>Sleutel <code>exercise</code>: <code>type</code>, <code>start_time</code>, <code>end_time</code> en <code>duration_seconds</code>, uit de work-outs van Apple Health. <code>type</code> is de activiteit in snake_case, zoals <code>running</code>, <code>walking</code>, <code>downhill_skiing</code> of <code>hiit</code>; <code>other</code> is de eigen categorie Other van Apple, of een activiteit uit een iOS-versie die nieuwer is dan de app. <code>duration_seconds</code> telt pauzes mee, dus het kan langer zijn dan de work-outtijd die de app Gezondheid toont. Android stuurt hier in plaats daarvan een getal als string, zoals <code>"56"</code> voor hardlopen.</p>
+<p>Vanaf app 1.15.0 heeft een work-out ook <code>kcal</code>, de actieve energie ervan, en <code>meters</code>, de afstand: de eigen cijfers van Apple Health voor de work-out, dezelfde die de app Conditie toont. <code>kcal</code> wordt alleen verstuurd zolang <strong>Actieve energie</strong> aanstaat en <code>meters</code> alleen zolang <strong>Afstand</strong> aanstaat. Een work-out zonder dat cijfer, zoals een krachttraining voor <code>meters</code>, heeft dat veld niet, in plaats van een 0. Integratie 1.8.0 of nieuwer gebruikt ze voor de calorieën, de afstand en het tempo van de work-out in Home Assistant.</p>
+
+<h3 id="activity_rings">Activiteitenringen</h3>
+<p>Sleutel <code>activity_rings</code>: één record per dag, met <code>date</code>, <code>move_kcal</code> en <code>move_goal_kcal</code>, <code>exercise_minutes</code> en <code>exercise_goal_minutes</code>, <code>stand_hours</code> en <code>stand_goal_hours</code>. Alleen een iPhone verstuurt het, vanaf app 1.15.0. De cijfers zijn het eigen activiteitsoverzicht van Apple Health, dus ze komen overeen met de app Conditie.</p>
+<ul>
+  <li>Een dag heeft geen <code>uuid</code>. Hij komt opnieuw zodra hij is veranderd, dus vervang wat je voor die <code>date</code> hebt.</li>
+  <li>Een doel wordt verstuurd als Apple Health er een heeft, en een ring zonder doel en zonder voortgang wordt weggelaten. Een iPhone zonder Apple Watch heeft alleen de ring Beweeg.</li>
+  <li>In Home Assistant wordt de dag, met integratie 1.8.0 of nieuwer, <code>move_ring_today</code> in kcal, <code>exercise_ring_today</code> in minuten en <code>stand_ring_today</code> in uren, elk met zijn doel als attribuut en een statistiek per dag.</li>
+</ul>
+
+<h3 id="floors_climbed">Beklommen trappen</h3>
+<p>Sleutel <code>floors_climbed</code>: <code>floors</code>, een geheel getal, over een interval. De beklommen trappen van Apple Health, elk ongeveer 3 meter klimmen, onder de sleutel van de Android-app. Vanaf app 1.15.0. Het dagtotaal is <code>floors_climbed</code> in <code>daily_totals</code>, en in Home Assistant de sensor <code>floors_climbed_today</code>, met integratie 1.8.0 of nieuwer.</p>
+
+<h3 id="walking_speed">Loopsnelheid</h3>
+<p>Sleutel <code>walking_speed</code>: <code>meters_per_second</code>, over een stuk van <code>start_time</code> tot <code>end_time</code>. Een iPhone in een broekzak ter hoogte van je middel meet het terwijl je over vlak terrein loopt. <code>speed</code> van Android is een ander record, de snelheid tijdens een work-out, dus loopsnelheid heeft een eigen sleutel.</p>
+
+<h3 id="walking_step_length">Staplengte wandelen</h3>
+<p>Sleutel <code>walking_step_length</code>: <code>meters</code>, over een stuk wandelen.</p>
+
+<h3 id="walking_asymmetry">Loopasymmetrie</h3>
+<p>Sleutel <code>walking_asymmetry</code>: <code>percentage</code>, 0 tot 100: het deel van een wandeling waarin de ene voet sneller stapte dan de andere.</p>
+
+<h3 id="walking_double_support">Dubbele steuntijd</h3>
+<p>Sleutel <code>walking_double_support</code>: <code>percentage</code>, 0 tot 100: het deel van een wandeling met beide voeten op de grond.</p>
+
+<h3 id="walking_steadiness">Loopstabiliteit</h3>
+<p>Sleutel <code>walking_steadiness</code>: <code>percentage</code>, de score van Apple Health van 0 tot 100 over een aantal dagen, en <code>classification</code>, het niveau waarmee de app Gezondheid haar aanduidt: <code>ok</code>, <code>low</code> of <code>very_low</code>.</p>
+
+<p>De vijf looptypes komen alleen van een iPhone, vanaf app 1.15.0. In Home Assistant is elk een sensor met de laatste waarde, met integratie 1.8.0 of nieuwer, en een gemiddelde, minimum en maximum per uur in de statistieken.</p>
 
 <h2 id="body">Lichaam</h2>
 
@@ -397,6 +436,20 @@
 <h3 id="mindfulness">Mindfulness</h3>
 <p>Sleutel <code>mindfulness</code>: <code>start_time</code>, <code>end_time</code> en <code>duration_seconds</code>, van apps die mindfulness-sessies naar Apple Health schrijven. Geen <code>title</code>, die Android wel kan sturen.</p>
 
+<h3 id="sleeping_wrist_temperature">Polstemperatuur tijdens slaap</h3>
+<p>Sleutel <code>sleeping_wrist_temperature</code>: <code>celsius</code>, over een nacht van <code>start_time</code> tot <code>end_time</code>, zoals een Apple Watch haar aan de pols heeft gemeten. Alleen een iPhone verstuurt het, vanaf app 1.15.0. Het is de temperatuur zelf: de app Gezondheid toont de afwijking ten opzichte van je eigen basislijn, en die geeft Apple Health niet aan apps. In Home Assistant is het een sensor met de laatste waarde, met integratie 1.8.0 of nieuwer.</p>
+
+<h3 id="breathing_disturbances">Ademhalingsstoornissen</h3>
+<p>Sleutel <code>breathing_disturbances</code>: <code>count</code>, één record per nacht: de ademhalingsstoornissen per uur slaap, met 2 decimalen, dus een nacht geeft 6.24 en geen geheel getal. Alleen een iPhone verstuurt het, vanaf app 1.15.0. Het is een schatting uit polsbewegingen, geen diagnose.</p>
+<ul>
+  <li>Het vraagt iOS 18 en een Apple Watch Series 9 of later, Ultra 2 of later, of SE 3, met watchOS 11 of later, die je draagt terwijl ze je slaap bijhoudt. Op iOS 17 heeft de app er geen schakelaar voor.</li>
+  <li>De app Gezondheid noemt een nacht Niet verhoogd of Verhoogd. Dat label zit niet in de payload, alleen het cijfer erachter.</li>
+  <li>In Home Assistant is het een sensor in gebeurtenissen per uur, één waarde per nacht, met integratie 1.8.0 of nieuwer.</li>
+</ul>
+
+<h3 id="time_in_daylight">Tijd in daglicht</h3>
+<p>Sleutel <code>time_in_daylight</code>: <code>minutes</code>, over een interval, zoals een Apple Watch ze heeft gemeten. Alleen een iPhone verstuurt het, vanaf app 1.15.0. Het dagtotaal is <code>time_in_daylight_minutes</code> in <code>daily_totals</code>, en in Home Assistant de sensor <code>time_in_daylight_today</code>, in minuten, met integratie 1.8.0 of nieuwer.</p>
+
 <h2 id="food-and-drink">Eten en drinken</h2>
 
 <h3 id="hydration">Water</h3>
@@ -429,17 +482,23 @@
 
 <p>Via MQTT worden de cyclusgegevens niet gepubliceerd, omdat een retained topic geen plek is voor gegevens over voortplanting; basale lichaamstemperatuur wel. De integratie van Home Assistant en een webhook krijgen ze allemaal.</p>
 
-<h2 id="the-five-android-keys-an-iphone-never-sends">De vijf Android-sleutels die een iPhone nooit verstuurt</h2>
+<h2 id="the-eleven-android-keys-an-iphone-never-sends">De elf Android-sleutels die een iPhone nooit verstuurt</h2>
 
-<div class="table-wrap" tabindex="0" role="region" aria-label="De vijf Android-sleutels die een iPhone nooit verstuurt"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="De elf Android-sleutels die een iPhone nooit verstuurt"><table>
   <thead>
     <tr><th scope="col">Android-sleutel</th><th scope="col">Waarom niet</th></tr>
   </thead>
   <tbody>
     <tr><th scope="row"><code>speed</code></th><td>De iPhone-app leest snelheid nog niet.</td></tr>
+    <tr><th scope="row"><code>power</code></th><td>Wordt nog niet gelezen. Apple Health heeft vermogen bij fietsen en hardlopen.</td></tr>
+    <tr><th scope="row"><code>cycling_pedaling_cadence</code></th><td>Wordt nog niet gelezen.</td></tr>
+    <tr><th scope="row"><code>wheelchair_pushes</code></th><td>Wordt nog niet gelezen.</td></tr>
+    <tr><th scope="row"><code>steps_cadence</code></th><td>Apple Health heeft geen type voor stapfrequentie.</td></tr>
+    <tr><th scope="row"><code>elevation_gained</code></th><td>Apple Health heeft geen eigen type voor hoogtemeters. Het telt trappen, en die gaan mee als <code>floors_climbed</code>.</td></tr>
+    <tr><th scope="row"><code>planned_exercise</code></th><td>Apple Health bevat de work-outs die zijn gedaan, niet de work-outs die zijn gepland.</td></tr>
     <tr><th scope="row"><code>bone_mass</code></th><td>Apple Health heeft geen type voor botmassa.</td></tr>
     <tr><th scope="row"><code>body_water_mass</code></th><td>Apple Health heeft geen type voor lichaamswater.</td></tr>
-    <tr><th scope="row"><code>skin_temperature</code></th><td>Apple Health bewaart de absolute polstemperatuur tijdens de slaap, niet de afwijking ten opzichte van een basislijn die deze sleutel bevat.</td></tr>
+    <tr><th scope="row"><code>skin_temperature</code></th><td>Apple Health bewaart de absolute polstemperatuur tijdens de slaap, niet de afwijking ten opzichte van een basislijn die deze sleutel bevat. De temperatuur zelf gaat mee als <code>sleeping_wrist_temperature</code>.</td></tr>
     <tr><th scope="row"><code>basal_metabolic_rate</code></th><td>Apple Health bewaart energie in rust per interval, niet als waarde per dag. Ze gaat mee als onderdeel van <code>total_calories</code>.</td></tr>
   </tbody>
 </table></div>
@@ -473,11 +532,11 @@
   <h2 id="faq">Veelgestelde vragen</h2>
   <details>
     <summary>Hoeveel Apple Health-types leest de iPhone-app?</summary>
-    <p>28, elk uit tot je het aanzet onder <strong>Wat versturen</strong>. Menstruatie verstuurt twee sleutels, bloedverlies en periodes, dus een iPhone verstuurt 29 payload-sleutels.</p>
+    <p>38 vanaf app 1.15.0, elk uit tot je het aanzet onder <strong>Wat versturen</strong>. Op iOS 17 zijn het er 37, zonder ademhalingsstoornissen. Menstruatie verstuurt twee sleutels, bloedverlies en periodes, dus een iPhone kan 39 payload-sleutels versturen.</p>
   </details>
   <details>
     <summary>Waarom verstuurt de iPhone geen botmassa of huidtemperatuur?</summary>
-    <p>Apple Health heeft geen type voor botmassa of lichaamswater, en het bewaart de absolute polstemperatuur tijdens de slaap in plaats van de afwijking ten opzichte van een basislijn die de gedeelde payload bevat. Het basaal metabolisme gaat mee in <code>total_calories</code>.</p>
+    <p>Apple Health heeft geen type voor botmassa of lichaamswater, en het bewaart de absolute polstemperatuur tijdens de slaap in plaats van de afwijking ten opzichte van een basislijn die de gedeelde payload bevat. Die temperatuur gaat mee onder een eigen sleutel, <code>sleeping_wrist_temperature</code>. Het basaal metabolisme gaat mee in <code>total_calories</code>.</p>
   </details>
   <details>
     <summary>Is HRV van een iPhone hetzelfde als van Android?</summary>
@@ -485,11 +544,11 @@
   </details>
   <details>
     <summary>Welke types worden sensoren in Home Assistant?</summary>
-    <p>20 van de 28, met bloeddruk als twee sensoren. Work-outs krijgen een sensor voor de laatste work-out en de minuten van vandaag en gisteren, en work-outs en mindfulness tellen mee in de dagstatistieken, in uren. Vanaf versie 1.2.0 van de integratie tellen je maaltijden op tot de calorieën, eiwitten, koolhydraten en vetten die je vandaag hebt gegeten. Losse maaltijden en cyclusgegevens krijgen geen sensor; een webhook krijgt ze volledig.</p>
+    <p>30 van de 38 met integratie 1.8.0 of nieuwer, met bloeddruk als twee sensoren en de activiteitenringen als drie. Via MQTT zijn het 33 sensoren voor die 30 types. Work-outs krijgen een sensor voor de laatste work-out en de minuten van vandaag en gisteren, en work-outs en mindfulness tellen mee in de dagstatistieken, in uren. Vanaf versie 1.2.0 van de integratie tellen je maaltijden op tot de calorieën, eiwitten, koolhydraten en vetten die je vandaag hebt gegeten. Losse maaltijden en cyclusgegevens krijgen geen sensor; een webhook krijgt ze volledig.</p>
   </details>
   <details>
     <summary>Leest de app Schermtijd of het ecg?</summary>
-    <p>Nee. Schermtijd kan de iPhone niet verlaten: iOS toont het alleen binnen een sandbox die niets naar buiten kan sturen. Alles buiten de 28 types blijft in Apple Health.</p>
+    <p>Nee. Schermtijd kan de iPhone niet verlaten: iOS toont het alleen binnen een sandbox die niets naar buiten kan sturen. Alles buiten de 38 types blijft in Apple Health.</p>
   </details>
 </section>
     </article>

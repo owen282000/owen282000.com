@@ -3,7 +3,7 @@ title: Health Connect in Home Assistant als sensoren | Life Dashboard
 description: Stappen, slaap, hartslag en gewicht uit Samsung Health, Garmin, Fitbit of Oura als sensoren in Home Assistant, elke dag op de juiste datum, gekoppeld via QR-code.
 primary query: health connect home assistant
 secondary queries: garmin home assistant health connect, oura home assistant, withings home assistant, home assistant stappen sensor, home assistant slaap sensor, home assistant hartslag sensor, health connect home assistant integratie, health connect koppelen home assistant
-updated: 2026-11-20
+updated: 2026-11-29
 published: 2026-10-06
 -->
 
@@ -65,7 +65,7 @@ published: 2026-10-06
 <h2>Wat je krijgt</h2>
 
 <ul>
-  <li><strong>Sensoren</strong> voor 27 van de 34 types: de stappen, afstand en calorieën van vandaag (zoals <code>sensor.pixel_8_steps_today</code>), en de laatste hartslag, hartslag in rust, HRV, laatste slaap, gewicht, bloeddruk, glucose, de laatste work-out, wat je vandaag hebt gegeten en meer. Bij laatste waarden staat welke app ze heeft geschreven. Welke je krijgt hangt af van de app van je horloge; zie de tabel hierboven.</li>
+  <li><strong>Sensoren</strong> voor 33 van de 41 types: de stappen, afstand en calorieën van vandaag (zoals <code>sensor.pixel_8_steps_today</code>), en de laatste hartslag, hartslag in rust, HRV, laatste slaap, gewicht, bloeddruk, glucose, de laatste work-out, wat je vandaag hebt gegeten en meer. Bij laatste waarden staat welke app ze heeft geschreven. Welke je krijgt hangt af van de app van je horloge; zie de tabel hierboven.</li>
   <li><strong>Geschiedenis</strong> in de langetermijnstatistieken: één waarde per dag voor stappen, afstand in km, calorieën, slaap-, work-out- en mindfulnesstijd in uren, vochtinname en schermtijd in uren, en per uur een gemiddelde, minimum en maximum voor hartslag, gewicht en andere metingen. Gebruik de kaart <strong>Statistics graph</strong>; in <a href="https://github.com/owen282000/life-dashboard-ha/blob/main/docs/entities.md">Sensors and statistics</a> staat elke entiteit.</li>
   <li><strong>Slaapfasen.</strong> Met integratie 1.1.0 of nieuwer worden diep, licht, REM, wakker en de slaaptijd per nacht sensoren en statistieken, en de <a href="../sleep-stages-home-assistant/">Life Dashboard Sleep Card</a> tekent de nacht als hypnogram.</li>
   <li><strong>Geen dubbeltellingen.</strong> Stappen, afstand en calorieën gebruiken de dagtotalen van Health Connect, dus een wandeling die telefoon en horloge allebei vastleggen telt één keer.</li>
@@ -90,7 +90,7 @@ published: 2026-10-06
 
 <h2>MQTT als alternatief</h2>
 
-<p>Draait er al een MQTT-broker, tik dan op het tabblad <strong>Gezondheid</strong> op <strong>Bestemming toevoegen</strong> (is er nog niets ingesteld: <strong>Je eigen server gebruiken</strong>), daarna op <strong>MQTT-broker</strong>, zet <strong>MQTT-publicatie inschakelen</strong> aan, vul de broker in en tik op <strong>Bewaren</strong>. Sensoren voor 25 types en schermtijd verschijnen onder een apparaat met de naam Life Dashboard Companion, zonder YAML. Kies één route; met beide krijg je twee apparaten met dezelfde getallen.</p>
+<p>Draait er al een MQTT-broker, tik dan op het tabblad <strong>Gezondheid</strong> op <strong>Bestemming toevoegen</strong> (is er nog niets ingesteld: <strong>Je eigen server gebruiken</strong>), daarna op <strong>MQTT-broker</strong>, zet <strong>MQTT-publicatie inschakelen</strong> aan, vul de broker in en tik op <strong>Bewaren</strong>. Sensoren voor 31 types en schermtijd verschijnen onder een apparaat met de naam Life Dashboard Companion, zonder YAML. Kies één route; met beide krijg je twee apparaten met dezelfde getallen.</p>
 
 <table>
   <thead>

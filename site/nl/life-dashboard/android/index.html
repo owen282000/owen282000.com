@@ -132,7 +132,7 @@
         "operatingSystem": "Android 8.0 of nieuwer (gezondheidsdata: Android 9 of nieuwer met Health Connect)",
         "applicationSubCategory": "Domotica",
         "featureList": [
-          "Leest 34 Health Connect-datatypes",
+          "Leest 41 Health Connect-datatypes",
           "Schermtijd per app",
           "Home Assistant-integratie met koppelen via QR-code en je hele geschiedenis",
           "MQTT Discovery voor Home Assistant",
@@ -154,7 +154,7 @@
           "name": "Welke Health Connect-types worden sensoren in Home Assistant?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "27 van de 34 via de integratie, 25 via MQTT. Mindfulness, seksuele activiteit en de vijf cyclustypes zijn gebeurtenissen en geen waarden, dus die krijgen geen sensor; de integratie telt wel de mindfulnesstijd per dag. In de integratie krijgen work-outs een sensor voor de laatste work-out en de minuten van vandaag en gisteren, en vanaf versie 1.2.0 worden je maaltijden opgeteld tot de calorieën, eiwitten, koolhydraten en vetten die je vandaag hebt gegeten. Een eigen webhook krijgt die metingen volledig."
+            "text": "33 van de 41 via de integratie, vanaf versie 1.8.0, en 31 via MQTT. Mindfulness, seksuele activiteit, de vijf cyclustypes en geplande work-outs zijn gebeurtenissen en geen waarden, dus die krijgen geen sensor; de integratie telt wel de mindfulnesstijd per dag. In de integratie krijgen work-outs een sensor voor de laatste work-out en de minuten van vandaag en gisteren, en vanaf versie 1.2.0 worden je maaltijden opgeteld tot de calorieën, eiwitten, koolhydraten en vetten die je vandaag hebt gegeten. Een eigen webhook krijgt die metingen volledig."
           }
         },
         {
@@ -370,7 +370,7 @@
   <div class="wrap">
     <h2 class="sr-only">Wat het doet</h2>
     <div class="highlights">
-        <div class="hl-lead"><h3>34 Health Connect-types</h3><p>Stappen, slaapfasen, hartslag, HRV, gewicht, bloeddruk, glucose, work-outs, voeding en cyclus, elk met een eigen schakelaar.</p></div>
+        <div class="hl-lead"><h3>41 Health Connect-types</h3><p>Stappen, beklommen verdiepingen, slaapfasen, hartslag, HRV, gewicht, bloeddruk, glucose, work-outs met hun calorieën en afstand, vermogen bij het fietsen, voeding en cyclus, elk met een eigen schakelaar.</p></div>
         <ul class="hl-list"><li><h3>Elke meting, met de bron erbij</h3><p>Elke meting gaat de deur uit met een vast ID en de app die hem schreef. Dagtotalen tellen een wandeling één keer.</p></li><li><h3>Je hele geschiedenis</h3><p>Een backfill van 30 dagen tot 5 jaar, of alles wat Health Connect heeft. In Home Assistant komt elke dag op zijn eigen datum in de langetermijnstatistieken.</p></li><li><h3>Schermtijd per app</h3><p>De minuten dat elke app op de voorgrond stond, met een daggrens die je zelf kiest en een filter dat de apps die jij aanwijst buiten de verzending houdt.</p></li><li><h3>Drie wegen naar buiten</h3><p>De Life Dashboard-integratie, MQTT met Home Assistant Discovery, of elke webhook die een JSON-POST accepteert. Meerdere tegelijk kan ook. De tabbladen Gezondheid en Schermtijd laten bovenaan zien of je data bij elke bestemming aankomt, met daaronder de cijfers van vandaag.</p></li><li><h3>Ontvangen in Health Connect</h3><p>Metingen van je weegschaal en bloeddrukmeter gaan vanuit Home Assistant naar Health Connect, waar Samsung Health en Google Health het gewicht uitlezen.</p></li></ul>
     </div>
   </div>
@@ -384,7 +384,7 @@
         <h2>Naar Home Assistant, met of zonder broker</h2>
         <p>De Life Dashboard-integratie koppel je met één QR-code, en ze bewaart elke dag in de langetermijnstatistieken. MQTT met Home Assistant Discovery past bij wie al een broker heeft draaien en alleen de actuele waarden nodig heeft.</p>
         <ul class="ticks">
-          <li>Sensoren voor 27 van de 34 types <span>De stappen, afstand en calorieën van vandaag, de laatste hartslag, slaap, gewicht, bloeddruk, glucose en meer, de laatste work-out en wat je vandaag hebt gegeten. Via MQTT zijn het er 25, zonder de work-out en het eten.</span></li>
+          <li>Sensoren voor 33 van de 41 types <span>De stappen, afstand en calorieën van vandaag, de laatste hartslag, slaap, gewicht, bloeddruk, glucose en meer, de laatste work-out en wat je vandaag hebt gegeten. Via MQTT zijn het er 31, zonder de work-out en het eten.</span></li>
           <li>Schermtijd in totaal en per app <span>Beide routes krijgen de totalen. De sensor per app hoort bij de integratie.</span></li>
           <li>Twee telefoons op één broker <span>Geef elke telefoon een Telefoonnaam onder Meer > Geavanceerd, dan krijgt elk zijn eigen apparaat en topics.</span></li>
         </ul>
@@ -456,7 +456,7 @@
       <div class="faq">
       <details>
         <summary>Welke Health Connect-types worden sensoren in Home Assistant?</summary>
-        <p>27 van de 34 via de integratie, 25 via MQTT. Mindfulness, seksuele activiteit en de vijf cyclustypes zijn gebeurtenissen en geen waarden, dus die krijgen geen sensor; de integratie telt wel de mindfulnesstijd per dag. In de integratie krijgen work-outs een sensor voor de laatste work-out en de minuten van vandaag en gisteren, en vanaf versie 1.2.0 worden je maaltijden opgeteld tot de calorieën, eiwitten, koolhydraten en vetten die je vandaag hebt gegeten. Een <a href="/nl/life-dashboard/health-connect-webhook/">eigen webhook</a> krijgt die metingen volledig.</p>
+        <p>33 van de 41 via de integratie, vanaf versie 1.8.0, en 31 via MQTT. Mindfulness, seksuele activiteit, de vijf cyclustypes en geplande work-outs zijn gebeurtenissen en geen waarden, dus die krijgen geen sensor; de integratie telt wel de mindfulnesstijd per dag. In de integratie krijgen work-outs een sensor voor de laatste work-out en de minuten van vandaag en gisteren, en vanaf versie 1.2.0 worden je maaltijden opgeteld tot de calorieën, eiwitten, koolhydraten en vetten die je vandaag hebt gegeten. Een <a href="/nl/life-dashboard/health-connect-webhook/">eigen webhook</a> krijgt die metingen volledig.</p>
       </details>
       <details>
         <summary>Kan de app tegelijk naar Home Assistant en een webhook sturen?</summary>

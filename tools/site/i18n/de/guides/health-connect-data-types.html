@@ -1,20 +1,20 @@
 <!--
 slug: health-connect-datentypen
 title: Health-Connect-Datentypen, App für App | Life Dashboard
-description: Alle 34 Health-Connect-Datentypen, die Life Dashboard sendet, mit Schlüsseln und Einheiten, und welche Samsung Health, Garmin, Google Health und Oura schreiben.
+description: Alle 41 Health-Connect-Datentypen, die Life Dashboard sendet, mit Schlüsseln und Einheiten, und welche Samsung Health, Garmin, Google Health und Oura schreiben.
 primary query: health connect datentypen
 secondary queries: health connect datentypen liste, was synchronisiert samsung health mit health connect, garmin health connect was wird synchronisiert, samsung health connect hrv, fitbit health connect daten, oura health connect, withings health connect, gadgetbridge health connect, health connect hrv, health connect payload schlüssel
-updated: 2026-11-20
+updated: 2026-11-29
 published: 2026-10-14
 -->
 
 <h1>Welche Health-Connect-Datentypen bekomme ich, und welche Apps schreiben sie?</h1>
 
-<p>Life Dashboard für Android, eine Open-Source-App, liest 34 Health-Connect-Datentypen und sendet jeden unter seinem eigenen Schlüssel als JSON, von Schritten, Schlafphasen und Herzfrequenz bis Blutdruck, Ernährung und Zyklusprotokoll. Was tatsächlich ankommt, hängt davon ab, was die App deiner Uhr in Health Connect schreibt: Samsung Health schreibt weder Herzfrequenzvariabilität noch Ruheherzfrequenz, und Garmin Connect schreibt keines von beiden und auch keinen Blutsauerstoff.</p>
+<p>Life Dashboard für Android, eine Open-Source-App, liest 41 Health-Connect-Datentypen und sendet jeden unter seinem eigenen Schlüssel als JSON, von Schritten, Schlafphasen und Herzfrequenz bis Blutdruck, Ernährung, Zyklusprotokoll, erklommenen Stockwerken und Leistung beim Radfahren. Was tatsächlich ankommt, hängt davon ab, was die App deiner Uhr in Health Connect schreibt: Samsung Health schreibt weder Herzfrequenzvariabilität noch Ruheherzfrequenz, und Garmin Connect schreibt keines von beiden und auch keinen Blutsauerstoff.</p>
 
-<p>Die iPhone-App sendet 29 der 34 Schlüssel aus ihren 28 Apple-Health-Typen (die Aktivitätsenergie füllt beide Kalorienschlüssel), im selben Format und mit denselben Einheiten. Die Bildschirmzeit ist kein Health-Connect-Typ, aber die Android-App sendet sie ebenfalls, als eigenen Payload. Die Tabellen unten haben den Stand Oktober 2026 und stammen aus der eigenen Liste jeder App darüber, was sie in Health Connect schreibt.</p>
+<p>Die iPhone-App sendet 30 der 41 Schlüssel im selben Format und mit denselben Einheiten, dazu neun eigene für das, was nur Apple Health hat, etwa die Aktivitätsringe. Die Bildschirmzeit ist kein Health-Connect-Typ, aber die Android-App sendet sie ebenfalls, als eigenen Payload. Die Tabellen unten haben den Stand Oktober 2026 und stammen aus der eigenen Liste jeder App darüber, was sie in Health Connect schreibt.</p>
 
-<h2>Alle 34 Typen im Überblick</h2>
+<h2>Alle 41 Typen im Überblick</h2>
 
 <p>Jeder Typ hat seinen eigenen Schlüssel im Payload, und seine Einheit ist fest, egal welche Einheit die Quell-App verwendet hat. Ein Typ über einen Zeitraum trägt <code>start_time</code> und <code>end_time</code>, ein Typ zu einem Zeitpunkt trägt <code>time</code>, und jeder Datensatz trägt eine <code>uuid</code> und die App, die ihn geschrieben hat, in <code>source</code>.</p>
 
@@ -29,6 +29,13 @@ published: 2026-10-14
     <tr><td><a href="#active_calories">Aktivitätsenergie (aktive Kalorien)</a></td><td><code>active_calories</code></td><td>kcal</td><td>Ja</td><td>Ja</td></tr>
     <tr><td><a href="#total_calories">Gesamtenergie (Gesamtkalorien)</a></td><td><code>total_calories</code></td><td>kcal</td><td>Ja</td><td>Ja</td></tr>
     <tr><td><a href="#exercise">Trainings</a></td><td><code>exercise</code></td><td>s</td><td>Ja</td><td>Ja</td></tr>
+    <tr><td><a href="#floors_climbed">Erklommene Stockwerke</a></td><td><code>floors_climbed</code></td><td>Stockwerke</td><td>Ja</td><td>Ja</td></tr>
+    <tr><td><a href="#elevation_gained">Höhenmeter</a></td><td><code>elevation_gained</code></td><td>m</td><td>Ja</td><td>Nein</td></tr>
+    <tr><td><a href="#wheelchair_pushes">Rollstuhlschübe</a></td><td><code>wheelchair_pushes</code></td><td>Schübe</td><td>Ja</td><td>Nein</td></tr>
+    <tr><td><a href="#power">Leistung</a></td><td><code>power</code></td><td>W</td><td>Ja</td><td>Nein</td></tr>
+    <tr><td><a href="#cycling_pedaling_cadence">Trittfrequenz beim Radfahren</a></td><td><code>cycling_pedaling_cadence</code></td><td>U/min</td><td>Ja</td><td>Nein</td></tr>
+    <tr><td><a href="#steps_cadence">Schrittfrequenz</a></td><td><code>steps_cadence</code></td><td>Schritte/min</td><td>Ja</td><td>Nein</td></tr>
+    <tr><td><a href="#planned_exercise">Geplante Trainings</a></td><td><code>planned_exercise</code></td><td>s</td><td>Ja</td><td>Nein</td></tr>
     <tr><td><a href="#weight">Gewicht</a></td><td><code>weight</code></td><td>kg</td><td>Ja</td><td>Ja</td></tr>
     <tr><td><a href="#height">Größe</a></td><td><code>height</code></td><td>m</td><td>Ja</td><td>Ja</td></tr>
     <tr><td><a href="#body_temperature">Körpertemperatur</a></td><td><code>body_temperature</code></td><td>&deg;C</td><td>Ja</td><td>Ja</td></tr>
@@ -110,6 +117,8 @@ published: 2026-10-14
 
 <p>Jede App kann mit jedem Update ändern, was sie teilt. Sieh also auf deinem eigenen Telefon unter Health Connect &gt; App-Berechtigungen &gt; die App nach. Typen, die keine dieser sechs Apps aufführt, etwa Ovulationstests oder Achtsamkeitseinheiten, kommen aus anderen Apps: Zyklus-Trackern, Ernährungstagebüchern oder Meditations-Apps, die in Health Connect schreiben.</p>
 
+<p>Diese Tabelle deckt die 34 Typen ab, die die App vor Version 1.36.0 gelesen hat. Von den sieben, die mit dieser Version dazukamen, schreibt Garmin Connect erklommene Stockwerke, Höhenmeter und die Trittfrequenz beim Radfahren, Google Health erklommene Stockwerke, Höhenmeter und die Schrittfrequenz, Samsung Health die Leistung während eines Trainings und Gadgetbridge Höhenmeter, Leistung und Trittfrequenz, wie die <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/brands/README.md">Anleitungen zu den Marken</a> festhalten.</p>
+
 <p>Auch Coros schreibt in Health Connect, mit einem Haken, der im Oktober 2026 beobachtet wurde: Seine Gesamtkalorien enthalten nur die Aktivitätsenergie, die Summe des Tages fällt also um mehrere hundert kcal zu niedrig aus. Die <a href="https://github.com/owen282000/life-dashboard-companion-app/blob/main/docs/brands/coros.md">Seite zu Coros</a> hat ein Template für Home Assistant, das den Ruheanteil addiert.</p>
 
 <h2>Was jede App für sich behält</h2>
@@ -149,7 +158,36 @@ published: 2026-10-14
 
 <h3 id="exercise">Trainings</h3>
 <p>Schlüssel <code>exercise</code>: <code>type</code> und <code>duration_seconds</code>, über einen Zeitraum. Android und iPhone. Android sendet die Nummer des Trainingstyps von Health Connect als Zeichenkette, etwa <code>"56"</code> für Laufen; ein iPhone sendet einen Namen, etwa <code>"running"</code>.</p>
+<p>Ab Version 1.36.0 der Android-App und 1.15.0 der iPhone-App trägt ein Training außerdem <code>kcal</code> und <code>meters</code>: die aktiven Kalorien und die Distanz dieses Trainings, von der App, die es aufgezeichnet hat. Jedes wird nur gesendet, solange <strong>Aktivitätsenergie</strong> oder <strong>Distanz</strong> eingeschaltet ist, und weggelassen, wenn es keinen Wert gibt, nie als 0 gesendet. Die Integration ab Version 1.8.0 nutzt sie für die Kalorien, die Distanz und das Tempo des Trainings in Home Assistant.</p>
 <p>Geschrieben von Samsung Health, Garmin Connect, Google Health, Oura und Gadgetbridge.</p>
+
+<h3 id="floors_climbed">Erklommene Stockwerke</h3>
+<p>Schlüssel <code>floors_climbed</code>: <code>floors</code>, eine Zahl, über einen Zeitraum. Android ab Version 1.36.0 der App und iPhone ab Version 1.15.0 der App, wo er die Etagen von Apple Health enthält.</p>
+<p>Garmin Connect und Google Health schreiben ihn. In Home Assistant ist es die Summe von heute, <code>floors_climbed_today</code>, mit der Integration ab Version 1.8.0 oder über MQTT.</p>
+
+<h3 id="elevation_gained">Höhenmeter</h3>
+<p>Schlüssel <code>elevation_gained</code>: <code>meters</code>, die über einen Zeitraum gestiegene Höhe; ein Abstieg wird nicht abgezogen. Nur Android, ab Version 1.36.0 der App. Apple Health zählt stattdessen Etagen.</p>
+<p>Garmin Connect, Google Health und Gadgetbridge schreiben ihn. In Home Assistant ist es die Summe von heute in Metern, <code>elevation_gained_today</code>, mit der Integration ab Version 1.8.0 oder über MQTT.</p>
+
+<h3 id="wheelchair_pushes">Rollstuhlschübe</h3>
+<p>Schlüssel <code>wheelchair_pushes</code>: <code>count</code>, eine ganze Zahl, über einen Zeitraum: das Gegenstück zu den Schritten im Rollstuhl. Nur Android, ab Version 1.36.0 der App. Die iPhone-App liest die Schübe noch nicht.</p>
+<p>In Home Assistant ist es die Summe von heute, <code>wheelchair_pushes_today</code>, mit der Integration ab Version 1.8.0 oder über MQTT.</p>
+
+<h3 id="power">Leistung</h3>
+<p>Schlüssel <code>power</code>: <code>watts</code>, eine Zahl, ein Objekt pro Messwert, mit derselben Form der <code>uuid</code> wie bei der Geschwindigkeit. Nur Android, ab Version 1.36.0 der App.</p>
+<p>Ein Leistungsmesser am Fahrrad oder eine Laufuhr schreibt sie während eines Trainings; Samsung Health und Gadgetbridge geben sie weiter. In Home Assistant hat der Sensor <code>power</code> den letzten Wert in W, mit der Integration ab Version 1.8.0 oder über MQTT.</p>
+
+<h3 id="cycling_pedaling_cadence">Trittfrequenz beim Radfahren</h3>
+<p>Schlüssel <code>cycling_pedaling_cadence</code>: <code>rpm</code>, Umdrehungen pro Minute, ein Objekt pro Messwert. Nur Android, ab Version 1.36.0 der App. Health Connect hat dafür keine eigene Berechtigung, die App liest ihn deshalb mit der Berechtigung für Trainings.</p>
+<p>Garmin Connect schreibt ihn. In Home Assistant hat der Sensor <code>cycling_pedaling_cadence</code> den letzten Wert, mit der Integration ab Version 1.8.0 oder über MQTT.</p>
+
+<h3 id="steps_cadence">Schrittfrequenz</h3>
+<p>Schlüssel <code>steps_cadence</code>: <code>steps_per_minute</code> beim Gehen oder Laufen, ein Objekt pro Messwert. Nur Android, ab Version 1.36.0 der App, gelesen mit der Berechtigung für Schritte. Apple Health hat keinen Typ für die Schrittfrequenz.</p>
+<p>Google Health schreibt ihn. In Home Assistant hat der Sensor <code>steps_cadence</code> den letzten Wert, mit der Integration ab Version 1.8.0 oder über MQTT.</p>
+
+<h3 id="planned_exercise">Geplante Trainings</h3>
+<p>Schlüssel <code>planned_exercise</code>: <code>type</code>, <code>duration_seconds</code>, <code>has_explicit_time</code> und optionale <code>blocks</code>, mit den Schritten, Zielen und Vorgaben, die eine Trainings-App geplant hat. Nur Android, ab Version 1.36.0 der App. Apple Health enthält die Trainings, die du gemacht hast, nicht die geplanten.</p>
+<p>Noch nicht jedes Health Connect hat geplante Trainings; auf einem Telefon ohne sie bleibt der Typ aus. Ein Plan ist keine Messung, Home Assistant macht also keinen Sensor daraus. Ein Webhook bekommt ihn vollständig.</p>
 
 <h2>Körper</h2>
 
@@ -278,21 +316,21 @@ published: 2026-10-14
 
 <h2>Tagessummen</h2>
 
-<p>Neben den Datensätzen trägt jeder Payload mit Datensätzen <code>daily_totals</code>, solange du sie nicht ausschaltest: pro lokalem Tag <code>steps</code>, <code>distance_meters</code>, <code>active_calories</code> und <code>total_calories</code> (kcal), für heute und die zwei Tage davor. Sie kommen aus der eigenen Aggregation von Health Connect, die einen Abschnitt Aktivität einmal zählt, auch wenn Telefon und Uhr ihn beide aufgezeichnet haben. Sie stimmen also mit der App Health Connect überein. Die iPhone-App berechnet sie auf dieselbe Weise aus Apple Health und sendet <code>total_calories</code> nur an Tagen mit Ruheenergie.</p>
+<p>Neben den Datensätzen trägt jeder Payload mit Datensätzen <code>daily_totals</code>, solange du sie nicht ausschaltest: pro lokalem Tag <code>steps</code>, <code>distance_meters</code>, <code>active_calories</code> und <code>total_calories</code> (kcal) und ab Version 1.36.0 der App <code>floors_climbed</code>, <code>elevation_gained_meters</code> und <code>wheelchair_pushes</code>, für heute und die zwei Tage davor und nur für die Typen, die du eingeschaltet hast. Sie kommen aus der eigenen Aggregation von Health Connect, die einen Abschnitt Aktivität einmal zählt, auch wenn Telefon und Uhr ihn beide aufgezeichnet haben. Sie stimmen also mit der App Health Connect überein. Die iPhone-App berechnet sie auf dieselbe Weise aus Apple Health, sendet <code>total_calories</code> nur an Tagen mit Ruheenergie und ergänzt <code>time_in_daylight_minutes</code>.</p>
 
 <h2>Auch die Bildschirmzeit wird gesendet</h2>
 
-<p>Die Bildschirmzeit ist kein Health-Connect-Typ. Die Android-App liest sie aus den Nutzungsstatistiken von Android und sendet sie als eigenen Payload mit <code>"source": "screen_time"</code>: pro Tag ein <code>date</code>, <code>total_screen_time_minutes</code> und <code>apps</code>, jede App mit <code>package</code>, <code>name</code>, <code>minutes</code> und <code>last_used</code>. Jede Synchronisierung sendet die letzten 7 Tage noch einmal. Das funktioniert ab Android 8.0, ohne Health Connect. Die iPhone-App sendet keine Bildschirmzeit. Siehe <a href="../screen-time-home-assistant/">Bildschirmzeit in Home Assistant</a>.</p>
+<p>Die Bildschirmzeit ist kein Health-Connect-Typ. Die Android-App liest sie aus den Nutzungsstatistiken von Android und sendet sie als eigenen Payload mit <code>"source": "screen_time"</code>: pro Tag ein <code>date</code>, <code>total_screen_time_minutes</code> und <code>apps</code>, jede App mit <code>package</code>, <code>name</code>, <code>minutes</code> und <code>last_used</code>. Jede Synchronisierung sendet die letzten 7 Tage noch einmal. Ab Version 1.35.0 der App kann ein Tag außerdem <code>slots</code> tragen: die Nutzung pro Viertelstunde, pro App, für einen Webhook oder die Integration. Das funktioniert ab Android 8.0, ohne Health Connect. Die iPhone-App sendet keine Bildschirmzeit. Siehe <a href="../screen-time-home-assistant/">Bildschirmzeit in Home Assistant</a>.</p>
 
 <h2>Was die App nicht sendet</h2>
 
-<p>Health Connect hat mehr Datensatztypen als diese 34. Gestiegene Stockwerke, Leistung, Höhenmeter, Trittfrequenz und Trainingsrouten liest die App nicht, auch wenn Samsung Health, Garmin Connect, Google Health oder Gadgetbridge sie schreiben.</p>
+<p>Health Connect hat mehr Datensatztypen als diese 41. Trainingsrouten liest die App nicht, auch wenn Google Health oder Gadgetbridge sie schreiben.</p>
 
 <h2>Wähle, welche Typen rausgehen</h2>
 
 <ul>
   <li>Schalte Typen unter <strong>Was senden</strong> auf dem Tab <strong>Gesundheit</strong> ein und aus und erteile jedem die Berechtigung in Health Connect. Die Auswahl <strong>Das Wesentliche</strong> im Einrichtungsassistenten schaltet nur Schritte, Schlaf, Herzfrequenz, Ruheherzfrequenz, Distanz, Kalorien und Gewicht ein.</li>
-  <li>Unter <strong>Was senden</strong> &gt; <strong>Datenauflösung</strong> können Herzfrequenz, Herzfrequenzvariabilität, Blutsauerstoff, Atemfrequenz und Hauttemperatur als Mittelwerte pro 1, 5 oder 15 Minuten oder pro Stunde rausgehen, und Schritte, Distanz und Kalorien als Summen. Standard ist jeder Datensatz.</li>
+  <li>Unter <strong>Was senden</strong> &gt; <strong>Datenauflösung</strong> können Herzfrequenz, Geschwindigkeit, Leistung, beide Frequenzen, Herzfrequenzvariabilität, Blutsauerstoff, Atemfrequenz und Hauttemperatur als Mittelwerte pro 1, 5 oder 15 Minuten oder pro Stunde rausgehen, und Schritte, Distanz, Kalorien, erklommene Stockwerke, Höhenmeter und Rollstuhlschübe als Summen. Standard ist jeder Datensatz.</li>
   <li><strong>Payload-Vorschau</strong> unter <strong>Was senden</strong> auf dem Tab <strong>Gesundheit</strong> zeigt, was die nächste Synchronisierung senden würde. <a href="../health-connect-webhook/">Health-Connect-Daten exportieren</a> beschreibt den Empfang und <a href="../health-connect-n8n/">Health Connect mit n8n</a> einen vollständigen n8n-Workflow.</li>
 </ul>
 
@@ -308,7 +346,7 @@ published: 2026-10-14
   </details>
   <details>
     <summary>Sendet die iPhone-App dieselben Typen?</summary>
-    <p>Sie sendet 29 der 34 Schlüssel aus Apple Health, im selben Format und mit denselben Einheiten. <code>speed</code>, <code>bone_mass</code>, <code>body_water_mass</code>, <code>skin_temperature</code> und <code>basal_metabolic_rate</code> sendet sie nicht, und ihre Herzfrequenzvariabilität ist SDNN, wo Android RMSSD sendet.</p>
+    <p>Sie sendet 30 der 41 Schlüssel aus Apple Health, im selben Format und mit denselben Einheiten. <code>speed</code>, <code>power</code>, die beiden Frequenzen, <code>wheelchair_pushes</code>, <code>elevation_gained</code>, <code>planned_exercise</code>, <code>bone_mass</code>, <code>body_water_mass</code>, <code>skin_temperature</code> und <code>basal_metabolic_rate</code> sendet sie nicht, und ihre Herzfrequenzvariabilität ist SDNN, wo Android RMSSD sendet. Neun Schlüssel kommen nur von einem iPhone; <a href="../apple-health-data-types/">Apple-Health-Datentypen</a> führt sie auf.</p>
   </details>
   <details>
     <summary>Kann ich diese Typen als CSV-Datei bekommen?</summary>

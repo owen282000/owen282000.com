@@ -45,11 +45,11 @@
       "bullets": [
         {
           "main": "Totales del día",
-          "sub": "Pasos, distancia, calorías activas y totales, a partir de las cifras sin duplicados de Health Connect o HealthKit."
+          "sub": "Pasos, distancia, calorías activas y totales, a partir de las cifras sin duplicados de Health Connect o HealthKit. Desde la versión 1.8.0 también los pisos subidos, en Android el desnivel positivo y los impulsos en silla de ruedas, y en un iPhone el tiempo a la luz del día y los tres anillos de actividad con sus objetivos."
         },
         {
           "main": "Últimas mediciones",
-          "sub": "Frecuencia cardíaca, frecuencia cardíaca en reposo, HRV, último sueño, peso, presión arterial, glucosa, SpO2, VO2 máx., el último entrenamiento y más, con measured_at y source."
+          "sub": "Frecuencia cardíaca, frecuencia cardíaca en reposo, HRV, último sueño, peso, presión arterial, glucosa, SpO2, VO2 máx., el último entrenamiento y más, con measured_at y source. Desde la versión 1.8.0 también la potencia y la cadencia de Android, y las métricas de la forma de caminar, la temperatura de la muñeca durante el sueño y las alteraciones de la respiración de un iPhone."
         },
         {
           "main": "Lo que has comido hoy",
@@ -161,7 +161,7 @@
       "bullets": [
         {
           "main": "Hoy y ayer",
-          "sub": "El tiempo de pantalla en horas, la app más usada y, desde la versión 1.2.0, cada app del día con sus minutos."
+          "sub": "El tiempo de pantalla en horas, la app más usada y, desde la versión 1.2.0, cada app del día con sus minutos. Desde la versión 1.7.0, con la app de Android 1.35.0 o posterior, un sensor de línea de tiempo guarda además el uso por cuarto de hora, por app. La <a href=\"https://github.com/owen282000/life-dashboard-before-bed-card\">Before Bed Card</a>, que se instala aparte, lee de él los minutos exactos y las apps de tu última hora antes de dormir."
         },
         {
           "main": "Un sensor por app",
@@ -195,7 +195,7 @@
     },
     {
       "q": "¿Qué datos no tienen sensor?",
-      "a": "Siete de los 34 tipos de Health Connect: las sesiones de mindfulness, la actividad sexual y los cinco tipos de seguimiento del ciclo. Son eventos, y un único valor no puede representarlos. Tampoco tiene sensor cada comida por separado, pero desde la versión 1.2.0 sí lo tienen las calorías, las proteínas, los carbohidratos y las grasas que has comido hoy. Los entrenamientos tienen un sensor del último entrenamiento y los minutos de hoy y de ayer, y el mindfulness cuenta como tiempo por día, en horas, en las estadísticas. Para los registros en bruto, agrega en la app un segundo webhook que apunte a <a href=\"../health-connect-webhook/\">tu propio backend</a>."
+      "a": "Ocho de los 41 tipos de Health Connect: las sesiones de mindfulness, la actividad sexual, los cinco tipos de seguimiento del ciclo y los entrenamientos planificados. Son eventos o planes, y un único valor no puede representarlos. Tampoco tiene sensor cada comida por separado, pero desde la versión 1.2.0 sí lo tienen las calorías, las proteínas, los carbohidratos y las grasas que has comido hoy. Los entrenamientos tienen un sensor del último entrenamiento y los minutos de hoy y de ayer, y el mindfulness cuenta como tiempo por día, en horas, en las estadísticas. Para los registros en bruto, agrega en la app un segundo webhook que apunte a <a href=\"../health-connect-webhook/\">tu propio backend</a>."
     },
     {
       "q": "¿Puede Home Assistant enviar al teléfono la medición de una báscula?",
@@ -239,7 +239,7 @@
       [
         "Health Connect",
         "36 sensores",
-        "34 tipos; 27 se convierten en sensores, y un webhook recibe cada registro"
+        "41 tipos; 33 se convierten en sensores, y un webhook recibe cada registro"
       ],
       [
         "Historial",

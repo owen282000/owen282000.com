@@ -73,9 +73,9 @@
         }
       ],
       "datePublished": "2026-10-21",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-11-29",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
-      "timeRequired": "PT6M",
+      "timeRequired": "PT7M",
       "isPartOf": {
         "@id": "https://owen282000.com/life-dashboard/#website"
       }
@@ -253,7 +253,7 @@
 
 <p class="flow-line"><span>Apple Watch</span><span>Apple Santé sur l’iPhone</span><span>Application Life Dashboard</span><span>Home Assistant</span></p>
       </div>
-      <p class="guide-meta"><span>Par <a href="/fr/">Owen Vogelaar</a>, qui développe Life Dashboard</span> <span><time datetime="2026-11-20">Mis à jour le 20 novembre 2026</time></span> <span>6 min de lecture</span></p>
+      <p class="guide-meta"><span>Par <a href="/fr/">Owen Vogelaar</a>, qui développe Life Dashboard</span> <span><time datetime="2026-11-29">Mis à jour le 29 novembre 2026</time></span> <span>7 min de lecture</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-fr-guide-apple-watch&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Télécharger dans l’App Store" width="120" height="40" loading="lazy"></a></div><p>6,99&nbsp;€ en achat unique sur l’App Store, sans abonnement.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=owen282000&amp;repository=life-dashboard-ha&amp;category=integration">Ouvrir dans le Marketplace</a></p>
     </div>
@@ -294,7 +294,7 @@
 
 <h2 id="what-an-apple-watch-records-and-where-it-lands">Ce qu’une Apple Watch enregistre, et où cela arrive</h2>
 
-<p>Les types qui se remplissent parmi les 28 de l’application dépendent de votre modèle de montre, de ses réglages et de l’usage que vous en faites. Ce tableau indique ce qu’une montre enregistre d’après la documentation d’Apple, la clé du payload sous laquelle l’application l’envoie, et ce que Home Assistant en fait.</p>
+<p>Les types qui se remplissent parmi les 38 de l’application dépendent de votre modèle de montre, de ses réglages et de l’usage que vous en faites. Ce tableau indique ce qu’une montre enregistre d’après la documentation d’Apple, la clé du payload sous laquelle l’application l’envoie, et ce que Home Assistant en fait.</p>
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="Ce qu’une Apple Watch enregistre, et où cela arrive"><table>
   <thead>
@@ -321,6 +321,7 @@
   <li><strong>L’oxygène sanguin</strong> existe sur l’Apple Watch Series 6 et les modèles suivants ainsi que sur toutes les Ultra, mais pas dans tous les pays ni toutes les régions, et la page d’Apple décrit son fonctionnement sur certains modèles vendus aux États-Unis.</li>
   <li><strong>Le VO2 max</strong> est estimé sur l’Apple Watch Series 3 et les modèles suivants pendant un entraînement Marche en extérieur, Course en extérieur ou Randonnée dans l’app Exercice, d’après la page d’Apple.</li>
   <li><strong>Les entraînements</strong> arrivent avec leur type sous forme de nom, comme <code>running</code> ou <code>hiit</code>, et Home Assistant affiche le dernier avec son début, sa fin et sa durée en minutes.</li>
+  <li><strong>Les anneaux d’activité, le temps à la lumière du jour, la température du poignet pendant le sommeil et les troubles respiratoires</strong> suivent à partir de l’application 1.15.0, chacun sous forme de capteur avec l’intégration 1.8.0 ou plus récente. Le guide <a href="/fr/life-dashboard/apple-health-data-types/">Les types de données d’Apple Santé</a> donne leurs clés.</li>
 </ul>
 
 <figure class="shot"><a class="shot-link" href="/life-dashboard/img/H9-health-phone.webp?v=43ebb81f" aria-label="Le tableau de bord Santé d’exemple dans Home Assistant sur un téléphone, avec des données de démonstration : les tuiles du jour et le dernier entraînement, taille réelle"><div class="phone"><img src="/life-dashboard/img/H9-health-phone.webp?v=43ebb81f" alt="Le tableau de bord Santé d’exemple dans Home Assistant sur un téléphone, avec des données de démonstration : les tuiles du jour et le dernier entraînement" width="720" height="1559" loading="lazy"></div></a></figure>
@@ -328,8 +329,7 @@
 <h2 id="what-doesn-t-come-along">Ce qui ne suit pas</h2>
 
 <ul>
-  <li>La température au poignet. Apple Santé enregistre la température absolue de la nuit, pas l’écart par rapport à une valeur de référence que transporte le payload commun&nbsp;: l’application l’omet donc.</li>
-  <li>Tout ce qui ne fait pas partie des 28 types de l’application reste dans Apple Santé.</li>
+  <li>Tout ce qui ne fait pas partie des 38 types de l’application reste dans Apple Santé.</li>
   <li>Le temps d’écran&nbsp;: iOS ne laisse aucune application l’envoyer où que ce soit.</li>
 </ul>
 

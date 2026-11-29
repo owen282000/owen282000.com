@@ -3,7 +3,7 @@ title: Apple Health-apps voor Home Assistant vergeleken | Life Dashboard
 description: Vier iPhone-apps die Apple Health naar Home Assistant sturen, naast elkaar: prijs, abonnement, wat er als sensor aankomt, geschiedenis, work-outs en open source.
 primary query: apple health home assistant app
 secondary queries: beste app apple health home assistant, healthsync of health assistant link, healthsync home assistant alternatief, health assistant link alternatief, home assistant companion app apple health sensoren, apple health home assistant zonder abonnement, apple health home assistant geschiedenis
-updated: 2026-11-20
+updated: 2026-11-29
 published: 2026-11-20
 -->
 
@@ -70,7 +70,7 @@ published: 2026-11-20
 
 <ul>
   <li><strong>Prijs.</strong> €&nbsp;6,99 eenmalig (US$&nbsp;5,99) in de <a href="{{app_store_url}}">App Store</a>, zonder abonnement en zonder aankopen in de app. Er staat geen gratis versie in de store. Zelf bouwen vanuit de broncode kost niets extra als je al lid bent van het Apple Developer Program.</li>
-  <li><strong>Wat er aankomt.</strong> De app leest 28 datatypes. 20 daarvan worden sensoren, plus slaapfasen per nacht, drie work-outsensoren en wat je vandaag hebt gegeten. <a href="../apple-health-data-types/">Apple Health-datatypes, app voor app</a> somt ze allemaal op.</li>
+  <li><strong>Wat er aankomt.</strong> De app leest 38 datatypes. 30 daarvan worden sensoren, plus slaapfasen per nacht, drie work-outsensoren en wat je vandaag hebt gegeten. <a href="../apple-health-data-types/">Apple Health-datatypes, app voor app</a> somt ze allemaal op.</li>
   <li><strong>Geschiedenis.</strong> <strong>Geschiedenis versturen</strong> verstuurt 30 dagen tot alles wat Apple Health bewaart. De integratie zet het in de langetermijnstatistieken: één waarde per dag voor stappen, afstand, calorieën en slaap, en een gemiddelde, minimum en maximum per uur voor metingen zoals hartslag en gewicht, elk op de eigen datum.</li>
   <li><strong>Dagtotalen.</strong> Stappen, afstand en calorieën komen uit de eigen statistieken van Apple Health, dus een wandeling die de iPhone en de Watch allebei hebben vastgelegd, telt één keer. Elke sync verstuurt vandaag en de twee dagen ervoor, en een dag wordt vervangen, niet erbij opgeteld.</li>
   <li><strong>Andere bestemmingen.</strong> Dezelfde data kan naar een MQTT-broker of naar elke URL die een JSON-POST aanneemt, naast Home Assistant of zonder.</li>
@@ -92,7 +92,7 @@ published: 2026-11-20
     <tr><td>Abonnement</td><td>Nee</td><td>Nee</td><td>Voor automatische sync</td><td>Nee</td></tr>
     <tr><td>Wat gratis is</td><td>Alles</td><td>Handmatige sync van elke meetwaarde</td><td>Handmatige sync</td><td>Zelf bouwen vanuit de broncode, met een lidmaatschap van het Apple Developer Program</td></tr>
     <tr><td>Account of cloud van de maker</td><td>Geen</td><td>Geen</td><td>Geen</td><td>Geen</td></tr>
-    <tr><td>Apple Health-data</td><td>33 sensoren, vier in bèta</td><td>27 meetwaarden</td><td>Meer dan 80 meetwaarden</td><td>28 types, 20 als sensor</td></tr>
+    <tr><td>Apple Health-data</td><td>33 sensoren, vier in bèta</td><td>27 meetwaarden</td><td>Meer dan 80 meetwaarden</td><td>38 types, 30 als sensor</td></tr>
     <tr><td>Work-outs</td><td>Niet bij de sensoren</td><td>De laatste, en de tien meest recente</td><td>Ja</td><td>De laatste, en de minuten van vandaag en gisteren</td></tr>
     <tr><td>Slaapfasen</td><td>Afgelopen nacht, minuten per fase</td><td>Afgelopen nacht, minuten per fase als attributen</td><td>Totalen per fase en een tijdlijn van fase tot fase</td><td>Elke nacht in de langetermijnstatistieken, en de laatste nacht met tijdlijn</td></tr>
     <tr><td>Oudere data</td><td>Geen import beschreven</td><td>Maanden of jaren, met Sync History</td><td>Backfill tot 14 dagen</td><td>Backfill van 30 dagen tot je hele geschiedenis</td></tr>
