@@ -1,6 +1,6 @@
 # owen282000.com
 
-The website at [owen282000.com](https://owen282000.com/): a short page about the open-source apps I make, and the site of [Life Dashboard](https://owen282000.com/life-dashboard/) with its product pages and guides.
+The website at [owen282000.com](https://owen282000.com/): a short page about the open-source apps I make, the site of [Life Dashboard](https://owen282000.com/life-dashboard/) with its product pages and guides, and the page of [Seralba](https://owen282000.com/seralba/) with its privacy policy and help.
 
 It is plain HTML with one stylesheet, without scripts, web fonts or third-party requests. `site/` is what gets served, and every page in it is generated: change the source in `tools/site/i18n/` and run `python3 tools/site/build.py`.
 

@@ -19,14 +19,15 @@ Where the words live: tools/site/i18n/<lang>/ (i18n/README.md is the brief for t
   dashboard cards: the Screen Time cards and the Sleep Card). Each section shows an "image", or
   a "code" window ({"title", "code"}) instead.
 - pages/landing.html, hub.html, privacy.html, ios-privacy.html: the pages written by hand, as
-  the inside of <main>. Between the landing page's <!-- BUILD:name --> markers the script fills
+  the inside of <main>. pages/seralba.html, seralba-privacy.html and seralba-support.html are
+  the pages of Seralba, the roster calendar for iPhone (/seralba/, its privacy policy and help). Between the landing page's <!-- BUILD:name --> markers the script fills
   in the shared parts (the store badges, the hero picture, the install section, the guide list,
   the numbers); its FAQPage JSON-LD comes from the questions on the page.
 English (i18n/en/) is the source and keeps its addresses: /, /privacy/, /life-dashboard/...
 A translation is served under its folder: /de/life-dashboard/android/. This file holds the
 structure only (which pages exist, their links, images and structured data), no prose.
 
-What it writes: site/index.html, site/privacy/, site/legal/ (trademark notices, badge credits and
+What it writes: site/index.html, site/privacy/, site/seralba/ (with privacy/ and support/), site/legal/ (trademark notices, badge credits and
 the imprint, from strings.json), site/life-dashboard/ (the landing page, the
 products, the guides, the guide index at guides/, ios/privacy/), the same under site/<lang>/
 for every page a language has, site/404.html, llms.txt (in site/ and site/life-dashboard/, from
@@ -494,16 +495,20 @@ SOURCE_CODE = {"@type": "SoftwareSourceCode", "codeRepository": REPO, "programmi
 # from strings.json alone, so it exists once its title (ui.index.title) is translated.
 PAGES = {"hub": "", "privacy": "privacy/", "legal": "legal/", "landing": "life-dashboard/", "guides": "life-dashboard/guides/",
          **{s: f"life-dashboard/{s}/" for s in PRODUCTS}, **{g: f"life-dashboard/{g}/" for g in GUIDE_IDS},
-         "ios-privacy": "life-dashboard/ios/privacy/"}
+         "ios-privacy": "life-dashboard/ios/privacy/",
+         "seralba": "seralba/", "seralba-privacy": "seralba/privacy/", "seralba-support": "seralba/support/"}
+# Seralba, the roster calendar for iPhone: its page, its privacy policy and its help page.
+SERALBA_PAGES = ["seralba", "seralba-privacy", "seralba-support"]
 EN_PATH_TO_ID = {"/" + p: pid for pid, p in PAGES.items()}
-HAND_PAGES = {"hub": "hub", "privacy": "privacy", "landing": "landing", "ios-privacy": "ios-privacy"}
+HAND_PAGES = {"hub": "hub", "privacy": "privacy", "landing": "landing", "ios-privacy": "ios-privacy",
+              **{p: p for p in SERALBA_PAGES}}
 # Pages without a source file of their own, made from strings.json alone: each exists in a
 # language once its title is translated.
 STRING_PAGES = {"guides": "ui.index.title", "legal": "ui.legal.title"}
 # The Play campaign source of each page (P1-36): the English names stay as they were, a
 # translation adds its language (site-de-guide-<id>).
 PLACES = {"landing": "landing", "guides": "guides", "hub": "hub", "privacy": "privacy", "legal": "legal", "ios-privacy": "ios-privacy",
-          **{s: s for s in PRODUCTS}, **{g: f"guide-{g}" for g in GUIDE_IDS}}
+          **{s: s for s in PRODUCTS}, **{g: f"guide-{g}" for g in GUIDE_IDS}, **{p: p for p in SERALBA_PAGES}}
 # The App Store campaign of a page has the same shape, but Apple keeps 40 characters, so a guide
 # goes by a short name: its id without "home-assistant" (where nearly every guide leads) and with
 # "health-connect" written "hc" (site-guide-samsung-health, site-de-guide-hc-webhook). An id
@@ -1838,7 +1843,8 @@ def build_hub():
               "mainEntity": {"@id": f"{BASE}#owen"}, "isPartOf": {"@id": f"{DOMAIN}#website"}},
              ME, ORG,
              {"@type": "ItemList", "name": t("hub.list"), "itemListElement": [
-                 {"@type": "ListItem", "position": 1, "url": url_of("landing") if exists("landing", L) else url_of("landing", "en"), "name": "Life Dashboard"}]}]
+                 {"@type": "ListItem", "position": 1, "url": url_of("landing") if exists("landing", L) else url_of("landing", "en"), "name": "Life Dashboard"},
+                 {"@type": "ListItem", "position": 2, "url": url_of("seralba") if exists("seralba", L) else url_of("seralba", "en"), "name": "Seralba"}]}]
     main = f"""{small_nav(pid)}
 
 <main id="main">
@@ -1874,6 +1880,72 @@ def build_privacy():
     head_html = head(pid, meta(raw, "title"), meta(raw, "description"), "website", None, ld_json(graph), owner=True)
     emit(pid, L, page(head_html, main, "Privacy notice for the website owen282000.com itself. The apps have their own policies."))
     return "privacy"
+
+
+SERALBA_APP = {"@type": "MobileApplication", "@id": f"{DOMAIN}seralba/#app", "name": "Seralba", "operatingSystem": "iOS",
+               "applicationCategory": "ProductivityApplication", "author": {"@id": f"{BASE}#owen"}, "publisher": {"@id": f"{DOMAIN}#org"}}
+
+
+def build_seralba():
+    """/seralba/: the page of Seralba, the roster calendar for iPhone. It carries Owen's mark,
+    like the developer page, and no store link until the app is in the App Store."""
+    pid = "seralba"
+    raw = page_source(pid)
+    updated = opt_meta(raw, "updated") or UPDATED
+    PAGE_DATES[(pid, L)] = updated
+    url = url_of(pid)
+    graph = [{"@type": "WebPage", "@id": url, "url": url, "name": meta(raw, "title"), "inLanguage": LANGS[L]["hreflang"],
+              "dateModified": updated, "isPartOf": {"@id": f"{DOMAIN}#website"}, "about": {"@id": SERALBA_APP["@id"]}},
+             {**SERALBA_APP, "url": url_of(pid, "en"), "description": meta(raw, "description")}, ME, ORG,
+             breadcrumb(("Seralba", url))]
+    badge_soon = (f'<span class="badge-soon"><img class="badge-img" src="{LD}img/badges/app-store.svg" alt="{S("badges.appstore.alt")}" '
+                  f'width="{BADGE_FILES["appstore"][1][0]}" height="{BADGE_FILES["appstore"][1][1]}">'
+                  f'<small><b>{t("coming_soon")}</b></small></span>')
+    main = f"""{small_nav(pid)}
+
+<main id="main">
+{fill(body_of(raw), "app-store-soon", badge_soon).strip()}
+</main>
+
+{small_footer(pid)}"""
+    head_html = head(pid, meta(raw, "title"), meta(raw, "description"), "website", opt_meta(raw, "og_title"), ld_json(graph),
+                     opt_meta(raw, "og_description"), owner=True)
+    emit(pid, L, page(head_html, main, "Seralba, the roster calendar for iPhone."))
+    return "seralba"
+
+
+def build_seralba_text(pid):
+    """/seralba/privacy/ and /seralba/support/: plain pages like the site's privacy notice, under
+    a trail back to Seralba. The help page's questions (its <h2>s up to the contact section)
+    also become its FAQPage."""
+    raw = page_source(pid)
+    updated = opt_meta(raw, "updated") or UPDATED
+    PAGE_DATES[(pid, L)] = updated
+    url = url_of(pid)
+    body = body_of(raw).strip()
+    crumb = meta(raw, "crumb")
+    graph = [{"@type": "WebPage", "@id": url, "url": url, "name": meta(raw, "title"), "inLanguage": LANGS[L]["hreflang"],
+              "dateModified": updated, "isPartOf": {"@id": f"{DOMAIN}#website"}, "publisher": {"@id": f"{DOMAIN}#org"},
+              "about": {"@id": SERALBA_APP["@id"]}}, ORG,
+             breadcrumb(("Seralba", url_of("seralba")), (crumb, url))]
+    if pid == "seralba-support":
+        qa = re.findall(r'<h2 id="(?!contact")[^"]*">(.*?)</h2>(.*?)(?=<h2)', body, re.S)
+        graph.append(faq_entity([(strip_tags(q), re.sub(r"\s+", " ", strip_tags(a))) for q, a in qa]))
+    main = f"""{small_nav(pid)}
+
+<main id="main" class="wrap plain-page">
+  <article class="prose">
+    <nav class="crumbs" aria-label="{t("breadcrumb")}"><a href="/seralba/">Seralba</a><span aria-hidden="true">/</span><span aria-current="page">{html.escape(crumb)}</span></nav>
+{body}
+    <p class="byline"><time datetime="{updated}">{t("last_updated", date=date_text(updated))}</time></p>
+  </article>
+</main>
+
+{small_footer(pid)}"""
+    head_html = head(pid, meta(raw, "title"), meta(raw, "description"), "website", None, ld_json(graph), owner=True)
+    emit(pid, L, page(head_html, main, {"seralba-privacy": "The privacy policy of Seralba.",
+                                         "seralba-support": "Help and contact for Seralba."}[pid]))
+    return pid
 
 
 def build_legal():
@@ -1972,7 +2044,7 @@ def build_404():
     raw = (I18N / "en" / "pages" / "not-found.html").read_text()
     groups = [("Life Dashboard", [(LD, "Life Dashboard")] + [(f"{LD}{s}/", PARTS[s]["name"]) for s in PRODUCTS]),
               (t("index.h1"), [(f"{LD}guides/", t("footer.all_guides", n=len(GUIDES)))] + [(f"{LD}{g[0]}/", g[1]) for g in GUIDES]),
-              ("Owen Vogelaar", [("/", "The developer page"), ("/privacy/", "Privacy"), ("/legal/", t("footer.legal"))])]
+              ("Owen Vogelaar", [("/", "The developer page"), ("/seralba/", "Seralba"), ("/privacy/", "Privacy"), ("/legal/", t("footer.legal"))])]
     cols = "\n".join(
         f'      <div class="page-group"><h2>{html.escape(name)}</h2>\n      <ul class="page-list">\n'
         + "\n".join(f'        <li><a href="{u}">{html.escape(n)}</a></li>' for u, n in pages) + "\n      </ul></div>"
@@ -2034,7 +2106,7 @@ def build_llms():
 def build_sitemap():
     """Every page in every language, each with its lastmod and the same xhtml:link alternates as
     its <head>. <lastmod> follows <loc> directly: indexnow.py reads the pair."""
-    order = ["hub", "privacy", "legal", "landing"] + PRODUCTS + ["guides"] + GUIDE_IDS + ["ios-privacy"]
+    order = ["hub", "privacy", "legal", "landing"] + PRODUCTS + ["guides"] + GUIDE_IDS + ["ios-privacy"] + SERALBA_PAGES
     rows = []
     for lang in LANGS:
         for pid in order:
@@ -2218,9 +2290,12 @@ def build_language(lang):
     if exists("guides", lang):
         out.append(build_index())
     for pid, fn in (("landing", build_landing), ("hub", build_hub), ("privacy", build_privacy), ("legal", build_legal),
-                    ("ios-privacy", build_ios_privacy)):
+                    ("ios-privacy", build_ios_privacy), ("seralba", build_seralba)):
         if exists(pid, lang):
             out.append(fn())
+    for pid in SERALBA_PAGES[1:]:
+        if exists(pid, lang):
+            out.append(build_seralba_text(pid))
     return out
 
 
