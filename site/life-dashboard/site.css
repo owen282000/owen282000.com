@@ -830,3 +830,16 @@ table.compare tbody th { font-weight: 400; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .part, .hub-card, .faq summary::after { transition: none; }
 }
+
+/* ------------------------------------------------------------------------------------------
+   Seralba (/seralba/): the app's name beside its icon, the App Store badge that is still
+   coming with one line next to it, and the picture of the app, shown whole. */
+.app-name { display: flex; align-items: center; gap: 14px; margin: 0 0 24px; font-weight: 700; font-size: 1.25rem; color: var(--text); }
+.app-name ~ h1 { margin-bottom: 20px; }
+.app-name img { width: 56px; height: 56px; border-radius: 13px; flex: none; }
+.app-soon { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
+.app-soon p { margin: 0; max-width: 46ch; font-size: 0.9375rem; color: var(--muted); }
+.app-shot { margin: clamp(32px, 5vw, 56px) 0 0; }
+.app-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
+@media (max-width: 600px) { .app-shot img { max-width: 380px; margin: 0 auto; } }
+.hub-card + .hub-card { margin-top: 20px; }
