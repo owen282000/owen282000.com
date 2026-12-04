@@ -3,13 +3,15 @@ title: Health Connect vers un webhook : export JSON | Life Dashboard
 description: Life Dashboard pour Android, application open source, envoie les données Health Connect (Santé Connect) vers votre propre webhook en JSON signé.
 primary query: health connect webhook
 secondary queries: exporter santé connect vers un serveur, exporter données health connect, health connect json, santé connect node-red, health connect grafana, health connect influxdb, données de santé auto-hébergées
-updated: 2026-11-29
+updated: 2026-12-04
 published: 2026-10-06
 -->
 
 <h1>Comment envoyer les données de Health Connect vers mon propre webhook en JSON&nbsp;?</h1>
 
 <p>Life Dashboard pour Android, une application open source, lit Health Connect (Santé Connect en français) selon une planification et envoie chaque nouvel enregistrement aux URL que vous saisissez, sous forme de POST HTTPS avec un corps JSON. Chaque payload contient les enregistrements des types que vous avez activés (41 au total, des pas et des phases de sommeil à la fréquence cardiaque, au poids et à la tension artérielle), chacun avec un <code>uuid</code> stable et l’application qui l’a écrit, plus des totaux quotidiens qui ne comptent une marche qu’une fois.</p>
+
+<p class="note"><strong>Vous utilisez Home Assistant&nbsp;?</strong> Vous n’avez alors pas à traiter le payload vous-même. L’<a href="../health-connect-home-assistant/">intégration Life Dashboard</a> le reçoit et en fait des capteurs et des statistiques à long terme, configurée en deux minutes environ en scannant un code QR avec l’application.</p>
 
 <p>Avec un secret défini, chaque requête est signée en HMAC-SHA256 dans un en-tête <code>X-Signature</code>, et les payloads qui ne peuvent pas être livrés attendent la synchronisation suivante dans une file d’attente sur le téléphone. Tout récepteur qui accepte du JSON convient, y compris n8n, Node-RED, un petit script ou la stack Life Dashboard avec Postgres et Grafana.</p>
 
