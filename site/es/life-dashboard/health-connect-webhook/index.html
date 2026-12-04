@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="/life-dashboard/img/icon-32.png?v=355467f5">
 <link rel="apple-touch-icon" href="/life-dashboard/img/icon-180.png?v=e1842852">
-<link rel="stylesheet" href="/life-dashboard/site.css?v=a2350bf3">
+<link rel="stylesheet" href="/life-dashboard/site.css?v=233f9ca5">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:locale:alternate" content="en_US">
@@ -73,9 +73,9 @@
         }
       ],
       "datePublished": "2026-10-06",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-04",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
-      "timeRequired": "PT8M",
+      "timeRequired": "PT9M",
       "isPartOf": {
         "@id": "https://owen282000.com/life-dashboard/#website"
       }
@@ -249,9 +249,11 @@
       <div class="guide-intro">
 <p>Life Dashboard para Android, una app de código abierto, lee Health Connect según un horario y envía cada registro nuevo a las URL que introduces, como un POST por HTTPS con un cuerpo JSON. Cada payload contiene los registros de los tipos que activaste (41 en total, desde los pasos y las fases del sueño hasta la frecuencia cardíaca, el peso y la presión arterial), cada uno con un <code>uuid</code> estable y la app que lo escribió, además de totales diarios que cuentan un paseo una sola vez.</p>
 
+<p class="note"><strong>¿Usas Home Assistant?</strong> Entonces no tienes que procesar el payload tú mismo. La <a href="/es/life-dashboard/health-connect-home-assistant/">integración Life Dashboard</a> lo recibe y lo convierte en sensores y estadísticas a largo plazo, y se configura en unos dos minutos escaneando un código QR con la app.</p>
+
 <p>Con un secreto definido, cada petición va firmada con HMAC-SHA256 en un encabezado <code>X-Signature</code>, y los payloads que no se pueden entregar esperan en una cola de salida en el teléfono hasta la siguiente sincronización. Sirve cualquier receptor que acepte JSON, entre ellos n8n, Node-RED, un script pequeño o el stack Life Dashboard con Postgres y Grafana.</p>
       </div>
-      <p class="guide-meta"><span>Por <a href="/es/">Owen Vogelaar</a>, que mantiene Life Dashboard</span> <span><time datetime="2026-11-29">Actualizado el 29 de noviembre de 2026</time></span> <span>8 min de lectura</span></p>
+      <p class="guide-meta"><span>Por <a href="/es/">Owen Vogelaar</a>, que mantiene Life Dashboard</span> <span><time datetime="2026-12-04">Actualizado el 4 de diciembre de 2026</time></span> <span>9 min de lectura</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://play.google.com/store/apps/details?id=com.owen282000.lifedashboard&amp;referrer=utm_source%3Dsite-es-guide-health-connect-webhook%26utm_medium%3Dwebsite"><img class="badge-img" src="/life-dashboard/img/badges/google-play.png?v=a13294f3" alt="Disponible en Google Play" width="564" height="168" loading="lazy"></a><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-es-guide-hc-webhook&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Descárgala en App Store" width="120" height="40" loading="lazy"></a></div><p>4,99&nbsp;€ en Google Play, 6,99&nbsp;€ en App Store. Pago único, sin suscripción.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="/es/life-dashboard/android/#get">Consigue la app para Android</a></p>
     </div>

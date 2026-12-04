@@ -3,13 +3,15 @@ title: Apple Health para webhook, automaticamente | Life Dashboard
 description: O app Life Dashboard envia os dados do Apple Health do iPhone para o seu webhook como JSON assinado, em segundo plano, com novas tentativas e exclusões.
 primary query: apple health webhook
 secondary queries: exportar dados apple health automaticamente, apple health json, exportar dados do app saúde do iphone, apple health api, healthkit webhook, apple health node-red, apple health postgres, enviar dados do apple health para servidor
-updated: 2026-11-29
+updated: 2026-12-04
 published: 2026-10-21
 -->
 
 <h1>Como enviar os dados do Apple Health para um webhook automaticamente?</h1>
 
 <p>Instale o app Life Dashboard no iPhone, adicione sua URL com <strong>Adicionar destino</strong> na aba <strong>Saúde</strong> e escolha os tipos do Apple Health (o app Saúde do iPhone) a enviar em <strong>O que enviar</strong>. A partir daí, o app lê o Apple Health em segundo plano, na agenda que você definir, e envia cada registro novo para a sua URL como JSON: passos, sono com fases, frequência cardíaca, VFC, peso, pressão arterial, treinos e mais, 38 tipos ao todo, cada registro com um <code>uuid</code> estável e o app ou aparelho que o gravou.</p>
+
+<p class="note"><strong>Usa o Home Assistant?</strong> Então você não precisa processar o payload. A <a href="../apple-health-home-assistant/">integração Life Dashboard</a> recebe e transforma em sensores e estatísticas de longo prazo, e a configuração leva uns dois minutos escaneando um QR code com o app.</p>
 
 <p>Com um segredo definido, cada requisição é assinada com HMAC-SHA256 em um cabeçalho <code>X-Signature</code>. Um payload que não pôde ser entregue espera em uma fila no iPhone, e um registro que você apaga no Apple Health é citado no payload seguinte. O payload é o mesmo do app para Android, então um único receptor atende um iPhone e um celular Android. O app é de código aberto (licença MIT) e custa €&nbsp;6,99 uma única vez na App Store, sem assinatura.</p>
 

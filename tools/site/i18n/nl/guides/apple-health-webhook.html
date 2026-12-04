@@ -3,13 +3,15 @@ title: Apple Health webhook: automatisch versturen | Life Dashboard
 description: De Life Dashboard-app stuurt Apple Health-data (Apple Gezondheid) van je iPhone als ondertekende JSON naar je eigen webhook, op de achtergrond, met wachtrij.
 primary query: apple health webhook
 secondary queries: apple health automatisch exporteren, apple gezondheid gegevens exporteren, gezondheidsgegevens iphone exporteren, apple health json, apple health api, apple health naar eigen server, healthkit webhook, apple health node-red, apple health postgres
-updated: 2026-11-29
+updated: 2026-12-04
 published: 2026-10-21
 -->
 
 <h1>Hoe stuur ik Apple Health-data automatisch naar een webhook?</h1>
 
 <p>Installeer de Life Dashboard-app op je iPhone, voeg je URL toe met <strong>Bestemming toevoegen</strong> op het tabblad <strong>Gezondheid</strong> en kies onder <strong>Wat versturen</strong> welke Apple Health-types je wilt versturen. Vanaf dan leest de app Apple Health (de app Gezondheid op je iPhone) op de achtergrond, volgens het schema dat je instelt, en post hij elk nieuw record als JSON naar je URL: stappen, slaap met slaapfasen, hartslag, HRV, gewicht, bloeddruk, work-outs en meer, 38 types in totaal, elk record met een vaste <code>uuid</code> en de app of het apparaat dat het schreef.</p>
+
+<p class="note"><strong>Gebruik je Home Assistant?</strong> Dan hoef je de payload niet zelf te verwerken. De <a href="../apple-health-home-assistant/">Life Dashboard-integratie</a> neemt hem aan en maakt er sensoren en langetermijnstatistieken van, in ongeveer twee minuten ingesteld door met de app een QR-code te scannen.</p>
 
 <p>Stel je een geheim in, dan is elk verzoek ondertekend met HMAC-SHA256 in een <code>X-Signature</code>-header. Een payload die niet kan worden afgeleverd, wacht in een wachtrij op de iPhone, en een record dat je in Apple Health verwijdert, wordt in de volgende payload genoemd. De payload is die van de Android-app, dus één ontvanger werkt voor een iPhone en een Android-telefoon. De app is open source (MIT-licentie) en kost €&nbsp;6,99 eenmalig in de App Store, zonder abonnement.</p>
 

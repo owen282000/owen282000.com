@@ -3,13 +3,15 @@ title: Send Health Connect data to your own webhook | Life Dashboard
 description: Life Dashboard for Android, an open-source app, sends Health Connect data to your own webhook as signed JSON, from Samsung Health, Garmin and more.
 primary query: health connect webhook
 secondary queries: health connect export to server, health connect json, health connect node-red, health connect grafana, health connect influxdb, export health connect data, self-hosted health data
-updated: 2026-11-29
+updated: 2026-12-04
 published: 2026-10-06
 -->
 
 <h1>How do I send Health Connect data to my own webhook as JSON?</h1>
 
 <p>Life Dashboard for Android, an open-source app, reads Health Connect on a schedule and sends every new record to the URLs you enter, as an HTTPS POST with a JSON body. Each payload holds the records of the types you switched on (41 in all, from steps and sleep stages to heart rate, weight and blood pressure), each with a stable <code>uuid</code> and the app that wrote it, plus daily totals that count a walk once.</p>
+
+<p class="note"><strong>Using Home Assistant?</strong> Then you don't need to handle the payload yourself. The <a href="../health-connect-home-assistant/">Life Dashboard integration</a> takes it and turns it into sensors and long-term statistics, set up in about two minutes by scanning a QR code with the app.</p>
 
 <p>With a secret set, every request is signed with HMAC-SHA256 in an <code>X-Signature</code> header, and payloads that can't be delivered wait in an outbox on the phone for the next sync. Any receiver that accepts JSON works, including n8n, Node-RED, a small script or the Life Dashboard stack with Postgres and Grafana.</p>
 

@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="/life-dashboard/img/icon-32.png?v=355467f5">
 <link rel="apple-touch-icon" href="/life-dashboard/img/icon-180.png?v=e1842852">
-<link rel="stylesheet" href="/life-dashboard/site.css?v=a2350bf3">
+<link rel="stylesheet" href="/life-dashboard/site.css?v=233f9ca5">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="nl_NL">
@@ -73,9 +73,9 @@
         }
       ],
       "datePublished": "2026-10-06",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-04",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
-      "timeRequired": "PT7M",
+      "timeRequired": "PT8M",
       "isPartOf": {
         "@id": "https://owen282000.com/life-dashboard/#website"
       }
@@ -249,9 +249,11 @@
       <div class="guide-intro">
 <p>Life Dashboard for Android, an open-source app, reads Health Connect on a schedule and sends every new record to the URLs you enter, as an HTTPS POST with a JSON body. Each payload holds the records of the types you switched on (41 in all, from steps and sleep stages to heart rate, weight and blood pressure), each with a stable <code>uuid</code> and the app that wrote it, plus daily totals that count a walk once.</p>
 
+<p class="note"><strong>Using Home Assistant?</strong> Then you don't need to handle the payload yourself. The <a href="/life-dashboard/health-connect-home-assistant/">Life Dashboard integration</a> takes it and turns it into sensors and long-term statistics, set up in about two minutes by scanning a QR code with the app.</p>
+
 <p>With a secret set, every request is signed with HMAC-SHA256 in an <code>X-Signature</code> header, and payloads that can't be delivered wait in an outbox on the phone for the next sync. Any receiver that accepts JSON works, including n8n, Node-RED, a small script or the Life Dashboard stack with Postgres and Grafana.</p>
       </div>
-      <p class="guide-meta"><span>By <a href="/">Owen Vogelaar</a>, who maintains Life Dashboard</span> <span><time datetime="2026-11-29">Updated November 29, 2026</time></span> <span>7 min read</span></p>
+      <p class="guide-meta"><span>By <a href="/">Owen Vogelaar</a>, who maintains Life Dashboard</span> <span><time datetime="2026-12-04">Updated December 4, 2026</time></span> <span>8 min read</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://play.google.com/store/apps/details?id=com.owen282000.lifedashboard&amp;referrer=utm_source%3Dsite-guide-health-connect-webhook%26utm_medium%3Dwebsite"><img class="badge-img" src="/life-dashboard/img/badges/google-play.png?v=a13294f3" alt="Get it on Google Play" width="564" height="168" loading="lazy"></a><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-guide-hc-webhook&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Download on the App Store" width="120" height="40" loading="lazy"></a></div><p>€4.99 on Google Play, €6.99 on the App Store. Once, no subscription.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="/life-dashboard/android/#get">Get the Android app</a></p>
     </div>
