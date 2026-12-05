@@ -1,15 +1,15 @@
 <!--
 title: Types de données Apple Health, par application | Life Dashboard
-description: Les 38 types Apple Health (Santé) qu’envoie l’application iPhone Life Dashboard, avec clés et unités, ce qu’en fait Home Assistant et ce qu’écrit une Apple Watch.
+description: Les 40 types Apple Health (Santé) qu’envoie l’application iPhone Life Dashboard, avec clés et unités, ce qu’en fait Home Assistant et ce qu’écrit une Apple Watch.
 primary query: types de données apple health
 secondary queries: apple santé types de données, liste des données apple santé, types de données healthkit, champs export apple santé, clés json apple health, types de données apple watch, types healthkit home assistant, unités apple santé
-updated: 2026-11-29
+updated: 2026-12-05
 published: 2026-10-21
 -->
 
 <h1>Quels types de données Apple Health Life Dashboard envoie-t-il&nbsp;?</h1>
 
-<p>L’application iPhone lit 38 types d’Apple Health (l’app Santé de l’iPhone), et chacun est désactivé tant que vous ne l’activez pas sous <strong>Données à envoyer</strong>, par catégorie ou avec <strong>L’essentiel</strong> ou <strong>Tous les types</strong>. Elle en envoie 29 sous les clés de payload de l’application Android, avec les mêmes champs et les mêmes unités&nbsp;: pas, distance et calories, étages gravis, entraînements, poids et composition corporelle, fréquence cardiaque, fréquence cardiaque au repos et variabilité de la fréquence cardiaque, tension artérielle, glycémie, saturation en oxygène, fréquence respiratoire, VO2 max, sommeil avec ses phases, hydratation, nutrition, pleine conscience, température corporelle et suivi du cycle. Les règles partent sous deux clés&nbsp;: un iPhone envoie donc 30 des 41 clés de l’application Android. Les neuf autres n’ont pas d’équivalent dans Santé Connect (Health Connect) et partent sous des clés que seul un iPhone envoie&nbsp;: les anneaux d’activité, le temps à la lumière du jour, cinq types liés à la marche, la température du poignet pendant le sommeil et les troubles respiratoires. Ces neuf types et les étages gravis sont arrivés avec l’application 1.15.0.</p>
+<p>L’application iPhone lit 40 types d’Apple Health (l’app Santé de l’iPhone), et chacun est désactivé tant que vous ne l’activez pas sous <strong>Données à envoyer</strong>, par catégorie ou avec <strong>L’essentiel</strong> ou <strong>Tous les types</strong>. Elle en envoie 29 sous les clés de payload de l’application Android, avec les mêmes champs et les mêmes unités&nbsp;: pas, distance et calories, étages gravis, entraînements, poids et composition corporelle, fréquence cardiaque, fréquence cardiaque au repos et variabilité de la fréquence cardiaque, tension artérielle, glycémie, saturation en oxygène, fréquence respiratoire, VO2 max, sommeil avec ses phases, hydratation, nutrition, pleine conscience, température corporelle et suivi du cycle. Les règles partent sous deux clés&nbsp;: un iPhone envoie donc 30 des 41 clés de l’application Android. Les onze autres n’ont pas d’équivalent dans Santé Connect (Health Connect) et partent sous des clés que seul un iPhone envoie&nbsp;: les anneaux d’activité, le temps à la lumière du jour, cinq types liés à la marche, la température du poignet pendant le sommeil, les troubles respiratoires, l’IMC et le tour de taille. Les neuf premiers et les étages gravis sont arrivés avec l’application 1.15.0, l’IMC et le tour de taille avec l’application 1.16.0.</p>
 
 <p>Chaque enregistrement porte un <code>uuid</code>, celui de l’échantillon dans Apple Santé, et un champ <code>source</code> : le nom qu’Apple Santé donne à l’application ou à l’appareil qui l’a écrit. L’application ne fait que lire&nbsp;; elle n’écrit jamais dans Apple Santé.</p>
 
@@ -36,8 +36,10 @@ published: 2026-10-21
     <tr><td><a href="#walking_steadiness">Stabilité de la marche</a></td><td><code>walking_steadiness</code></td><td><code>percentage</code>, <code>classification</code></td><td>Dernière valeur</td><td>Inconnu</td></tr>
     <tr><td><a href="#weight">Poids</a></td><td><code>weight</code></td><td><code>kilograms</code></td><td>Dernière valeur</td><td>Non</td></tr>
     <tr><td><a href="#height">Taille</a></td><td><code>height</code></td><td><code>meters</code></td><td>Dernière valeur</td><td>Non</td></tr>
+    <tr><td><a href="#body_mass_index">Indice de masse corporelle</a></td><td><code>body_mass_index</code></td><td><code>kilograms_per_square_meter</code>, kg/m²</td><td>Dernière valeur, sans unité</td><td>Non</td></tr>
     <tr><td><a href="#body_fat">Pourcentage de graisse corporelle</a></td><td><code>body_fat</code></td><td><code>percentage</code></td><td>Dernière valeur</td><td>Non</td></tr>
     <tr><td><a href="#lean_body_mass">Masse maigre</a></td><td><code>lean_body_mass</code></td><td><code>kilograms</code></td><td>Dernière valeur</td><td>Non</td></tr>
+    <tr><td><a href="#waist_circumference">Tour de taille</a></td><td><code>waist_circumference</code></td><td><code>meters</code></td><td>Dernière valeur</td><td>Non</td></tr>
     <tr><td><a href="#heart_rate">Fréquence cardiaque</a></td><td><code>heart_rate</code></td><td><code>bpm</code></td><td>Dernière valeur</td><td>Oui</td></tr>
     <tr><td><a href="#resting_heart_rate">Fréquence cardiaque au repos</a></td><td><code>resting_heart_rate</code></td><td><code>bpm</code></td><td>Dernière valeur</td><td>Oui</td></tr>
     <tr><td><a href="#heart_rate_variability">Variabilité de la fréquence cardiaque</a></td><td><code>heart_rate_variability</code></td><td><code>heart_rate_variability_millis</code>, ms (SDNN)</td><td>Dernière valeur</td><td>Oui</td></tr>
@@ -129,11 +131,19 @@ published: 2026-10-21
 <h3 id="height">Taille</h3>
 <p>Clé <code>height</code>&nbsp;: <code>meters</code>, à un instant donné.</p>
 
+<h3 id="body_mass_index">Indice de masse corporelle</h3>
+<p>Clé <code>body_mass_index</code>&nbsp;: <code>kilograms_per_square_meter</code>, l’indice en kg/m², à un instant donné, avec 1 décimale. C’est ce qu’une balance, une application ou vous-même avez enregistré dans Apple Santé&nbsp;; l’application ne le calcule pas à partir du poids et de la taille. Seul un iPhone l’envoie, à partir de l’application 1.16.0. Dans Home Assistant, c’est un capteur avec la dernière valeur, un simple nombre sans unité, comme on lit d’habitude un IMC, avec l’intégration 1.9.0 ou plus récente.</p>
+
 <h3 id="body_fat">Pourcentage de graisse corporelle</h3>
 <p>Clé <code>body_fat</code>&nbsp;: <code>percentage</code>, de 0 à 100, à un instant donné.</p>
 
 <h3 id="lean_body_mass">Masse maigre</h3>
 <p>Clé <code>lean_body_mass</code>&nbsp;: <code>kilograms</code>, à un instant donné.</p>
+
+<h3 id="waist_circumference">Tour de taille</h3>
+<p>Clé <code>waist_circumference</code>&nbsp;: <code>meters</code>, à un instant donné, avec 3 décimales, quelle que soit l’unité de saisie. Seul un iPhone l’envoie, à partir de l’application 1.16.0. Dans Home Assistant, c’est un capteur avec la dernière valeur en mètres, avec l’intégration 1.9.0 ou plus récente.</p>
+
+<p>Les deux capteurs apparaissent la première fois que l’iPhone envoie leur type, avec une moyenne, un minimum et un maximum par heure dans les statistiques. Santé Connect n’a pas d’enregistrement de ce genre&nbsp;: un téléphone Android ne les envoie donc jamais.</p>
 
 <h2>Cœur et signes vitaux</h2>
 
@@ -250,7 +260,7 @@ published: 2026-10-21
 <h2>Nombres, limites et résolution</h2>
 
 <ul>
-  <li><strong>Décimales.</strong> 3 pour les mètres et les litres&nbsp;; 2 pour les kilogrammes, les calories, les degrés Celsius, les mmol/L et les nutriments&nbsp;; 1 pour les pourcentages, la tension artérielle, la fréquence respiratoire, la variabilité de la fréquence cardiaque et le VO2 max. Les zéros finaux sont supprimés&nbsp;: 97.0 arrive donc sous la forme <code>97</code>. Les décomptes, les battements par minute et les durées sont des nombres entiers.</li>
+  <li><strong>Décimales.</strong> 3 pour les mètres et les litres&nbsp;; 2 pour les kilogrammes, les calories, les degrés Celsius, les mmol/L et les nutriments&nbsp;; 1 pour les pourcentages, la tension artérielle, la fréquence respiratoire, la variabilité de la fréquence cardiaque, le VO2 max et l’IMC. Les zéros finaux sont supprimés&nbsp;: 97.0 arrive donc sous la forme <code>97</code>. Les décomptes, les battements par minute et les durées sont des nombres entiers.</li>
   <li><strong>Par synchronisation.</strong> Jusqu’à 1000 nouveaux enregistrements pour la fréquence cardiaque, les pas et les calories totales, 500 pour la variabilité de la fréquence cardiaque et la fréquence respiratoire, et 200 pour chacun des autres types. La synchronisation suivante reprend là où celle-ci s’est arrêtée.</li>
   <li><strong>Résolution des données.</strong> Sous <strong>Données à envoyer</strong>, la fréquence cardiaque, la variabilité de la fréquence cardiaque, la saturation en oxygène et la fréquence respiratoire peuvent être envoyées sous forme d’une moyenne par 1, 5 ou 15 minutes ou par heure, avec un minimum et un maximum&nbsp;; les pas, la distance et les deux types de calories sous forme de somme. Chaque type est réglé au départ sur chaque enregistrement.</li>
 </ul>
@@ -261,7 +271,7 @@ published: 2026-10-21
   <h2>FAQ</h2>
   <details>
     <summary>Combien de types Apple Santé l’application iPhone lit-elle&nbsp;?</summary>
-    <p>38 à partir de l’application 1.15.0, chacun désactivé tant que vous ne l’activez pas sous <strong>Données à envoyer</strong>. Sous iOS 17, il y en a 37, sans les troubles respiratoires. Les règles envoient deux clés, le flux et les périodes&nbsp;: un iPhone peut donc envoyer 39 clés de payload.</p>
+    <p>40 à partir de l’application 1.16.0, chacun désactivé tant que vous ne l’activez pas sous <strong>Données à envoyer</strong>. Sous iOS 17, il y en a 39, sans les troubles respiratoires. Les règles envoient deux clés, le flux et les périodes&nbsp;: un iPhone peut donc envoyer 41 clés de payload.</p>
   </details>
   <details>
     <summary>Pourquoi l’iPhone n’envoie-t-il ni la masse osseuse ni la température cutanée&nbsp;?</summary>
@@ -273,10 +283,10 @@ published: 2026-10-21
   </details>
   <details>
     <summary>Quels types deviennent des capteurs dans Home Assistant&nbsp;?</summary>
-    <p>30 des 38 avec l’intégration 1.8.0 ou plus récente, la tension artérielle comptant pour deux capteurs et les anneaux d’activité pour trois. Avec MQTT, cela fait 33 capteurs pour ces 30 types. Les entraînements donnent un capteur du dernier entraînement et les minutes d’aujourd’hui et d’hier, et les entraînements et la pleine conscience comptent dans les statistiques quotidiennes, en heures. À partir de l’intégration 1.2.0, vos repas s’additionnent pour donner les calories, les protéines, les glucides et les lipides consommés aujourd’hui. Les repas pris un par un et le suivi du cycle n’ont pas de capteur&nbsp;; un webhook les reçoit en entier.</p>
+    <p>32 des 40 avec l’intégration 1.9.0 ou plus récente, la tension artérielle comptant pour deux capteurs et les anneaux d’activité pour trois. Avec MQTT, cela fait 35 capteurs pour ces 32 types. Les entraînements donnent un capteur du dernier entraînement et les minutes d’aujourd’hui et d’hier, et les entraînements et la pleine conscience comptent dans les statistiques quotidiennes, en heures. À partir de l’intégration 1.2.0, vos repas s’additionnent pour donner les calories, les protéines, les glucides et les lipides consommés aujourd’hui. Les repas pris un par un et le suivi du cycle n’ont pas de capteur&nbsp;; un webhook les reçoit en entier.</p>
   </details>
   <details>
     <summary>L’application lit-elle le Temps d’écran ou l’ECG&nbsp;?</summary>
-    <p>Non. Le Temps d’écran ne peut pas quitter l’iPhone&nbsp;: iOS ne le montre qu’à l’intérieur d’un bac à sable qui ne peut rien envoyer vers l’extérieur. Tout ce qui ne fait pas partie des 38 types reste dans Apple Santé.</p>
+    <p>Non. Le Temps d’écran ne peut pas quitter l’iPhone&nbsp;: iOS ne le montre qu’à l’intérieur d’un bac à sable qui ne peut rien envoyer vers l’extérieur. Tout ce qui ne fait pas partie des 40 types reste dans Apple Santé.</p>
   </details>
 </section>

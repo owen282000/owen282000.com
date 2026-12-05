@@ -73,7 +73,7 @@
         }
       ],
       "datePublished": "2026-10-21",
-      "dateModified": "2026-12-04",
+      "dateModified": "2026-12-05",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
       "timeRequired": "PT10M",
       "isPartOf": {
@@ -247,7 +247,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/life-dashboard/">Life Dashboard</a><span aria-hidden="true">/</span><a href="/life-dashboard/guides/">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Apple Health to a webhook</span></nav>
       <h1>How do I send Apple Health data to a webhook automatically?</h1>
       <div class="guide-intro">
-<p>Install the Life Dashboard app on your iPhone, add your URL with <strong>Add destination</strong> on the <strong>Health</strong> tab, and pick the Apple Health types to send under <strong>What to send</strong>. From then on the app reads Apple Health in the background on the schedule you set and posts every new record to your URL as JSON: steps, sleep with stages, heart rate, HRV, weight, blood pressure, workouts and more, 38 types in all, each record with a stable <code>uuid</code> and the app or device that wrote it.</p>
+<p>Install the Life Dashboard app on your iPhone, add your URL with <strong>Add destination</strong> on the <strong>Health</strong> tab, and pick the Apple Health types to send under <strong>What to send</strong>. From then on the app reads Apple Health in the background on the schedule you set and posts every new record to your URL as JSON: steps, sleep with stages, heart rate, HRV, weight, blood pressure, workouts and more, 40 types in all, each record with a stable <code>uuid</code> and the app or device that wrote it.</p>
 
 <p class="note"><strong>Using Home Assistant?</strong> Then you don't need to handle the payload yourself. The <a href="/life-dashboard/apple-health-home-assistant/">Life Dashboard integration</a> takes it and turns it into sensors and long-term statistics, set up in about two minutes by scanning a QR code with the app.</p>
 
@@ -255,7 +255,7 @@
 
 <p class="flow-line"><span>iPhone or Apple Watch</span><span>Apple Health</span><span>Life Dashboard app</span><span>Your URL</span></p>
       </div>
-      <p class="guide-meta"><span>By <a href="/">Owen Vogelaar</a>, who maintains Life Dashboard</span> <span><time datetime="2026-12-04">Updated December 4, 2026</time></span> <span>10 min read</span></p>
+      <p class="guide-meta"><span>By <a href="/">Owen Vogelaar</a>, who maintains Life Dashboard</span> <span><time datetime="2026-12-05">Updated December 5, 2026</time></span> <span>10 min read</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-guide-apple-health-webhook&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Download on the App Store" width="120" height="40" loading="lazy"></a></div><p>€6.99 once on the App Store, no subscription.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="/life-dashboard/ios/#get">Get the iPhone app</a></p>
     </div>
@@ -426,7 +426,7 @@ valid = hmac.compare_digest(expected.encode(), presented.encode())</code></pre>
   <li>Heart rate variability is SDNN, the measure Apple Health stores. Android sends RMSSD under the same key; they're not the same number.</li>
   <li>A workout's <code>type</code> is a name such as <code>running</code> or <code>hiit</code>; Android sends a number as a string.</li>
   <li>Sleep stages include <code>in_bed</code>, the time in bed around the stages, which only an iPhone sends.</li>
-  <li>Nine keys come from an iPhone only, such as <code>activity_rings</code> and <code>time_in_daylight</code>, and eleven Android keys never do.</li>
+  <li>Eleven keys come from an iPhone only, such as <code>activity_rings</code> and <code>time_in_daylight</code>, and eleven Android keys never do.</li>
   <li>There's no screen time payload and no <code>_diagnostics</code> block.</li>
 </ul>
 

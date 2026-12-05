@@ -3,7 +3,7 @@ title: Health Connect en Apple Health: geen web-API | Life Dashboard
 description: Health Connect en Apple Health hebben geen web-API. De Life Dashboard-app leest ze op je telefoon en stuurt ondertekende JSON naar je server of Home Assistant.
 primary query: health connect api
 secondary queries: apple health api, health connect web api, apple health rest api, health connect data op server, health connect rest api, healthkit web api, google health api, fitbit web api gestopt, samsung health api, apple gezondheid api
-updated: 2026-11-29
+updated: 2026-12-05
 published: 2026-10-06
 -->
 
@@ -57,7 +57,7 @@ published: 2026-10-06
 <h2>Wat je krijgt</h2>
 
 <ul>
-  <li><strong>Elk record als JSON.</strong> Tot 41 types uit Health Connect, of 38 uit Apple Health, elk met een vaste <code>uuid</code> en de app die het schreef.</li>
+  <li><strong>Elk record als JSON.</strong> Tot 41 types uit Health Connect, of 40 uit Apple Health, elk met een vaste <code>uuid</code> en de app die het schreef.</li>
   <li><strong>Dagtotalen die een wandeling één keer tellen.</strong> Stappen, afstand en calorieën komen uit de ontdubbelde cijfers van de opslag zelf, zodat telefoon en horloge samen niet op het dubbele uitkomen.</li>
   <li><strong>Eén formaat voor beide telefoons.</strong> De iPhone-app stuurt dezelfde sleutels met <code>"source": "healthkit_ios"</code>, dus één ontvanger kan beide aan.</li>
   <li><strong>Een handtekening.</strong> Als je een geheim hebt ingesteld, heeft elk verzoek <code>X-Signature: sha256=&lt;hex&gt;</code>, een HMAC-SHA256 van de body.</li>

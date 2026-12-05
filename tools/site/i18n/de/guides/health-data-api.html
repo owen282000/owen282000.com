@@ -3,7 +3,7 @@ title: Health Connect API: Gibt es eine Web-API? | Life Dashboard
 description: Health Connect und Apple Health haben keine Web-API. Die Life-Dashboard-App liest sie auf dem Telefon und sendet signiertes JSON an deinen eigenen Server.
 primary query: health connect api
 secondary queries: apple health api, health connect web api, apple health rest api, health connect daten auf server, health connect rest api, healthkit web api, google health api, fitbit web api abgeschaltet, samsung health api, gesundheitsdaten api
-updated: 2026-11-29
+updated: 2026-12-05
 published: 2026-10-06
 -->
 
@@ -57,7 +57,7 @@ published: 2026-10-06
 <h2>Was du bekommst</h2>
 
 <ul>
-  <li><strong>Jeder Datensatz als JSON.</strong> Bis zu 41 Typen aus Health Connect oder 38 aus Apple Health, jeder mit einer festen <code>uuid</code> und der App, die ihn geschrieben hat.</li>
+  <li><strong>Jeder Datensatz als JSON.</strong> Bis zu 41 Typen aus Health Connect oder 40 aus Apple Health, jeder mit einer festen <code>uuid</code> und der App, die ihn geschrieben hat.</li>
   <li><strong>Tagessummen, die einen Spaziergang einmal zählen.</strong> Schritte, Distanz und Kalorien kommen aus den bereinigten Werten des Speichers selbst. Telefon und Uhr ergeben zusammen also nicht die doppelte Zahl.</li>
   <li><strong>Ein Format für beide Telefone.</strong> Die iPhone-App sendet dieselben Schlüssel mit <code>"source": "healthkit_ios"</code>, ein Empfänger nimmt also beide an.</li>
   <li><strong>Eine Signatur.</strong> Mit einem Schlüssel trägt jede Anfrage <code>X-Signature: sha256=&lt;hex&gt;</code>, einen HMAC-SHA256 über den Body.</li>

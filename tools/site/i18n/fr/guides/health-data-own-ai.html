@@ -3,7 +3,7 @@ title: Serveur MCP Apple Health et Health Connect, auto-hébergé
 description: Un serveur MCP en lecture seule chez vous : Claude ou un modèle local lit l’historique Apple Health et Health Connect envoyé par votre téléphone, aussi en Europe.
 primary query: mcp données de santé
 secondary queries: serveur mcp health connect, mcp santé connect, mcp samsung health, serveur mcp apple health, mcp apple santé, mcp apple watch, apple health claude, apple santé llm local, health connect claude, health connect chatgpt, claude santé connect europe, chatgpt santé europe, interroger une ia sur mes données de santé auto-hébergé, données de santé llm local, home assistant mcp santé, ollama données de santé, ia santé auto-hébergée, claude desktop données de santé
-updated: 2026-11-29
+updated: 2026-12-05
 published: 2026-10-06
 -->
 
@@ -160,7 +160,7 @@ GRANT SELECT ON records, daily_totals TO llm_ro;</code></pre>
   <li>ha-mcp fonctionne avec les droits d’un administrateur. Toute personne qui peut parler à son agent de conversation peut poser des questions sur vos données de santé&nbsp;: donnez-lui donc son propre agent, en dehors des pipelines vocaux partagés. Une question posée à la voix passe aussi par votre moteur de reconnaissance vocale, qui n’est pas local avec Home Assistant Cloud.</li>
   <li>Les types que vous n’avez pas activés, ou les jours où le téléphone n’a pas synchronisé, ne sont pas là pour être lus. L’historique du temps d’écran ne vient que des téléphones Android. La stack garde à part les séries envoyées par fenêtre de temps, et seules ses vues de fréquence cardiaque les lisent&nbsp;: laissez donc <strong>Résolution des données</strong> sur <strong>Chaque enregistrement</strong>, le réglage par défaut.</li>
   <li>Les types que l’application de votre montre ne partage pas avec Santé Connect ne sont pas là non plus, et ils déterminent les questions auxquelles un modèle peut répondre. Samsung Health garde pour lui la variabilité de la fréquence cardiaque, la fréquence cardiaque au repos et la fréquence respiratoire, et Garmin Connect n’écrit aucune variabilité de la fréquence cardiaque dans Santé Connect et garde pour lui la fréquence cardiaque au repos.</li>
-  <li>Sur un iPhone, l’application lit 38 types d’Apple Santé. Leur contenu dépend de ce que votre montre, votre iPhone et d’autres applications écrivent dans Apple Santé, et tout ce qui ne fait pas partie de ces types, comme un ECG, reste sur l’iPhone.</li>
+  <li>Sur un iPhone, l’application lit 40 types d’Apple Santé. Leur contenu dépend de ce que votre montre, votre iPhone et d’autres applications écrivent dans Apple Santé, et tout ce qui ne fait pas partie de ces types, comme un ECG, reste sur l’iPhone.</li>
   <li>Un modèle n’est pas un médecin. Il peut additionner correctement vos pas et en tirer quand même une conclusion fausse.</li>
 </ul>
 

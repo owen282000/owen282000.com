@@ -5,12 +5,12 @@
   "description": "Life Dashboard pour iPhone envoie les données Apple Health (Santé) vers Home Assistant, MQTT ou votre webhook en JSON signé. Open source, sans cloud.",
   "kicker": "Application iPhone",
   "h1": "Apple Santé, envoyé de votre iPhone vers votre propre serveur",
-  "lead": "Life Dashboard pour iPhone est une application open source (licence MIT) qui lit 38 types d’Apple Health (l’app Santé de l’iPhone) et les envoie vers Home Assistant, un broker MQTT ou votre propre webhook. Elle envoie le même payload que l’application Android : les deux téléphones peuvent donc partager un même serveur.",
+  "lead": "Life Dashboard pour iPhone est une application open source (licence MIT) qui lit 40 types d’Apple Health (l’app Santé de l’iPhone) et les envoie vers Home Assistant, un broker MQTT ou votre propre webhook. Elle envoie le même payload que l’application Android : les deux téléphones peuvent donc partager un même serveur.",
   "hero_image": "ios-health",
   "highlights": [
     {
-      "title": "38 types d’Apple Santé",
-      "text": "Les anneaux d’activité avec leurs objectifs, pas, phases de sommeil, fréquence cardiaque, variabilité de la fréquence cardiaque, poids, tension artérielle, glycémie, VO2 max, entraînements, mesures de la marche, nutrition et suivi du cycle. Tous sont désactivés au départ, et les dix plus récents arrivent avec la version 1.15.0."
+      "title": "40 types d’Apple Santé",
+      "text": "Les anneaux d’activité avec leurs objectifs, pas, phases de sommeil, fréquence cardiaque, variabilité de la fréquence cardiaque, poids, IMC, tour de taille, tension artérielle, glycémie, VO2 max, entraînements, mesures de la marche, nutrition et suivi du cycle. Tous sont désactivés au départ, et l’IMC et le tour de taille arrivent avec la version 1.16.0."
     },
     {
       "title": "Chaque enregistrement, plus les totaux quotidiens",
@@ -40,8 +40,8 @@
       "text": "L’intégration Life Dashboard s’associe avec un seul QR code et conserve chaque jour dans les statistiques à long terme. Avec MQTT, Home Assistant Discovery crée les capteurs sans YAML, dès la première synchronisation.",
       "bullets": [
         {
-          "main": "30 des 38 types sous forme de capteurs",
-          "sub": "Les pas, la distance, les calories et les anneaux d’activité du jour, et les dernières valeurs de fréquence cardiaque, de variabilité de la fréquence cardiaque, de sommeil, de poids, de tension artérielle, de glycémie et de VO2 max. L’intégration ajoute le dernier entraînement, les phases de sommeil et ce que vous avez mangé aujourd’hui."
+          "main": "32 des 40 types sous forme de capteurs",
+          "sub": "Les pas, la distance, les calories et les anneaux d’activité du jour, et les dernières valeurs de fréquence cardiaque, de variabilité de la fréquence cardiaque, de sommeil, de poids, d’IMC, de tension artérielle, de glycémie et de VO2 max. L’intégration ajoute le dernier entraînement, les phases de sommeil et ce que vous avez mangé aujourd’hui."
         },
         {
           "main": "Tout votre historique",
@@ -141,7 +141,7 @@
     },
     {
       "q": "En quoi diffère-t-elle des capteurs Apple Santé de l’application Companion de Home Assistant ?",
-      "a": "Gardez l’application Companion pour la présence et les notifications. Ses capteurs Apple Santé affichent le total du jour ou la mesure la plus récente, et leur historique commence le jour où vous les activez. Cette application envoie chaque enregistrement de 38 types, rattrape tout votre historique dans Home Assistant et envoie aussi vers MQTT ou un webhook."
+      "a": "Gardez l’application Companion pour la présence et les notifications. Ses capteurs Apple Santé affichent le total du jour ou la mesure la plus récente, et leur historique commence le jour où vous les activez. Cette application envoie chaque enregistrement de 40 types, rattrape tout votre historique dans Home Assistant et envoie aussi vers MQTT ou un webhook."
     },
     {
       "q": "Un iPhone et un téléphone Android peuvent-ils partager un même Home Assistant ?",
@@ -164,7 +164,7 @@
       "a": "Non. Une application qui lit Apple Santé a besoin de la capacité HealthKit, et seule une adhésion à l’Apple Developer Program permet de la signer ; un compte Apple gratuit ne le peut pas. Avec une adhésion, la compiler vous-même ne coûte rien de plus et la signature est valable un an. Sans adhésion, la version de l’App Store est la solution."
     }
   ],
-  "updated": "2026-11-20",
+  "updated": "2026-12-05",
   "guides": [
     "apple-health-home-assistant",
     "apple-watch-home-assistant",

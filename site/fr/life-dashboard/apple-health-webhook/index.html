@@ -73,7 +73,7 @@
         }
       ],
       "datePublished": "2026-10-21",
-      "dateModified": "2026-12-04",
+      "dateModified": "2026-12-05",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
       "timeRequired": "PT12M",
       "isPartOf": {
@@ -247,7 +247,7 @@
       <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/fr/life-dashboard/">Life Dashboard</a><span aria-hidden="true">/</span><a href="/fr/life-dashboard/guides/">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Apple Santé vers un webhook</span></nav>
       <h1>Comment envoyer automatiquement les données d’Apple Health vers un webhook&nbsp;?</h1>
       <div class="guide-intro">
-<p>Installez l’application Life Dashboard sur votre iPhone, ajoutez votre URL avec <strong>Ajouter une destination</strong> dans l’onglet <strong>Santé</strong>, et choisissez sous <strong>Données à envoyer</strong> les types d’Apple Health (l’app Santé de l’iPhone) à envoyer. Dès lors, l’application lit Apple Santé en arrière-plan selon la planification que vous réglez et envoie chaque nouvel enregistrement à votre URL en JSON&nbsp;: pas, sommeil avec ses phases, fréquence cardiaque, variabilité de la fréquence cardiaque, poids, tension artérielle, entraînements et d’autres encore, 38 types au total, chaque enregistrement avec un <code>uuid</code> stable et l’application ou l’appareil qui l’a écrit.</p>
+<p>Installez l’application Life Dashboard sur votre iPhone, ajoutez votre URL avec <strong>Ajouter une destination</strong> dans l’onglet <strong>Santé</strong>, et choisissez sous <strong>Données à envoyer</strong> les types d’Apple Health (l’app Santé de l’iPhone) à envoyer. Dès lors, l’application lit Apple Santé en arrière-plan selon la planification que vous réglez et envoie chaque nouvel enregistrement à votre URL en JSON&nbsp;: pas, sommeil avec ses phases, fréquence cardiaque, variabilité de la fréquence cardiaque, poids, tension artérielle, entraînements et d’autres encore, 40 types au total, chaque enregistrement avec un <code>uuid</code> stable et l’application ou l’appareil qui l’a écrit.</p>
 
 <p class="note"><strong>Vous utilisez Home Assistant&nbsp;?</strong> Vous n’avez alors pas à traiter le payload vous-même. L’<a href="/fr/life-dashboard/apple-health-home-assistant/">intégration Life Dashboard</a> le reçoit et en fait des capteurs et des statistiques à long terme, configurée en deux minutes environ en scannant un code QR avec l’application.</p>
 
@@ -255,7 +255,7 @@
 
 <p class="flow-line"><span>iPhone ou Apple Watch</span><span>Apple Santé</span><span>Application Life Dashboard</span><span>Votre URL</span></p>
       </div>
-      <p class="guide-meta"><span>Par <a href="/fr/">Owen Vogelaar</a>, qui développe Life Dashboard</span> <span><time datetime="2026-12-04">Mis à jour le 4 décembre 2026</time></span> <span>12 min de lecture</span></p>
+      <p class="guide-meta"><span>Par <a href="/fr/">Owen Vogelaar</a>, qui développe Life Dashboard</span> <span><time datetime="2026-12-05">Mis à jour le 5 décembre 2026</time></span> <span>12 min de lecture</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-fr-guide-apple-health-webhook&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Télécharger dans l’App Store" width="120" height="40" loading="lazy"></a></div><p>6,99&nbsp;€ en achat unique sur l’App Store, sans abonnement.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="/fr/life-dashboard/ios/#get">Obtenir l’application iPhone</a></p>
     </div>
@@ -426,7 +426,7 @@ valid = hmac.compare_digest(expected.encode(), presented.encode())</code></pre>
   <li>La variabilité de la fréquence cardiaque est le SDNN, la mesure qu’Apple Santé enregistre. Android envoie le RMSSD sous la même clé&nbsp;; ce n’est pas le même chiffre.</li>
   <li>Le <code>type</code> d’un entraînement est un nom comme <code>running</code> ou <code>hiit</code> ; Android envoie un numéro sous forme de chaîne.</li>
   <li>Les phases de sommeil comprennent <code>in_bed</code>, le temps passé au lit autour des phases, que seul un iPhone envoie.</li>
-  <li>Neuf clés ne viennent que d’un iPhone, comme <code>activity_rings</code> et <code>time_in_daylight</code>, et onze clés Android n’en viennent jamais.</li>
+  <li>Onze clés ne viennent que d’un iPhone, comme <code>activity_rings</code> et <code>time_in_daylight</code>, et onze clés Android n’en viennent jamais.</li>
   <li>Il n’y a ni payload de temps d’écran ni bloc <code>_diagnostics</code>.</li>
 </ul>
 

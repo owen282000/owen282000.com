@@ -3,7 +3,7 @@ title: Apple Health in Home Assistant einbinden | Life Dashboard
 description: Apple-Health-Daten von iPhone und Apple Watch als Sensoren in Home Assistant, mit deinem ganzen Verlauf: eine Integration aus dem Marketplace und ein QR-Code.
 primary query: apple health home assistant
 secondary queries: apple health home assistant integration, apple health daten in home assistant, iphone gesundheitsdaten home assistant, home assistant healthkit, apple health sensoren home assistant, apple health langzeitstatistik, home assistant schritte iphone, home assistant schlaf iphone
-updated: 2026-11-29
+updated: 2026-12-05
 published: 2026-10-21
 -->
 
@@ -43,7 +43,7 @@ published: 2026-10-21
 <h2>Was du bekommst</h2>
 
 <ul>
-  <li><strong>Sensoren für 30 der 38 Typen</strong>, der Blutdruck als zwei: Schritte, Distanz, aktive Kalorien, Gesamtkalorien, Etagen, Zeit bei Tageslicht und Aktivitätsringe von heute (etwa <code>sensor.alex_s_iphone_steps_today</code>) und die letzten Werte für Herzfrequenz, Ruheherzfrequenz, HRV, den letzten Schlaf, Gewicht, Größe, Blutdruck, Blutzucker, Blutsauerstoff, Atemfrequenz, Körpertemperatur, Basaltemperatur, Körperfett, magere Körpermasse, VO2max, die Typen zum Gehen, die Handgelenktemperatur im Schlaf, die Atemstörungen und das letzte Getränk. Die zehn neuesten brauchen Version 1.15.0 der App und Version 1.8.0 der Integration. Jeder letzte Wert trägt die Zeit, die er beschreibt, und die App oder das Gerät, das ihn geschrieben hat.</li>
+  <li><strong>Sensoren für 32 der 40 Typen</strong>, der Blutdruck als zwei: Schritte, Distanz, aktive Kalorien, Gesamtkalorien, Etagen, Zeit bei Tageslicht und Aktivitätsringe von heute (etwa <code>sensor.alex_s_iphone_steps_today</code>) und die letzten Werte für Herzfrequenz, Ruheherzfrequenz, HRV, den letzten Schlaf, Gewicht, Größe, Blutdruck, Blutzucker, Blutsauerstoff, Atemfrequenz, Körpertemperatur, Basaltemperatur, BMI, Körperfett, magere Körpermasse, Taillenumfang, VO2max, die Typen zum Gehen, die Handgelenktemperatur im Schlaf, die Atemstörungen und das letzte Getränk. Aktivitätsringe, Etagen, Zeit bei Tageslicht, die Typen zum Gehen, Handgelenktemperatur und Atemstörungen brauchen Version 1.15.0 der App und Version 1.8.0 der Integration, BMI und Taillenumfang Version 1.16.0 der App und Version 1.9.0 der Integration. Jeder letzte Wert trägt die Zeit, die er beschreibt, und die App oder das Gerät, das ihn geschrieben hat.</li>
   <li><strong>Schlafphasen.</strong> Mit der Integration 1.1.0 oder neuer werden tief, leicht, REM, wach und Schlafzeit pro Nacht zu Sensoren und Statistiken, und die <a href="../sleep-stages-home-assistant/">Life Dashboard Sleep Card</a> zeichnet die Nacht als Hypnogramm.</li>
   <li><strong>Trainings</strong>: das letzte Training und die Minuten von heute und gestern, mit Art, Beginn und Ende jeder Einheit.</li>
   <li><strong>Was du isst.</strong> Mit der Integration 1.2.0 oder neuer die Kalorien, das Eiweiß, die Kohlenhydrate und das Fett der Mahlzeiten von heute, aus der App, in der du dein Essen erfasst, mit jedem Tag als Statistik.</li>
@@ -83,7 +83,7 @@ entities:
 
 <p>Die Companion-App von Home Assistant für iOS liest Apple Health ebenfalls. Ihre Apple-Health-Sensoren (<a href="https://github.com/home-assistant/iOS/pull/5272">#5272</a>, <a href="https://github.com/home-assistant/iOS/pull/5638">#5638</a>) decken Schritte, Herzfrequenz, Gewicht, Blutdruck, Schlafphasen und mehr ab, jeweils als ein Sensor mit der Summe von heute oder dem neuesten Messwert. Ihr Verlauf in Home Assistant beginnt an dem Tag, an dem du sie einschaltest, und Details zu Trainings, Mahlzeiten und Zyklusprotokoll sind nicht dabei.</p>
 
-<p>Sie reichen, wenn du die Schritte von heute oder das letzte Gewicht in einer Automation oder auf einer Kachel willst und dir ein Diagramm ab dem Tag des Einschaltens genügt. Life Dashboard ergänzt die 38 Typen mit jedem Datensatz und der App oder dem Gerät, das ihn geschrieben hat, einen Backfill deines ganzen Verlaufs mit jedem Tag auf seinem eigenen Datum und MQTT oder einen Webhook neben Home Assistant. Behalte die Companion-App so oder so: Sie kümmert sich um Anwesenheit, Benachrichtigungen und Gerätesensoren, und beide laufen nebeneinander.</p>
+<p>Sie reichen, wenn du die Schritte von heute oder das letzte Gewicht in einer Automation oder auf einer Kachel willst und dir ein Diagramm ab dem Tag des Einschaltens genügt. Life Dashboard ergänzt die 40 Typen mit jedem Datensatz und der App oder dem Gerät, das ihn geschrieben hat, einen Backfill deines ganzen Verlaufs mit jedem Tag auf seinem eigenen Datum und MQTT oder einen Webhook neben Home Assistant. Behalte die Companion-App so oder so: Sie kümmert sich um Anwesenheit, Benachrichtigungen und Gerätesensoren, und beide laufen nebeneinander.</p>
 
 <p>Auch andere iPhone-Apps senden Apple Health an Home Assistant. <a href="../apple-health-home-assistant-apps/">Vier Apps im Vergleich</a> stellt die Companion-App, HealthSync for Home Assistant, Health Assistant Link und Life Dashboard nebeneinander.</p>
 
@@ -95,7 +95,7 @@ entities:
 
 <h2>MQTT als Alternative</h2>
 
-<p>Läuft bei dir schon ein MQTT-Broker, tippst du stattdessen auf dem Tab <strong>Gesundheit</strong> auf <strong>Ziel hinzufügen</strong>, dann auf <strong>MQTT-Broker</strong>. Schalte <strong>MQTT-Veröffentlichung aktivieren</strong> ein, trag deinen Broker ein und tippe auf <strong>Sichern</strong>. Ein Gerät namens <strong>Life Dashboard Companion (iOS)</strong> erscheint mit 33 Sensoren für dieselben 30 Typen, über MQTT Discovery und ohne YAML. Nimm einen der beiden Wege: Mit beiden bekommst du zwei Geräte mit denselben Zahlen.</p>
+<p>Läuft bei dir schon ein MQTT-Broker, tippst du stattdessen auf dem Tab <strong>Gesundheit</strong> auf <strong>Ziel hinzufügen</strong>, dann auf <strong>MQTT-Broker</strong>. Schalte <strong>MQTT-Veröffentlichung aktivieren</strong> ein, trag deinen Broker ein und tippe auf <strong>Sichern</strong>. Ein Gerät namens <strong>Life Dashboard Companion (iOS)</strong> erscheint mit 35 Sensoren für dieselben 32 Typen, über MQTT Discovery und ohne YAML. Nimm einen der beiden Wege: Mit beiden bekommst du zwei Geräte mit denselben Zahlen.</p>
 
 <table>
   <thead>

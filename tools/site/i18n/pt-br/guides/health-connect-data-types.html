@@ -4,7 +4,7 @@ title: Health Connect: tipos de dados, app por app | Life Dashboard
 description: Os 41 tipos de dados do Health Connect que o Life Dashboard envia, com chaves do payload e unidades, e quais deles Samsung Health, Garmin e Oura gravam.
 primary query: health connect tipos de dados
 secondary queries: lista de tipos de dados health connect, conexão saúde tipos de dados, o que o samsung health sincroniza com o health connect, garmin health connect o que sincroniza, samsung health connect vfc, fitbit health connect dados, oura health connect, withings health connect, gadgetbridge health connect, health connect chaves do payload
-updated: 2026-11-29
+updated: 2026-12-05
 published: 2026-10-14
 -->
 
@@ -12,7 +12,7 @@ published: 2026-10-14
 
 <p>O Life Dashboard para Android, um app de código aberto, lê 41 tipos de dados do Conexão Saúde (Health Connect) e envia cada um com sua própria chave em JSON, de passos, fases do sono e frequência cardíaca a pressão arterial, nutrição, monitoramento do ciclo, andares subidos e potência no ciclismo. O que chega de fato depende do que o app do seu relógio grava no Conexão Saúde: o Samsung Health não grava a variabilidade da frequência cardíaca nem a frequência cardíaca em repouso, e o Garmin Connect não grava nenhuma das duas, nem a saturação de oxigênio.</p>
 
-<p>O app para iPhone envia 30 das 41 chaves no mesmo formato e nas mesmas unidades, mais nove só dele para o que só o Apple Health tem, como os anéis de Atividade. O tempo de tela não é um tipo do Conexão Saúde, mas o app para Android também o envia, em um payload próprio. As tabelas abaixo refletem outubro de 2026 e vêm da lista que cada app publica sobre o que grava no Conexão Saúde.</p>
+<p>O app para iPhone envia 30 das 41 chaves no mesmo formato e nas mesmas unidades, mais onze só dele para o que só o Apple Health tem, como os anéis de Atividade. O tempo de tela não é um tipo do Conexão Saúde, mas o app para Android também o envia, em um payload próprio. As tabelas abaixo refletem outubro de 2026 e vêm da lista que cada app publica sobre o que grava no Conexão Saúde.</p>
 
 <h2>Os 41 tipos em um relance</h2>
 
@@ -346,7 +346,7 @@ published: 2026-10-14
   </details>
   <details>
     <summary>O app para iPhone envia os mesmos tipos?</summary>
-    <p>Ele envia 30 das 41 chaves a partir do Apple Health, no mesmo formato e nas mesmas unidades. Não envia <code>speed</code>, <code>power</code>, as duas cadências, <code>wheelchair_pushes</code>, <code>elevation_gained</code>, <code>planned_exercise</code>, <code>bone_mass</code>, <code>body_water_mass</code>, <code>skin_temperature</code> nem <code>basal_metabolic_rate</code>, e a variabilidade da frequência cardíaca dele é o SDNN, enquanto o Android envia o RMSSD. Nove chaves só vêm de um iPhone; <a href="../apple-health-data-types/">Tipos de dados do Apple Health</a> lista todas.</p>
+    <p>Ele envia 30 das 41 chaves a partir do Apple Health, no mesmo formato e nas mesmas unidades. Não envia <code>speed</code>, <code>power</code>, as duas cadências, <code>wheelchair_pushes</code>, <code>elevation_gained</code>, <code>planned_exercise</code>, <code>bone_mass</code>, <code>body_water_mass</code>, <code>skin_temperature</code> nem <code>basal_metabolic_rate</code>, e a variabilidade da frequência cardíaca dele é o SDNN, enquanto o Android envia o RMSSD. Onze chaves só vêm de um iPhone; <a href="../apple-health-data-types/">Tipos de dados do Apple Health</a> lista todas.</p>
   </details>
   <details>
     <summary>Dá para receber esses tipos em um arquivo CSV?</summary>

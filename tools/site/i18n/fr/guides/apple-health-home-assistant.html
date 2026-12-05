@@ -3,7 +3,7 @@ title: Apple Health (Santé) dans Home Assistant | Life Dashboard
 description: Les données Apple Health de votre iPhone et de votre Apple Watch en capteurs Home Assistant, avec tout votre historique : une intégration et un QR code.
 primary query: apple health home assistant
 secondary queries: apple santé home assistant, intégration apple health home assistant, données santé iphone home assistant, home assistant healthkit, capteurs apple santé home assistant, apple health statistiques à long terme, home assistant pas iphone, home assistant sommeil iphone
-updated: 2026-11-29
+updated: 2026-12-05
 published: 2026-10-21
 -->
 
@@ -43,7 +43,7 @@ published: 2026-10-21
 <h2>Ce que vous obtenez</h2>
 
 <ul>
-  <li><strong>Des capteurs pour 30 des 38 types</strong>, la tension artérielle en comptant deux&nbsp;: les pas, la distance, les calories actives, les calories totales, les étages gravis, le temps à la lumière du jour et les anneaux d’activité du jour (par exemple <code>sensor.alex_s_iphone_steps_today</code>), et les dernières valeurs de fréquence cardiaque, de fréquence cardiaque au repos, de variabilité de la fréquence cardiaque, le dernier sommeil, le poids, la taille, la tension artérielle, la glycémie, la saturation en oxygène, la fréquence respiratoire, la température corporelle, la température basale, la masse grasse, la masse maigre, le VO2 max, les types liés à la marche, la température du poignet pendant le sommeil, les troubles respiratoires et la dernière boisson. Les dix plus récents demandent l’application 1.15.0 et l’intégration 1.8.0. Chaque dernière valeur porte l’heure qu’elle décrit et l’application ou l’appareil qui l’a écrite.</li>
+  <li><strong>Des capteurs pour 32 des 40 types</strong>, la tension artérielle en comptant deux&nbsp;: les pas, la distance, les calories actives, les calories totales, les étages gravis, le temps à la lumière du jour et les anneaux d’activité du jour (par exemple <code>sensor.alex_s_iphone_steps_today</code>), et les dernières valeurs de fréquence cardiaque, de fréquence cardiaque au repos, de variabilité de la fréquence cardiaque, le dernier sommeil, le poids, la taille, la tension artérielle, la glycémie, la saturation en oxygène, la fréquence respiratoire, la température corporelle, la température basale, l’IMC, la masse grasse, la masse maigre, le tour de taille, le VO2 max, les types liés à la marche, la température du poignet pendant le sommeil, les troubles respiratoires et la dernière boisson. Les anneaux d’activité, les étages gravis, le temps à la lumière du jour, les types liés à la marche, la température du poignet et les troubles respiratoires demandent l’application 1.15.0 et l’intégration 1.8.0, l’IMC et le tour de taille l’application 1.16.0 et l’intégration 1.9.0. Chaque dernière valeur porte l’heure qu’elle décrit et l’application ou l’appareil qui l’a écrite.</li>
   <li><strong>Les phases de sommeil.</strong> Avec l’intégration 1.1.0 ou plus récente, le sommeil profond, léger et paradoxal, les éveils et le temps de sommeil de chaque nuit deviennent des capteurs et des statistiques, et la <a href="../sleep-stages-home-assistant/">Life Dashboard Sleep Card</a> dessine la nuit sous forme d’hypnogramme.</li>
   <li><strong>Les entraînements</strong> : le dernier entraînement, et les minutes d’aujourd’hui et d’hier, avec le type, le début et la fin de chaque séance.</li>
   <li><strong>Ce que vous mangez.</strong> Avec l’intégration 1.2.0 ou plus récente, les calories, les protéines, les glucides et les lipides des repas du jour, d’après l’application où vous notez votre alimentation, chaque jour étant aussi une statistique.</li>
@@ -83,7 +83,7 @@ entities:
 
 <p>L’application Companion de Home Assistant pour iOS lit aussi Apple Santé. Ses capteurs Apple Santé (<a href="https://github.com/home-assistant/iOS/pull/5272">#5272</a>, <a href="https://github.com/home-assistant/iOS/pull/5638">#5638</a>) couvrent les pas, la fréquence cardiaque, le poids, la tension artérielle, les phases de sommeil et d’autres encore, chacun sous la forme d’un capteur avec le total du jour ou la mesure la plus récente. Leur historique dans Home Assistant commence le jour où vous les activez, et le détail des entraînements, les repas et le suivi du cycle n’en font pas partie.</p>
 
-<p>Ils suffisent quand vous voulez les pas du jour ou le dernier poids dans une automatisation ou sur une tuile, et qu’un graphique qui commence le jour de leur activation vous convient. Life Dashboard ajoute les 38 types avec chaque enregistrement et l’application ou l’appareil qui l’a écrit, un backfill de tout votre historique avec chaque jour à sa propre date, et MQTT ou un webhook à côté de Home Assistant. Gardez l’application Companion dans tous les cas&nbsp;: elle gère la présence, les notifications et les capteurs de l’appareil, et les deux fonctionnent côte à côte.</p>
+<p>Ils suffisent quand vous voulez les pas du jour ou le dernier poids dans une automatisation ou sur une tuile, et qu’un graphique qui commence le jour de leur activation vous convient. Life Dashboard ajoute les 40 types avec chaque enregistrement et l’application ou l’appareil qui l’a écrit, un backfill de tout votre historique avec chaque jour à sa propre date, et MQTT ou un webhook à côté de Home Assistant. Gardez l’application Companion dans tous les cas&nbsp;: elle gère la présence, les notifications et les capteurs de l’appareil, et les deux fonctionnent côte à côte.</p>
 
 <p>D’autres applications iPhone envoient aussi Apple Santé vers Home Assistant. Le guide <a href="../apple-health-home-assistant-apps/">Quatre applications comparées</a> met côte à côte l’application Companion, HealthSync for Home Assistant, Health Assistant Link et Life Dashboard.</p>
 
@@ -95,7 +95,7 @@ entities:
 
 <h2>MQTT comme alternative</h2>
 
-<p>Si vous avez déjà un broker MQTT, touchez plutôt <strong>Ajouter une destination</strong> dans l’onglet <strong>Santé</strong>, puis <strong>Broker MQTT</strong>. Activez <strong>Activer la publication MQTT</strong>, renseignez votre broker et touchez <strong>Enregistrer</strong>. Un appareil nommé <strong>Life Dashboard Companion (iOS)</strong> apparaît avec 33 capteurs pour les mêmes 30 types, grâce à MQTT Discovery et sans YAML. Choisissez une seule voie&nbsp;: avec les deux, vous obtenez deux appareils avec les mêmes chiffres.</p>
+<p>Si vous avez déjà un broker MQTT, touchez plutôt <strong>Ajouter une destination</strong> dans l’onglet <strong>Santé</strong>, puis <strong>Broker MQTT</strong>. Activez <strong>Activer la publication MQTT</strong>, renseignez votre broker et touchez <strong>Enregistrer</strong>. Un appareil nommé <strong>Life Dashboard Companion (iOS)</strong> apparaît avec 35 capteurs pour les mêmes 32 types, grâce à MQTT Discovery et sans YAML. Choisissez une seule voie&nbsp;: avec les deux, vous obtenez deux appareils avec les mêmes chiffres.</p>
 
 <table>
   <thead>
