@@ -73,7 +73,7 @@
         }
       ],
       "datePublished": "2026-10-21",
-      "dateModified": "2026-12-04",
+      "dateModified": "2026-12-05",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
       "timeRequired": "PT11M",
       "isPartOf": {
@@ -247,7 +247,7 @@
       <nav class="crumbs" aria-label="Kruimelpad"><a href="/nl/life-dashboard/">Life Dashboard</a><span aria-hidden="true">/</span><a href="/nl/life-dashboard/guides/">Gidsen</a><span aria-hidden="true">/</span><span aria-current="page">Apple Health naar een webhook</span></nav>
       <h1>Hoe stuur ik Apple Health-data automatisch naar een webhook?</h1>
       <div class="guide-intro">
-<p>Installeer de Life Dashboard-app op je iPhone, voeg je URL toe met <strong>Bestemming toevoegen</strong> op het tabblad <strong>Gezondheid</strong> en kies onder <strong>Wat versturen</strong> welke Apple Health-types je wilt versturen. Vanaf dan leest de app Apple Health (de app Gezondheid op je iPhone) op de achtergrond, volgens het schema dat je instelt, en post hij elk nieuw record als JSON naar je URL: stappen, slaap met slaapfasen, hartslag, HRV, gewicht, bloeddruk, work-outs en meer, 38 types in totaal, elk record met een vaste <code>uuid</code> en de app of het apparaat dat het schreef.</p>
+<p>Installeer de Life Dashboard-app op je iPhone, voeg je URL toe met <strong>Bestemming toevoegen</strong> op het tabblad <strong>Gezondheid</strong> en kies onder <strong>Wat versturen</strong> welke Apple Health-types je wilt versturen. Vanaf dan leest de app Apple Health (de app Gezondheid op je iPhone) op de achtergrond, volgens het schema dat je instelt, en post hij elk nieuw record als JSON naar je URL: stappen, slaap met slaapfasen, hartslag, HRV, gewicht, bloeddruk, work-outs en meer, 40 types in totaal, elk record met een vaste <code>uuid</code> en de app of het apparaat dat het schreef.</p>
 
 <p class="note"><strong>Gebruik je Home Assistant?</strong> Dan hoef je de payload niet zelf te verwerken. De <a href="/nl/life-dashboard/apple-health-home-assistant/">Life Dashboard-integratie</a> neemt hem aan en maakt er sensoren en langetermijnstatistieken van, in ongeveer twee minuten ingesteld door met de app een QR-code te scannen.</p>
 
@@ -255,7 +255,7 @@
 
 <p class="flow-line"><span>iPhone of Apple Watch</span><span>Apple Health</span><span>Life Dashboard-app</span><span>Je URL</span></p>
       </div>
-      <p class="guide-meta"><span>Door <a href="/nl/">Owen Vogelaar</a>, de maker van Life Dashboard</span> <span><time datetime="2026-12-04">Bijgewerkt op 4 december 2026</time></span> <span>11 min leestijd</span></p>
+      <p class="guide-meta"><span>Door <a href="/nl/">Owen Vogelaar</a>, de maker van Life Dashboard</span> <span><time datetime="2026-12-05">Bijgewerkt op 5 december 2026</time></span> <span>11 min leestijd</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-nl-guide-apple-health-webhook&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Download in de App Store" width="120" height="40" loading="lazy"></a></div><p>€&nbsp;6,99 eenmalig in de App Store, geen abonnement.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="/nl/life-dashboard/ios/#get">Download de iPhone-app</a></p>
     </div>
@@ -426,7 +426,7 @@ valid = hmac.compare_digest(expected.encode(), presented.encode())</code></pre>
   <li>Hartslagvariabiliteit is SDNN, de maat die Apple Health opslaat. Android stuurt RMSSD onder dezelfde sleutel; dat is niet hetzelfde getal.</li>
   <li>Het <code>type</code> van een work-out is een naam, zoals <code>running</code> of <code>hiit</code>; Android stuurt een nummer als string.</li>
   <li>Bij de slaapfasen zit <code>in_bed</code>, de tijd in bed rond de fasen, die alleen een iPhone verstuurt.</li>
-  <li>Negen sleutels komen alleen van een iPhone, zoals <code>activity_rings</code> en <code>time_in_daylight</code>, en elf Android-sleutels komen er nooit van.</li>
+  <li>Elf sleutels komen alleen van een iPhone, zoals <code>activity_rings</code> en <code>time_in_daylight</code>, en elf Android-sleutels komen er nooit van.</li>
   <li>Er is geen schermtijd-payload en geen <code>_diagnostics</code>-blok.</li>
 </ul>
 

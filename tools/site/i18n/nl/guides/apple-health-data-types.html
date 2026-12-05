@@ -1,15 +1,15 @@
 <!--
 title: Apple Health-datatypes, app voor app | Life Dashboard
-description: De 38 Apple Health-types die de iPhone-app van Life Dashboard verstuurt: payload-sleutels, eenheden, wat Home Assistant ermee doet en wat een Apple Watch schrijft.
+description: De 40 Apple Health-types die de iPhone-app van Life Dashboard verstuurt: payload-sleutels, eenheden, wat Home Assistant ermee doet en wat een Apple Watch schrijft.
 primary query: apple health datatypes
 secondary queries: apple health datatypes lijst, healthkit datatypes, apple gezondheid gegevens exporteren velden, apple health json sleutels, apple watch datatypes, healthkit types home assistant, apple health eenheden
-updated: 2026-11-29
+updated: 2026-12-05
 published: 2026-10-21
 -->
 
 <h1>Welke Apple Health-datatypes verstuurt Life Dashboard?</h1>
 
-<p>De iPhone-app leest 38 Apple Health-types, en elk type staat uit tot je het aanzet onder <strong>Wat versturen</strong>, per categorie of met <strong>De basis</strong> of <strong>Alle types</strong>. Hij verstuurt er 29 onder de payload-sleutels van de Android-app, met dezelfde velden en eenheden: stappen, afstand en calorieën, beklommen trappen, work-outs, gewicht en lichaamssamenstelling, hartslag, hartslag in rust en HRV, bloeddruk, glucose, zuurstofsaturatie, ademfrequentie, VO2 max, slaap met fasen, water, voeding, mindfulness, lichaamstemperatuur en cyclusgegevens. Menstruatie gaat als twee sleutels de deur uit, dus een iPhone verstuurt 30 van de 41 sleutels van de Android-app. De andere negen hebben geen tegenhanger in Health Connect en gaan de deur uit onder sleutels die alleen een iPhone verstuurt: de activiteitenringen, tijd in daglicht, vijf looptypes, polstemperatuur tijdens de slaap en ademhalingsstoornissen. Die negen en beklommen trappen kwamen met app 1.15.0.</p>
+<p>De iPhone-app leest 40 Apple Health-types, en elk type staat uit tot je het aanzet onder <strong>Wat versturen</strong>, per categorie of met <strong>De basis</strong> of <strong>Alle types</strong>. Hij verstuurt er 29 onder de payload-sleutels van de Android-app, met dezelfde velden en eenheden: stappen, afstand en calorieën, beklommen trappen, work-outs, gewicht en lichaamssamenstelling, hartslag, hartslag in rust en HRV, bloeddruk, glucose, zuurstofsaturatie, ademfrequentie, VO2 max, slaap met fasen, water, voeding, mindfulness, lichaamstemperatuur en cyclusgegevens. Menstruatie gaat als twee sleutels de deur uit, dus een iPhone verstuurt 30 van de 41 sleutels van de Android-app. De andere elf hebben geen tegenhanger in Health Connect en gaan de deur uit onder sleutels die alleen een iPhone verstuurt: de activiteitenringen, tijd in daglicht, vijf looptypes, polstemperatuur tijdens de slaap, ademhalingsstoornissen, BMI en tailleomtrek. De eerste negen daarvan en beklommen trappen kwamen met app 1.15.0, BMI en tailleomtrek met app 1.16.0.</p>
 
 <p>Elke meting heeft een <code>uuid</code>, die van de Apple Health-sample zelf, en een <code>source</code>: de naam die Apple Health geeft aan de app of het apparaat dat haar schreef. De app leest alleen; hij schrijft nooit naar Apple Health.</p>
 
@@ -36,8 +36,10 @@ published: 2026-10-21
     <tr><td><a href="#walking_steadiness">Loopstabiliteit</a></td><td><code>walking_steadiness</code></td><td><code>percentage</code>, <code>classification</code></td><td>Laatste waarde</td><td>Onbekend</td></tr>
     <tr><td><a href="#weight">Gewicht</a></td><td><code>weight</code></td><td><code>kilograms</code></td><td>Laatste waarde</td><td>Nee</td></tr>
     <tr><td><a href="#height">Lengte</a></td><td><code>height</code></td><td><code>meters</code></td><td>Laatste waarde</td><td>Nee</td></tr>
+    <tr><td><a href="#body_mass_index">BMI</a></td><td><code>body_mass_index</code></td><td><code>kilograms_per_square_meter</code>, kg/m²</td><td>Laatste waarde, zonder eenheid</td><td>Nee</td></tr>
     <tr><td><a href="#body_fat">Percentage lichaamsvet</a></td><td><code>body_fat</code></td><td><code>percentage</code></td><td>Laatste waarde</td><td>Nee</td></tr>
     <tr><td><a href="#lean_body_mass">Vetvrije massa</a></td><td><code>lean_body_mass</code></td><td><code>kilograms</code></td><td>Laatste waarde</td><td>Nee</td></tr>
+    <tr><td><a href="#waist_circumference">Tailleomtrek</a></td><td><code>waist_circumference</code></td><td><code>meters</code></td><td>Laatste waarde</td><td>Nee</td></tr>
     <tr><td><a href="#heart_rate">Hartslag</a></td><td><code>heart_rate</code></td><td><code>bpm</code></td><td>Laatste waarde</td><td>Ja</td></tr>
     <tr><td><a href="#resting_heart_rate">Hartslag in rust</a></td><td><code>resting_heart_rate</code></td><td><code>bpm</code></td><td>Laatste waarde</td><td>Ja</td></tr>
     <tr><td><a href="#heart_rate_variability">Hartritmevariabiliteit</a></td><td><code>heart_rate_variability</code></td><td><code>heart_rate_variability_millis</code>, ms (SDNN)</td><td>Laatste waarde</td><td>Ja</td></tr>
@@ -129,11 +131,19 @@ published: 2026-10-21
 <h3 id="height">Lengte</h3>
 <p>Sleutel <code>height</code>: <code>meters</code>, op een moment.</p>
 
+<h3 id="body_mass_index">BMI</h3>
+<p>Sleutel <code>body_mass_index</code>: <code>kilograms_per_square_meter</code>, de index in kg/m², op een moment, met 1 decimaal. Het is wat een weegschaal, een app of jijzelf in Apple Health heeft opgeslagen; de app rekent hem niet zelf uit gewicht en lengte uit. Alleen een iPhone verstuurt het, vanaf app 1.16.0. In Home Assistant is het een sensor met de laatste waarde, een kaal getal zonder eenheid, zoals je een BMI meestal leest, met integratie 1.9.0 of nieuwer.</p>
+
 <h3 id="body_fat">Percentage lichaamsvet</h3>
 <p>Sleutel <code>body_fat</code>: <code>percentage</code>, 0 tot 100, op een moment.</p>
 
 <h3 id="lean_body_mass">Vetvrije massa</h3>
 <p>Sleutel <code>lean_body_mass</code>: <code>kilograms</code>, op een moment.</p>
+
+<h3 id="waist_circumference">Tailleomtrek</h3>
+<p>Sleutel <code>waist_circumference</code>: <code>meters</code>, op een moment, met 3 decimalen, in welke eenheid je hem ook invoerde. Alleen een iPhone verstuurt het, vanaf app 1.16.0. In Home Assistant is het een sensor met de laatste waarde in meters, met integratie 1.9.0 of nieuwer.</p>
+
+<p>Beide sensoren verschijnen de eerste keer dat de iPhone hun type verstuurt, met een gemiddelde, minimum en maximum per uur in de statistieken. Health Connect heeft zo'n record niet, dus een Android-telefoon verstuurt ze nooit.</p>
 
 <h2>Hart en vitale functies</h2>
 
@@ -250,7 +260,7 @@ published: 2026-10-21
 <h2>Getallen, limieten en resolutie</h2>
 
 <ul>
-  <li><strong>Decimalen.</strong> 3 voor meters en liters; 2 voor kilogrammen, calorieën, Celsius, mmol/L en de voedingsstoffen; 1 voor percentages, bloeddruk, ademfrequentie, HRV en VO2 max. Nullen aan het eind vallen weg, dus 97.0 komt aan als <code>97</code>. Aantallen, slagen per minuut en tijdsduren zijn gehele getallen.</li>
+  <li><strong>Decimalen.</strong> 3 voor meters en liters; 2 voor kilogrammen, calorieën, Celsius, mmol/L en de voedingsstoffen; 1 voor percentages, bloeddruk, ademfrequentie, HRV, VO2 max en de BMI. Nullen aan het eind vallen weg, dus 97.0 komt aan als <code>97</code>. Aantallen, slagen per minuut en tijdsduren zijn gehele getallen.</li>
   <li><strong>Per sync.</strong> Tot 1000 nieuwe metingen voor hartslag, stappen en totale calorieën, 500 voor HRV en ademfrequentie, en 200 voor elk ander type. De volgende sync gaat verder waar deze stopte.</li>
   <li><strong>Dataresolutie.</strong> Onder <strong>Wat versturen</strong> kun je hartslag, HRV, zuurstofsaturatie en ademfrequentie laten versturen als één gemiddelde per 1, 5 of 15 minuten of per uur, met een minimum en maximum; stappen, afstand en beide calorieën als som. Elk type begint op elke meting.</li>
 </ul>
@@ -261,7 +271,7 @@ published: 2026-10-21
   <h2>FAQ</h2>
   <details>
     <summary>Hoeveel Apple Health-types leest de iPhone-app?</summary>
-    <p>38 vanaf app 1.15.0, elk uit tot je het aanzet onder <strong>Wat versturen</strong>. Op iOS 17 zijn het er 37, zonder ademhalingsstoornissen. Menstruatie verstuurt twee sleutels, bloedverlies en periodes, dus een iPhone kan 39 payload-sleutels versturen.</p>
+    <p>40 vanaf app 1.16.0, elk uit tot je het aanzet onder <strong>Wat versturen</strong>. Op iOS 17 zijn het er 39, zonder ademhalingsstoornissen. Menstruatie verstuurt twee sleutels, bloedverlies en periodes, dus een iPhone kan 41 payload-sleutels versturen.</p>
   </details>
   <details>
     <summary>Waarom verstuurt de iPhone geen botmassa of huidtemperatuur?</summary>
@@ -273,10 +283,10 @@ published: 2026-10-21
   </details>
   <details>
     <summary>Welke types worden sensoren in Home Assistant?</summary>
-    <p>30 van de 38 met integratie 1.8.0 of nieuwer, met bloeddruk als twee sensoren en de activiteitenringen als drie. Via MQTT zijn het 33 sensoren voor die 30 types. Work-outs krijgen een sensor voor de laatste work-out en de minuten van vandaag en gisteren, en work-outs en mindfulness tellen mee in de dagstatistieken, in uren. Vanaf versie 1.2.0 van de integratie tellen je maaltijden op tot de calorieën, eiwitten, koolhydraten en vetten die je vandaag hebt gegeten. Losse maaltijden en cyclusgegevens krijgen geen sensor; een webhook krijgt ze volledig.</p>
+    <p>32 van de 40 met integratie 1.9.0 of nieuwer, met bloeddruk als twee sensoren en de activiteitenringen als drie. Via MQTT zijn het 35 sensoren voor die 32 types. Work-outs krijgen een sensor voor de laatste work-out en de minuten van vandaag en gisteren, en work-outs en mindfulness tellen mee in de dagstatistieken, in uren. Vanaf versie 1.2.0 van de integratie tellen je maaltijden op tot de calorieën, eiwitten, koolhydraten en vetten die je vandaag hebt gegeten. Losse maaltijden en cyclusgegevens krijgen geen sensor; een webhook krijgt ze volledig.</p>
   </details>
   <details>
     <summary>Leest de app Schermtijd of het ecg?</summary>
-    <p>Nee. Schermtijd kan de iPhone niet verlaten: iOS toont het alleen binnen een sandbox die niets naar buiten kan sturen. Alles buiten de 38 types blijft in Apple Health.</p>
+    <p>Nee. Schermtijd kan de iPhone niet verlaten: iOS toont het alleen binnen een sandbox die niets naar buiten kan sturen. Alles buiten de 40 types blijft in Apple Health.</p>
   </details>
 </section>

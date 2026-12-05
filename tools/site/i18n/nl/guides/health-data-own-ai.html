@@ -3,7 +3,7 @@ title: Apple Health en Health Connect MCP-server, zelf gehost
 description: Een alleen-lezen MCP-server op je eigen machine: Claude of een lokaal model leest je geschiedenis uit Apple Health en Health Connect, ook hier in Europa.
 primary query: gezondheidsdata mcp
 secondary queries: health connect mcp server, health connect mcp, samsung health mcp, apple health mcp server, apple health mcp, apple watch mcp, apple health claude, apple health lokaal llm, health connect claude, health connect chatgpt, claude health connect europa, chatgpt gezondheid europa, ai vragen over mijn gezondheidsdata zelf gehost, gezondheidsdata lokaal llm, home assistant mcp gezondheid, ollama gezondheidsdata, zelf gehoste gezondheids-ai, claude desktop gezondheidsdata
-updated: 2026-11-29
+updated: 2026-12-05
 published: 2026-10-06
 -->
 
@@ -160,7 +160,7 @@ GRANT SELECT ON records, daily_totals TO llm_ro;</code></pre>
   <li>ha-mcp werkt met de rechten van een beheerder. Iedereen die met de gespreksagent ervan kan praten, kan naar je gezondheidsdata vragen, dus geef het een eigen agent, buiten gedeelde spraakpipelines. Een vraag die je inspreekt gaat ook door je spraakengine, en die is met Home Assistant Cloud niet lokaal.</li>
   <li>Types die je niet hebt aangezet, of dagen waarop de telefoon niet synchroniseerde, zijn er niet om te lezen. Geschiedenis van schermtijd komt alleen van Android-telefoons. De stack houdt reeksen die per tijdvenster zijn verstuurd apart, en alleen zijn hartslagviews lezen die, dus laat <strong>Dataresolutie</strong> op <strong>Elke meting</strong> staan, de standaard.</li>
   <li>Types die de app van je horloge niet met Health Connect deelt, zijn er ook niet, en die bepalen welke vragen een model kan beantwoorden. Samsung Health houdt HRV, hartslag in rust en ademfrequentie voor zichzelf, en Garmin Connect schrijft helemaal geen HRV naar Health Connect en houdt hartslag in rust voor zichzelf.</li>
-  <li>Op een iPhone leest de app 38 Apple Health-types. Wat erin zit hangt af van wat je horloge, je iPhone en andere apps naar Apple Health schrijven, en alles buiten die types, zoals een ecg, blijft op de iPhone.</li>
+  <li>Op een iPhone leest de app 40 Apple Health-types. Wat erin zit hangt af van wat je horloge, je iPhone en andere apps naar Apple Health schrijven, en alles buiten die types, zoals een ecg, blijft op de iPhone.</li>
   <li>Een model is geen arts. Het kan je stappen correct optellen en toch een verkeerde conclusie trekken.</li>
 </ul>
 

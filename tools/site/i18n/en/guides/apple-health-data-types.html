@@ -1,15 +1,15 @@
 <!--
 title: Apple Health data types, app by app | Life Dashboard
-description: All 38 Apple Health types the Life Dashboard iPhone app sends, with payload keys and units, what Home Assistant makes of each, and what an Apple Watch writes.
+description: All 40 Apple Health types the Life Dashboard iPhone app sends, with payload keys and units, what Home Assistant makes of each, and what an Apple Watch writes.
 primary query: apple health data types
 secondary queries: apple health data types list, healthkit data types, apple health export fields, apple health json keys, apple watch data types, healthkit types home assistant, apple health units
-updated: 2026-11-29
+updated: 2026-12-05
 published: 2026-10-21
 -->
 
 <h1>Which Apple Health data types does Life Dashboard send?</h1>
 
-<p>The iPhone app reads 38 Apple Health types, and each one is off until you switch it on under <strong>What to send</strong>, by category or with <strong>Essentials</strong> or <strong>All types</strong>. It sends 29 of them under the Android app's payload keys, with the same fields and units: steps, distance and calories, flights climbed, workouts, weight and body composition, heart rate, resting heart rate and HRV, blood pressure, glucose, oxygen saturation, respiratory rate, VO2 max, sleep with stages, hydration, nutrition, mindfulness, body temperature and cycle tracking. Menstruation goes out as two keys, so an iPhone sends 30 of the Android app's 41 keys. The other nine have no counterpart in Health Connect and go out under keys only an iPhone sends: the Activity rings, time in daylight, five walking types, wrist temperature during sleep and breathing disturbances. Those nine and flights climbed came with app 1.15.0.</p>
+<p>The iPhone app reads 40 Apple Health types, and each one is off until you switch it on under <strong>What to send</strong>, by category or with <strong>Essentials</strong> or <strong>All types</strong>. It sends 29 of them under the Android app's payload keys, with the same fields and units: steps, distance and calories, flights climbed, workouts, weight and body composition, heart rate, resting heart rate and HRV, blood pressure, glucose, oxygen saturation, respiratory rate, VO2 max, sleep with stages, hydration, nutrition, mindfulness, body temperature and cycle tracking. Menstruation goes out as two keys, so an iPhone sends 30 of the Android app's 41 keys. The other eleven have no counterpart in Health Connect and go out under keys only an iPhone sends: the Activity rings, time in daylight, five walking types, wrist temperature during sleep, breathing disturbances, body mass index and waist circumference. The first nine of those and flights climbed came with app 1.15.0, body mass index and waist circumference with app 1.16.0.</p>
 
 <p>Every record carries a <code>uuid</code>, the Apple Health sample's own, and a <code>source</code>: the name Apple Health gives the app or device that wrote it. The app only reads; it never writes into Apple Health.</p>
 
@@ -36,8 +36,10 @@ published: 2026-10-21
     <tr><td><a href="#walking_steadiness">Walking Steadiness</a></td><td><code>walking_steadiness</code></td><td><code>percentage</code>, <code>classification</code></td><td>Latest value</td><td>Unknown</td></tr>
     <tr><td><a href="#weight">Weight</a></td><td><code>weight</code></td><td><code>kilograms</code></td><td>Latest value</td><td>No</td></tr>
     <tr><td><a href="#height">Height</a></td><td><code>height</code></td><td><code>meters</code></td><td>Latest value</td><td>No</td></tr>
+    <tr><td><a href="#body_mass_index">Body Mass Index</a></td><td><code>body_mass_index</code></td><td><code>kilograms_per_square_meter</code>, kg/m²</td><td>Latest value, without a unit</td><td>No</td></tr>
     <tr><td><a href="#body_fat">Body Fat</a></td><td><code>body_fat</code></td><td><code>percentage</code></td><td>Latest value</td><td>No</td></tr>
     <tr><td><a href="#lean_body_mass">Lean Body Mass</a></td><td><code>lean_body_mass</code></td><td><code>kilograms</code></td><td>Latest value</td><td>No</td></tr>
+    <tr><td><a href="#waist_circumference">Waist Circumference</a></td><td><code>waist_circumference</code></td><td><code>meters</code></td><td>Latest value</td><td>No</td></tr>
     <tr><td><a href="#heart_rate">Heart Rate</a></td><td><code>heart_rate</code></td><td><code>bpm</code></td><td>Latest value</td><td>Yes</td></tr>
     <tr><td><a href="#resting_heart_rate">Resting Heart Rate</a></td><td><code>resting_heart_rate</code></td><td><code>bpm</code></td><td>Latest value</td><td>Yes</td></tr>
     <tr><td><a href="#heart_rate_variability">Heart Rate Variability</a></td><td><code>heart_rate_variability</code></td><td><code>heart_rate_variability_millis</code>, ms (SDNN)</td><td>Latest value</td><td>Yes</td></tr>
@@ -129,11 +131,19 @@ published: 2026-10-21
 <h3 id="height">Height</h3>
 <p>Key <code>height</code>: <code>meters</code>, at a moment.</p>
 
+<h3 id="body_mass_index">Body Mass Index</h3>
+<p>Key <code>body_mass_index</code>: <code>kilograms_per_square_meter</code>, the index in kg/m², at a moment, with 1 decimal. It's what a scale, an app or you saved in Apple Health; the app doesn't work it out from weight and height. Only an iPhone sends it, from app 1.16.0. In Home Assistant it's a sensor with the latest value, a plain number without a unit, the way a BMI is usually read, with integration 1.9.0 or newer.</p>
+
 <h3 id="body_fat">Body Fat</h3>
 <p>Key <code>body_fat</code>: <code>percentage</code>, 0 to 100, at a moment.</p>
 
 <h3 id="lean_body_mass">Lean Body Mass</h3>
 <p>Key <code>lean_body_mass</code>: <code>kilograms</code>, at a moment.</p>
+
+<h3 id="waist_circumference">Waist Circumference</h3>
+<p>Key <code>waist_circumference</code>: <code>meters</code>, at a moment, with 3 decimals, whatever unit it was entered in. Only an iPhone sends it, from app 1.16.0. In Home Assistant it's a sensor with the latest value in meters, with integration 1.9.0 or newer.</p>
+
+<p>Both sensors appear the first time the iPhone sends their type, with a mean, minimum and maximum per hour in the statistics. Health Connect has no such record, so an Android phone never sends them.</p>
 
 <h2>Heart and vitals</h2>
 
@@ -250,7 +260,7 @@ published: 2026-10-21
 <h2>Numbers, limits and resolution</h2>
 
 <ul>
-  <li><strong>Decimals.</strong> 3 for meters and liters; 2 for kilograms, calories, Celsius, mmol/L and the nutrients; 1 for percentages, blood pressure, breathing rate, HRV and VO2 max. Trailing zeros are dropped, so 97.0 arrives as <code>97</code>. Counts, beats per minute and durations are whole numbers.</li>
+  <li><strong>Decimals.</strong> 3 for meters and liters; 2 for kilograms, calories, Celsius, mmol/L and the nutrients; 1 for percentages, blood pressure, breathing rate, HRV, VO2 max and the body mass index. Trailing zeros are dropped, so 97.0 arrives as <code>97</code>. Counts, beats per minute and durations are whole numbers.</li>
   <li><strong>Per sync.</strong> Up to 1000 new records for heart rate, steps and total calories, 500 for HRV and respiratory rate, and 200 for every other type. The next sync continues where this one stopped.</li>
   <li><strong>Data resolution.</strong> Under <strong>What to send</strong>, heart rate, HRV, oxygen saturation and respiratory rate can be sent as one average per 1, 5 or 15 minutes or per hour, with a minimum and maximum; steps, distance and both calories as a sum. Every type starts at every record.</li>
 </ul>
@@ -261,7 +271,7 @@ published: 2026-10-21
   <h2>FAQ</h2>
   <details>
     <summary>How many Apple Health types does the iPhone app read?</summary>
-    <p>38 from app 1.15.0, each off until you switch it on under <strong>What to send</strong>. On iOS 17 it's 37, without breathing disturbances. Menstruation sends two keys, flow and periods, so an iPhone can send 39 payload keys.</p>
+    <p>40 from app 1.16.0, each off until you switch it on under <strong>What to send</strong>. On iOS 17 it's 39, without breathing disturbances. Menstruation sends two keys, flow and periods, so an iPhone can send 41 payload keys.</p>
   </details>
   <details>
     <summary>Why doesn't the iPhone send bone mass or skin temperature?</summary>
@@ -273,10 +283,10 @@ published: 2026-10-21
   </details>
   <details>
     <summary>Which types become sensors in Home Assistant?</summary>
-    <p>30 of the 38 with integration 1.8.0 or newer, with blood pressure as two sensors and the Activity rings as three. Over MQTT it's 33 sensors for those 30 types. Workouts get a last workout sensor and the minutes of today and yesterday, and workouts and mindfulness count toward the day statistics, in hours. From integration 1.2.0, your meals add up to the calories, protein, carbs and fat you ate today. Single meals and cycle tracking get no sensor; a webhook gets them in full.</p>
+    <p>32 of the 40 with integration 1.9.0 or newer, with blood pressure as two sensors and the Activity rings as three. Over MQTT it's 35 sensors for those 32 types. Workouts get a last workout sensor and the minutes of today and yesterday, and workouts and mindfulness count toward the day statistics, in hours. From integration 1.2.0, your meals add up to the calories, protein, carbs and fat you ate today. Single meals and cycle tracking get no sensor; a webhook gets them in full.</p>
   </details>
   <details>
     <summary>Does the app read Screen Time or the ECG?</summary>
-    <p>No. Screen Time can't leave the iPhone: iOS shows it only inside a sandbox that can't send anything out. Anything outside the 38 types stays in Apple Health.</p>
+    <p>No. Screen Time can't leave the iPhone: iOS shows it only inside a sandbox that can't send anything out. Anything outside the 40 types stays in Apple Health.</p>
   </details>
 </section>

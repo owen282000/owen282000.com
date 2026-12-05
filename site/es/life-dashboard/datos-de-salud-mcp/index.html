@@ -83,7 +83,7 @@
         }
       ],
       "datePublished": "2026-10-06",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-05",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
       "timeRequired": "PT15M",
       "isPartOf": {
@@ -271,7 +271,7 @@
 
 <p class="flow-line"><span>Teléfono</span><span>El stack, Home Assistant o tu Postgres</span><span>Servidor MCP de solo lectura</span><span>Tu modelo</span></p>
       </div>
-      <p class="guide-meta"><span>Por <a href="/es/">Owen Vogelaar</a>, que mantiene Life Dashboard</span> <span><time datetime="2026-11-29">Actualizado el 29 de noviembre de 2026</time></span> <span>15 min de lectura</span></p>
+      <p class="guide-meta"><span>Por <a href="/es/">Owen Vogelaar</a>, que mantiene Life Dashboard</span> <span><time datetime="2026-12-05">Actualizado el 5 de diciembre de 2026</time></span> <span>15 min de lectura</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://play.google.com/store/apps/details?id=com.owen282000.lifedashboard&amp;referrer=utm_source%3Dsite-es-guide-health-data-own-ai%26utm_medium%3Dwebsite"><img class="badge-img" src="/life-dashboard/img/badges/google-play.png?v=a13294f3" alt="Disponible en Google Play" width="564" height="168" loading="lazy"></a><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-es-guide-health-data-own-ai&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Descárgala en App Store" width="120" height="40" loading="lazy"></a></div><p>4,99&nbsp;€ en Google Play, 6,99&nbsp;€ en App Store. Pago único, sin suscripción.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="/es/life-dashboard/grafana/#your-own-ai">El servidor MCP del stack</a></p>
     </div>
@@ -436,7 +436,7 @@ GRANT SELECT ON records, daily_totals TO llm_ro;</code></pre>
   <li>ha-mcp trabaja con acceso de administrador. Cualquiera que pueda hablar con su agente de conversación puede preguntar por tus datos de salud, así que dale un agente propio, fuera de los canales de voz compartidos. Una pregunta hecha por voz pasa además por tu motor de voz, que con Home Assistant Cloud no es local.</li>
   <li>Los tipos que no activaste, o los días en que el teléfono no sincronizó, no están ahí para leerlos. El historial de tiempo de pantalla solo viene de teléfonos Android. El stack guarda aparte las series enviadas por intervalos de tiempo, y solo sus vistas de frecuencia cardíaca las leen, así que deja <strong>Resolución de datos</strong> en <strong>Cada registro</strong>, el valor predeterminado.</li>
   <li>Los tipos que la app de tu reloj no comparte con Health Connect tampoco están, y de ellos depende qué preguntas puede responder un modelo. Samsung Health se guarda la HRV, la frecuencia cardíaca en reposo y la frecuencia respiratoria, y Garmin Connect no escribe ninguna HRV en Health Connect y se guarda la frecuencia cardíaca en reposo.</li>
-  <li>En un iPhone, la app lee 38 tipos de Apple Health. Lo que contienen depende de lo que tu reloj, tu iPhone y otras apps escriban en Apple Health, y todo lo que queda fuera de esos tipos, como un ECG, se queda en el iPhone.</li>
+  <li>En un iPhone, la app lee 40 tipos de Apple Health. Lo que contienen depende de lo que tu reloj, tu iPhone y otras apps escriban en Apple Health, y todo lo que queda fuera de esos tipos, como un ECG, se queda en el iPhone.</li>
   <li>Un modelo no es un médico. Puede sumar bien tus pasos y aun así sacar una conclusión equivocada.</li>
 </ul>
 

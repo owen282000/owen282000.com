@@ -1,16 +1,16 @@
 <!--
 slug: apple-health-tipos-de-dados
 title: Tipos de dados do Apple Health, app por app | Life Dashboard
-description: Os 38 tipos do Apple Health que o app Life Dashboard para iPhone envia, com chaves do payload, unidades, o que o Home Assistant faz e o que o Apple Watch grava.
+description: Os 40 tipos do Apple Health que o app Life Dashboard para iPhone envia, com chaves do payload, unidades, o que o Home Assistant faz e o que o Apple Watch grava.
 primary query: tipos de dados apple health
 secondary queries: lista de tipos de dados apple health, tipos de dados healthkit, exportar dados apple health campos, apple health json chaves, tipos de dados apple watch, healthkit home assistant, unidades apple health
-updated: 2026-11-29
+updated: 2026-12-05
 published: 2026-10-21
 -->
 
 <h1>Quais tipos de dados do Apple Health o Life Dashboard envia?</h1>
 
-<p>O app do iPhone lê 38 tipos do Apple Health (o app Saúde do iPhone), e cada um fica desativado até você ativá-lo em <strong>O que enviar</strong>, por categoria ou com <strong>Essenciais</strong> ou <strong>Todos os tipos</strong>. Ele envia 29 deles com as chaves do payload do app para Android, com os mesmos campos e unidades: passos, distância e calorias, lances de escada, treinos, peso e composição corporal, frequência cardíaca, frequência cardíaca em repouso e VFC, pressão arterial, glicose, oxigênio no sangue, frequência respiratória, VO2 máx., sono com fases, água, nutrição, mindfulness, temperatura corporal e monitoramento do ciclo. A menstruação sai como duas chaves, então um iPhone envia 30 das 41 chaves do app para Android. Os outros nove não têm equivalente no Conexão Saúde (Health Connect) e saem com chaves que só um iPhone envia: os anéis de Atividade, o tempo à luz do dia, cinco tipos de caminhada, a temperatura do pulso durante o sono e os distúrbios respiratórios. Esses nove e os lances de escada chegaram com o app 1.15.0.</p>
+<p>O app do iPhone lê 40 tipos do Apple Health (o app Saúde do iPhone), e cada um fica desativado até você ativá-lo em <strong>O que enviar</strong>, por categoria ou com <strong>Essenciais</strong> ou <strong>Todos os tipos</strong>. Ele envia 29 deles com as chaves do payload do app para Android, com os mesmos campos e unidades: passos, distância e calorias, lances de escada, treinos, peso e composição corporal, frequência cardíaca, frequência cardíaca em repouso e VFC, pressão arterial, glicose, oxigênio no sangue, frequência respiratória, VO2 máx., sono com fases, água, nutrição, mindfulness, temperatura corporal e monitoramento do ciclo. A menstruação sai como duas chaves, então um iPhone envia 30 das 41 chaves do app para Android. Os outros onze não têm equivalente no Conexão Saúde (Health Connect) e saem com chaves que só um iPhone envia: os anéis de Atividade, o tempo à luz do dia, cinco tipos de caminhada, a temperatura do pulso durante o sono, os distúrbios respiratórios, o IMC e a circunferência da cintura. Os nove primeiros e os lances de escada chegaram com o app 1.15.0, o IMC e a circunferência da cintura com o app 1.16.0.</p>
 
 <p>Todo registro traz um <code>uuid</code>, o da própria amostra do Apple Health, e um <code>source</code>: o nome que o Apple Health dá ao app ou aparelho que o gravou. O app só lê; ele nunca grava no Apple Health.</p>
 
@@ -37,8 +37,10 @@ published: 2026-10-21
     <tr><td><a href="#walking_steadiness">Estabilidade ao Caminhar</a></td><td><code>walking_steadiness</code></td><td><code>percentage</code>, <code>classification</code></td><td>Valor mais recente</td><td>Desconhecido</td></tr>
     <tr><td><a href="#weight">Peso</a></td><td><code>weight</code></td><td><code>kilograms</code></td><td>Valor mais recente</td><td>Não</td></tr>
     <tr><td><a href="#height">Altura</a></td><td><code>height</code></td><td><code>meters</code></td><td>Valor mais recente</td><td>Não</td></tr>
+    <tr><td><a href="#body_mass_index">Índice de Massa Corporal</a></td><td><code>body_mass_index</code></td><td><code>kilograms_per_square_meter</code>, kg/m²</td><td>Valor mais recente, sem unidade</td><td>Não</td></tr>
     <tr><td><a href="#body_fat">Percentual de Gordura Corporal</a></td><td><code>body_fat</code></td><td><code>percentage</code></td><td>Valor mais recente</td><td>Não</td></tr>
     <tr><td><a href="#lean_body_mass">Massa Corporal Magra</a></td><td><code>lean_body_mass</code></td><td><code>kilograms</code></td><td>Valor mais recente</td><td>Não</td></tr>
+    <tr><td><a href="#waist_circumference">Circunferência da Cintura</a></td><td><code>waist_circumference</code></td><td><code>meters</code></td><td>Valor mais recente</td><td>Não</td></tr>
     <tr><td><a href="#heart_rate">Frequência Cardíaca</a></td><td><code>heart_rate</code></td><td><code>bpm</code></td><td>Valor mais recente</td><td>Sim</td></tr>
     <tr><td><a href="#resting_heart_rate">Frequência Cardíaca em Repouso</a></td><td><code>resting_heart_rate</code></td><td><code>bpm</code></td><td>Valor mais recente</td><td>Sim</td></tr>
     <tr><td><a href="#heart_rate_variability">Variabilidade da Frequência Cardíaca</a></td><td><code>heart_rate_variability</code></td><td><code>heart_rate_variability_millis</code>, ms (SDNN)</td><td>Valor mais recente</td><td>Sim</td></tr>
@@ -130,11 +132,19 @@ published: 2026-10-21
 <h3 id="height">Altura</h3>
 <p>Chave <code>height</code>: <code>meters</code>, em um momento.</p>
 
+<h3 id="body_mass_index">Índice de Massa Corporal</h3>
+<p>Chave <code>body_mass_index</code>: <code>kilograms_per_square_meter</code>, o índice em kg/m², em um momento, com 1 casa decimal. É o que uma balança, um app ou você salvou no Apple Health; o app não calcula o IMC a partir do peso e da altura. Só um iPhone envia, a partir do app 1.16.0. No Home Assistant é um sensor com o valor mais recente, um número simples sem unidade, como o IMC costuma ser lido, com a integração 1.9.0 ou mais recente.</p>
+
 <h3 id="body_fat">Percentual de Gordura Corporal</h3>
 <p>Chave <code>body_fat</code>: <code>percentage</code>, de 0 a 100, em um momento.</p>
 
 <h3 id="lean_body_mass">Massa Corporal Magra</h3>
 <p>Chave <code>lean_body_mass</code>: <code>kilograms</code>, em um momento.</p>
+
+<h3 id="waist_circumference">Circunferência da Cintura</h3>
+<p>Chave <code>waist_circumference</code>: <code>meters</code>, em um momento, com 3 casas decimais, seja qual for a unidade em que foi registrada. Só um iPhone envia, a partir do app 1.16.0. No Home Assistant é um sensor com o valor mais recente em metros, com a integração 1.9.0 ou mais recente.</p>
+
+<p>Os dois sensores aparecem na primeira vez que o iPhone envia o tipo deles, com uma média, um mínimo e um máximo por hora nas estatísticas. O Conexão Saúde não tem um registro assim, então um celular Android nunca os envia.</p>
 
 <h2>Coração e sinais vitais</h2>
 
@@ -251,7 +261,7 @@ published: 2026-10-21
 <h2>Números, limites e resolução</h2>
 
 <ul>
-  <li><strong>Casas decimais.</strong> 3 para metros e litros; 2 para quilogramas, calorias, graus Celsius, mmol/L e os nutrientes; 1 para porcentagens, pressão arterial, frequência respiratória, VFC e VO2 máx. Os zeros finais são removidos, então 97.0 chega como <code>97</code>. Contagens, batimentos por minuto e durações são números inteiros.</li>
+  <li><strong>Casas decimais.</strong> 3 para metros e litros; 2 para quilogramas, calorias, graus Celsius, mmol/L e os nutrientes; 1 para porcentagens, pressão arterial, frequência respiratória, VFC, VO2 máx. e o IMC. Os zeros finais são removidos, então 97.0 chega como <code>97</code>. Contagens, batimentos por minuto e durações são números inteiros.</li>
   <li><strong>Por sincronização.</strong> Até 1000 registros novos para frequência cardíaca, passos e calorias totais, 500 para VFC e frequência respiratória, e 200 para cada um dos outros tipos. A sincronização seguinte continua de onde esta parou.</li>
   <li><strong>Resolução dos dados.</strong> Em <strong>O que enviar</strong>, frequência cardíaca, VFC, oxigênio no sangue e frequência respiratória podem ser enviados como uma média por 1, 5 ou 15 minutos ou por hora, com um mínimo e um máximo; passos, distância e as duas calorias, como uma soma. Todo tipo começa em todos os registros.</li>
 </ul>
@@ -262,7 +272,7 @@ published: 2026-10-21
   <h2>FAQ</h2>
   <details>
     <summary>Quantos tipos do Apple Health o app do iPhone lê?</summary>
-    <p>38 a partir do app 1.15.0, cada um desativado até você ativá-lo em <strong>O que enviar</strong>. No iOS 17 são 37, sem os distúrbios respiratórios. A menstruação envia duas chaves, fluxo e períodos, então um iPhone pode enviar 39 chaves de payload.</p>
+    <p>40 a partir do app 1.16.0, cada um desativado até você ativá-lo em <strong>O que enviar</strong>. No iOS 17 são 39, sem os distúrbios respiratórios. A menstruação envia duas chaves, fluxo e períodos, então um iPhone pode enviar 41 chaves de payload.</p>
   </details>
   <details>
     <summary>Por que o iPhone não envia massa óssea nem temperatura da pele?</summary>
@@ -274,10 +284,10 @@ published: 2026-10-21
   </details>
   <details>
     <summary>Quais tipos viram sensores no Home Assistant?</summary>
-    <p>30 dos 38 com a integração 1.8.0 ou mais recente, com a pressão arterial como dois sensores e os anéis de Atividade como três. Por MQTT são 33 sensores para esses 30 tipos. Os treinos ganham um sensor de último treino e os minutos de hoje e de ontem, e treinos e mindfulness entram nas estatísticas diárias, em horas. A partir da integração 1.2.0, suas refeições somam as calorias, as proteínas, os carboidratos e as gorduras que você consumiu hoje. Refeições isoladas e o monitoramento do ciclo não ganham sensor; um webhook recebe tudo por inteiro.</p>
+    <p>32 dos 40 com a integração 1.9.0 ou mais recente, com a pressão arterial como dois sensores e os anéis de Atividade como três. Por MQTT são 35 sensores para esses 32 tipos. Os treinos ganham um sensor de último treino e os minutos de hoje e de ontem, e treinos e mindfulness entram nas estatísticas diárias, em horas. A partir da integração 1.2.0, suas refeições somam as calorias, as proteínas, os carboidratos e as gorduras que você consumiu hoje. Refeições isoladas e o monitoramento do ciclo não ganham sensor; um webhook recebe tudo por inteiro.</p>
   </details>
   <details>
     <summary>O app lê o Tempo de Uso ou o ECG?</summary>
-    <p>Não. O Tempo de Uso não pode sair do iPhone: o iOS só o mostra dentro de uma sandbox que não consegue enviar nada para fora. Tudo o que está fora dos 38 tipos fica no Apple Health.</p>
+    <p>Não. O Tempo de Uso não pode sair do iPhone: o iOS só o mostra dentro de uma sandbox que não consegue enviar nada para fora. Tudo o que está fora dos 40 tipos fica no Apple Health.</p>
   </details>
 </section>

@@ -5,12 +5,12 @@
   "description": "Life Dashboard für iPhone sendet Apple-Health-Daten als signiertes JSON an Home Assistant, MQTT oder deinen Webhook. Open Source, ohne Cloud und Konto.",
   "kicker": "iPhone-App",
   "h1": "Apple Health, von deinem iPhone an deinen eigenen Server gesendet",
-  "lead": "Life Dashboard für iPhone ist eine Open-Source-App (MIT-Lizenz), die 38 Apple-Health-Typen liest und sie an Home Assistant, einen MQTT-Broker oder deinen eigenen Webhook sendet. Sie sendet denselben Payload wie die Android-App, beide Telefone können sich also einen Server teilen.",
+  "lead": "Life Dashboard für iPhone ist eine Open-Source-App (MIT-Lizenz), die 40 Apple-Health-Typen liest und sie an Home Assistant, einen MQTT-Broker oder deinen eigenen Webhook sendet. Sie sendet denselben Payload wie die Android-App, beide Telefone können sich also einen Server teilen.",
   "hero_image": "ios-health",
   "highlights": [
     {
-      "title": "38 Apple-Health-Typen",
-      "text": "Die Aktivitätsringe mit ihren Zielen, Schritte, Schlafphasen, Herzfrequenz, HRV, Gewicht, Blutdruck, Blutzucker, VO2max, Trainings, Werte zum Gehen, Ernährung und Zyklusprotokoll. Jeder Typ ist anfangs aus, und die zehn neuesten kommen mit Version 1.15.0."
+      "title": "40 Apple-Health-Typen",
+      "text": "Die Aktivitätsringe mit ihren Zielen, Schritte, Schlafphasen, Herzfrequenz, HRV, Gewicht, BMI, Taillenumfang, Blutdruck, Blutzucker, VO2max, Trainings, Werte zum Gehen, Ernährung und Zyklusprotokoll. Jeder Typ ist anfangs aus, und BMI und Taillenumfang kommen mit Version 1.16.0."
     },
     {
       "title": "Jeder Datensatz, dazu Tagessummen",
@@ -40,8 +40,8 @@
       "text": "Die Life-Dashboard-Integration wird mit einem QR-Code gekoppelt und hält jeden Tag in den Langzeitstatistiken fest. Über MQTT richtet Home Assistant Discovery die Sensoren ohne YAML ein, ab der ersten Synchronisierung.",
       "bullets": [
         {
-          "main": "30 der 38 Typen als Sensoren",
-          "sub": "Schritte, Distanz, Kalorien und Aktivitätsringe von heute sowie die letzten Werte für Herzfrequenz, HRV, Schlaf, Gewicht, Blutdruck, Blutzucker und VO2max. Die Integration ergänzt das letzte Training, die Schlafphasen und was du heute gegessen hast."
+          "main": "32 der 40 Typen als Sensoren",
+          "sub": "Schritte, Distanz, Kalorien und Aktivitätsringe von heute sowie die letzten Werte für Herzfrequenz, HRV, Schlaf, Gewicht, BMI, Blutdruck, Blutzucker und VO2max. Die Integration ergänzt das letzte Training, die Schlafphasen und was du heute gegessen hast."
         },
         {
           "main": "Dein ganzer Verlauf",
@@ -141,7 +141,7 @@
     },
     {
       "q": "Was ist der Unterschied zu den Apple-Health-Sensoren der Companion-App von Home Assistant?",
-      "a": "Behalte die Companion-App für Anwesenheit und Benachrichtigungen. Ihre Apple-Health-Sensoren zeigen die Summe von heute oder den neuesten Messwert, und ihr Verlauf beginnt an dem Tag, an dem du sie einschaltest. Diese App sendet jeden Datensatz von 38 Typen, trägt deinen ganzen Verlauf in Home Assistant nach und sendet auch an MQTT oder einen Webhook."
+      "a": "Behalte die Companion-App für Anwesenheit und Benachrichtigungen. Ihre Apple-Health-Sensoren zeigen die Summe von heute oder den neuesten Messwert, und ihr Verlauf beginnt an dem Tag, an dem du sie einschaltest. Diese App sendet jeden Datensatz von 40 Typen, trägt deinen ganzen Verlauf in Home Assistant nach und sendet auch an MQTT oder einen Webhook."
     },
     {
       "q": "Können sich ein iPhone und ein Android-Telefon ein Home Assistant teilen?",
@@ -164,7 +164,7 @@
       "a": "Nein. Eine App, die Apple Health liest, braucht die HealthKit-Capability, und die lässt sich nur mit einer Mitgliedschaft im Apple Developer Program signieren, nicht mit einem kostenlosen Apple Account. Mit einer Mitgliedschaft kostet der eigene Build nichts zusätzlich, und die Signatur hält ein Jahr. Ohne sie ist die Version im App Store der Weg."
     }
   ],
-  "updated": "2026-11-20",
+  "updated": "2026-12-05",
   "guides": [
     "apple-health-home-assistant",
     "apple-watch-home-assistant",

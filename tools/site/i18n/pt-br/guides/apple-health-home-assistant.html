@@ -3,7 +3,7 @@ title: Apple Health no Home Assistant com histórico | Life Dashboard
 description: Dados do Apple Health do iPhone e do Apple Watch como sensores no Home Assistant, com todo o seu histórico: uma integração do Marketplace e um QR code.
 primary query: apple health home assistant
 secondary queries: integrar apple health home assistant, apple health home assistant integração, dados de saúde iphone home assistant, home assistant healthkit, sensores apple health home assistant, passos iphone home assistant, sono iphone home assistant
-updated: 2026-11-29
+updated: 2026-12-05
 published: 2026-10-21
 -->
 
@@ -43,7 +43,7 @@ published: 2026-10-21
 <h2>O que você recebe</h2>
 
 <ul>
-  <li><strong>Sensores para 30 dos 38 tipos</strong>, com a pressão arterial contando como dois: os passos, a distância, as calorias ativas, as calorias totais, os lances de escada, o tempo à luz do dia e os anéis de Atividade de hoje (por exemplo <code>sensor.alex_s_iphone_steps_today</code>), e o valor mais recente de frequência cardíaca, frequência cardíaca em repouso, VFC, último sono, peso, altura, pressão arterial, glicose no sangue, oxigênio no sangue, frequência respiratória, temperatura corporal, temperatura corporal basal, gordura corporal, massa corporal magra, VO2 máx., os tipos de caminhada, a temperatura do pulso durante o sono, os distúrbios respiratórios e a última bebida. Os dez mais novos precisam do app 1.15.0 e da integração 1.8.0. Cada valor mais recente traz o horário a que se refere e o app ou aparelho que o gravou.</li>
+  <li><strong>Sensores para 32 dos 40 tipos</strong>, com a pressão arterial contando como dois: os passos, a distância, as calorias ativas, as calorias totais, os lances de escada, o tempo à luz do dia e os anéis de Atividade de hoje (por exemplo <code>sensor.alex_s_iphone_steps_today</code>), e o valor mais recente de frequência cardíaca, frequência cardíaca em repouso, VFC, último sono, peso, altura, pressão arterial, glicose no sangue, oxigênio no sangue, frequência respiratória, temperatura corporal, temperatura corporal basal, IMC, gordura corporal, massa corporal magra, circunferência da cintura, VO2 máx., os tipos de caminhada, a temperatura do pulso durante o sono, os distúrbios respiratórios e a última bebida. Os anéis de Atividade, os lances de escada, o tempo à luz do dia, os tipos de caminhada, a temperatura do pulso e os distúrbios respiratórios precisam do app 1.15.0 e da integração 1.8.0, e o IMC e a circunferência da cintura, do app 1.16.0 e da integração 1.9.0. Cada valor mais recente traz o horário a que se refere e o app ou aparelho que o gravou.</li>
   <li><strong>Fases do sono.</strong> Com a integração 1.1.0 ou mais recente, sono profundo, leve, REM, tempo acordado e tempo dormindo de cada noite viram sensores e estatísticas, e o <a href="../sleep-stages-home-assistant/">Life Dashboard Sleep Card</a> desenha a noite como um hipnograma.</li>
   <li><strong>Treinos</strong>: o último treino e os minutos de hoje e de ontem, com o tipo, o início e o fim de cada sessão.</li>
   <li><strong>O que você come.</strong> Com a integração 1.2.0 ou mais recente, as calorias, as proteínas, os carboidratos e as gorduras das refeições de hoje, vindos do app em que você registra a alimentação, com cada dia como uma estatística.</li>
@@ -83,7 +83,7 @@ entities:
 
 <p>O app Companion do Home Assistant para iOS também lê o Apple Health. Os sensores do Apple Health dele (<a href="https://github.com/home-assistant/iOS/pull/5272">#5272</a>, <a href="https://github.com/home-assistant/iOS/pull/5638">#5638</a>) cobrem passos, frequência cardíaca, peso, pressão arterial, fases do sono e mais, cada um como um sensor com o total de hoje ou a medição mais nova. O histórico deles no Home Assistant começa no dia em que você os ativa, e detalhes de treinos, refeições e monitoramento do ciclo não estão entre eles.</p>
 
-<p>Eles bastam quando você quer os passos de hoje ou o último peso em uma automação ou em um cartão Tile, e um gráfico a partir do dia da ativação já serve. O Life Dashboard acrescenta os 38 tipos com todos os registros e o app ou aparelho que gravou cada um, um backfill de todo o seu histórico com cada dia na sua própria data, e MQTT ou um webhook ao lado do Home Assistant. Fique com o app Companion de qualquer forma: ele cuida de presença, notificações e sensores do aparelho, e os dois rodam lado a lado.</p>
+<p>Eles bastam quando você quer os passos de hoje ou o último peso em uma automação ou em um cartão Tile, e um gráfico a partir do dia da ativação já serve. O Life Dashboard acrescenta os 40 tipos com todos os registros e o app ou aparelho que gravou cada um, um backfill de todo o seu histórico com cada dia na sua própria data, e MQTT ou um webhook ao lado do Home Assistant. Fique com o app Companion de qualquer forma: ele cuida de presença, notificações e sensores do aparelho, e os dois rodam lado a lado.</p>
 
 <p>Outros apps de iPhone também enviam o Apple Health para o Home Assistant. <a href="../apple-health-home-assistant-apps/">Quatro apps comparados</a> coloca lado a lado o app Companion, o HealthSync for Home Assistant, o Health Assistant Link e o Life Dashboard.</p>
 
@@ -95,7 +95,7 @@ entities:
 
 <h2>MQTT como alternativa</h2>
 
-<p>Se você já tem um broker MQTT rodando, toque em <strong>Adicionar destino</strong> na aba <strong>Saúde</strong> e depois em <strong>Broker MQTT</strong>. Ative <strong>Ativar publicação MQTT</strong>, preencha os dados do seu broker e toque em <strong>Salvar</strong>. Um dispositivo chamado <strong>Life Dashboard Companion (iOS)</strong> aparece com 33 sensores para os mesmos 30 tipos, pelo MQTT Discovery e sem YAML. Escolha um caminho só: com os dois, você fica com dois dispositivos com os mesmos números.</p>
+<p>Se você já tem um broker MQTT rodando, toque em <strong>Adicionar destino</strong> na aba <strong>Saúde</strong> e depois em <strong>Broker MQTT</strong>. Ative <strong>Ativar publicação MQTT</strong>, preencha os dados do seu broker e toque em <strong>Salvar</strong>. Um dispositivo chamado <strong>Life Dashboard Companion (iOS)</strong> aparece com 35 sensores para os mesmos 32 tipos, pelo MQTT Discovery e sem YAML. Escolha um caminho só: com os dois, você fica com dois dispositivos com os mesmos números.</p>
 
 <table>
   <thead>

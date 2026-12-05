@@ -3,7 +3,7 @@ title: Apple Health in Home Assistant: 4 Apps im Vergleich
 description: Vier iPhone-Apps, die Apple Health an Home Assistant senden, im Vergleich: Preis, Abo, was als Sensoren ankommt, Verlauf, Trainings und Open Source.
 primary query: apple health home assistant app
 secondary queries: beste app apple health home assistant, healthsync vs health assistant link, healthsync home assistant alternative, health assistant link alternative, home assistant companion app apple health sensoren, apple health home assistant ohne abo, apple health home assistant verlauf
-updated: 2026-11-29
+updated: 2026-12-05
 published: 2026-11-20
 -->
 
@@ -70,7 +70,7 @@ published: 2026-11-20
 
 <ul>
   <li><strong>Preis.</strong> 6,99&nbsp;€ einmalig (5,99&nbsp;US$) im <a href="{{app_store_url}}">App Store</a>, ohne Abo und ohne Käufe in der App. Eine kostenlose Version gibt es im Store nicht. Der Bau aus dem Quellcode kostet nichts zusätzlich, wenn du schon Mitglied im Apple Developer Program bist.</li>
-  <li><strong>Was ankommt.</strong> Die App liest 38 Datentypen. 30 davon werden zu Sensoren, dazu kommen Schlafphasen pro Nacht, drei Trainingssensoren und was du heute gegessen hast. <a href="../apple-health-data-types/">Apple-Health-Datentypen, App für App</a> listet jeden einzeln auf.</li>
+  <li><strong>Was ankommt.</strong> Die App liest 40 Datentypen. 32 davon werden zu Sensoren, dazu kommen Schlafphasen pro Nacht, drei Trainingssensoren und was du heute gegessen hast. <a href="../apple-health-data-types/">Apple-Health-Datentypen, App für App</a> listet jeden einzeln auf.</li>
   <li><strong>Verlauf.</strong> <strong>Verlauf senden</strong> sendet 30 Tage bis alles, was Apple Health hat. Die Integration legt es in den Langzeitstatistiken ab: ein Wert pro Tag für Schritte, Distanz, Kalorien und Schlaf, und Mittelwert, Minimum und Maximum pro Stunde für Messwerte wie Herzfrequenz und Gewicht, jeder auf seinem eigenen Datum.</li>
   <li><strong>Tagessummen.</strong> Schritte, Distanz und Kalorien kommen aus den eigenen Statistiken von Apple Health. Ein Spaziergang, den iPhone und Watch aufgezeichnet haben, zählt also einmal. Jede Synchronisierung sendet heute und die zwei Tage davor, und ein Tag wird ersetzt, nicht aufaddiert.</li>
   <li><strong>Andere Ziele.</strong> Dieselben Daten können an einen MQTT-Broker gehen oder an jede URL, die einen JSON-POST annimmt, neben Home Assistant oder ohne.</li>
@@ -92,7 +92,7 @@ published: 2026-11-20
     <tr><td>Abo</td><td>Nein</td><td>Nein</td><td>Für die automatische Synchronisierung</td><td>Nein</td></tr>
     <tr><td>Was kostenlos ist</td><td>Alles</td><td>Synchronisierung von Hand für jede Messgröße</td><td>Synchronisierung von Hand</td><td>Der Bau aus dem Quellcode, mit einer Mitgliedschaft im Apple Developer Program</td></tr>
     <tr><td>Konto oder Cloud des Herstellers</td><td>Keines</td><td>Keines</td><td>Keines</td><td>Keines</td></tr>
-    <tr><td>Apple-Health-Daten</td><td>33 Sensoren, vier in der Beta</td><td>27 Messgrößen</td><td>Über 80 Messgrößen</td><td>38 Typen, 30 als Sensoren</td></tr>
+    <tr><td>Apple-Health-Daten</td><td>33 Sensoren, vier in der Beta</td><td>27 Messgrößen</td><td>Über 80 Messgrößen</td><td>40 Typen, 32 als Sensoren</td></tr>
     <tr><td>Trainings</td><td>Nicht unter ihren Sensoren</td><td>Das letzte und die zehn neuesten</td><td>Ja</td><td>Das letzte und die Minuten von heute und gestern</td></tr>
     <tr><td>Schlafphasen</td><td>Letzte Nacht, Minuten pro Phase</td><td>Letzte Nacht, Minuten pro Phase als Attribute</td><td>Summen pro Phase und ein zeitlicher Ablauf Phase für Phase</td><td>Jede Nacht in den Langzeitstatistiken und die letzte Nacht mit ihrem zeitlichen Ablauf</td></tr>
     <tr><td>Ältere Daten</td><td>Kein Import beschrieben</td><td>Monate oder Jahre, mit Sync History</td><td>Backfill von bis zu 14 Tagen</td><td>Backfill von 30 Tagen bis zum ganzen Verlauf</td></tr>

@@ -73,7 +73,7 @@
         }
       ],
       "datePublished": "2026-10-21",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-05",
       "image": "https://owen282000.com/life-dashboard/img/social.png",
       "timeRequired": "PT10M",
       "isPartOf": {
@@ -261,7 +261,7 @@
 
 <p class="flow-line"><span>iPhone of Apple Watch</span><span>Apple Health</span><span>Life Dashboard-app</span><span>Home Assistant</span></p>
       </div>
-      <p class="guide-meta"><span>Door <a href="/nl/">Owen Vogelaar</a>, de maker van Life Dashboard</span> <span><time datetime="2026-11-29">Bijgewerkt op 29 november 2026</time></span> <span>10 min leestijd</span></p>
+      <p class="guide-meta"><span>Door <a href="/nl/">Owen Vogelaar</a>, de maker van Life Dashboard</span> <span><time datetime="2026-12-05">Bijgewerkt op 5 december 2026</time></span> <span>10 min leestijd</span></p>
       <div class="store-row"><div class="badges"><a class="badge-link" href="https://apps.apple.com/app/apple-store/id6824075761?pt=128699800&amp;ct=site-nl-guide-apple-health&amp;mt=8"><img class="badge-img" src="/life-dashboard/img/badges/app-store.svg?v=a26fc5b3" alt="Download in de App Store" width="120" height="40" loading="lazy"></a></div><p>€&nbsp;6,99 eenmalig in de App Store, geen abonnement.</p></div>
       <p class="guide-cta"><a class="btn btn-primary" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=owen282000&amp;repository=life-dashboard-ha&amp;category=integration">Openen in de Marketplace</a></p>
     </div>
@@ -311,7 +311,7 @@
 <h2 id="what-you-get">Wat je krijgt</h2>
 
 <ul>
-  <li><strong>Sensoren voor 30 van de 38 types</strong>, met bloeddruk als twee: de stappen, afstand, actieve calorieën, totale calorieën, beklommen trappen, tijd in daglicht en activiteitenringen van vandaag (zoals <code>sensor.alex_s_iphone_steps_today</code>), en de laatste hartslag, hartslag in rust, HRV, laatste slaap, gewicht, lengte, bloeddruk, bloedglucose, zuurstofsaturatie, ademfrequentie, lichaamstemperatuur, basale lichaamstemperatuur, lichaamsvet, vetvrije massa, VO2 max, de looptypes, polstemperatuur tijdens de slaap, ademhalingsstoornissen en het laatste drankje. De tien nieuwste vragen app 1.15.0 en integratie 1.8.0. Elke laatste waarde draagt het tijdstip waar ze over gaat en de app of het apparaat dat haar heeft geschreven.</li>
+  <li><strong>Sensoren voor 32 van de 40 types</strong>, met bloeddruk als twee: de stappen, afstand, actieve calorieën, totale calorieën, beklommen trappen, tijd in daglicht en activiteitenringen van vandaag (zoals <code>sensor.alex_s_iphone_steps_today</code>), en de laatste hartslag, hartslag in rust, HRV, laatste slaap, gewicht, lengte, bloeddruk, bloedglucose, zuurstofsaturatie, ademfrequentie, lichaamstemperatuur, basale lichaamstemperatuur, BMI, lichaamsvet, vetvrije massa, tailleomtrek, VO2 max, de looptypes, polstemperatuur tijdens de slaap, ademhalingsstoornissen en het laatste drankje. De activiteitenringen, beklommen trappen, tijd in daglicht, de looptypes, polstemperatuur en ademhalingsstoornissen vragen app 1.15.0 en integratie 1.8.0, BMI en tailleomtrek app 1.16.0 en integratie 1.9.0. Elke laatste waarde draagt het tijdstip waar ze over gaat en de app of het apparaat dat haar heeft geschreven.</li>
   <li><strong>Slaapfasen.</strong> Met versie 1.1.0 of nieuwer van de integratie worden diep, licht, REM, wakker en de slaaptijd per nacht sensoren en statistieken, en de <a href="/nl/life-dashboard/slaapfasen-home-assistant/">Life Dashboard Sleep Card</a> tekent de nacht als hypnogram.</li>
   <li><strong>Work-outs</strong>: de laatste work-out, en de minuten van vandaag en gisteren, met van elke sessie het soort, het begin en het einde.</li>
   <li><strong>Wat je eet.</strong> Met versie 1.2.0 of nieuwer van de integratie: de calorieën, eiwitten, koolhydraten en vetten van de maaltijden van vandaag, uit de app waarin je je eten bijhoudt, met elke dag als statistiek.</li>
@@ -351,7 +351,7 @@ entities:
 
 <p>De Companion-app van Home Assistant voor iOS leest Apple Health ook. Zijn Apple Health-sensoren (<a href="https://github.com/home-assistant/iOS/pull/5272">#5272</a>, <a href="https://github.com/home-assistant/iOS/pull/5638">#5638</a>) dekken stappen, hartslag, gewicht, bloeddruk, slaapfasen en meer, elk als één sensor met het totaal van vandaag of de nieuwste meting. Hun geschiedenis in Home Assistant begint op de dag dat je ze aanzet, en details van work-outs, maaltijden en cyclusgegevens zitten er niet bij.</p>
 
-<p>Ze zijn genoeg als je de stappen van vandaag of het laatste gewicht in een automatisering of op een tegel wilt, en een grafiek vanaf de dag dat je ze aanzette je volstaat. Life Dashboard voegt daar de 38 types aan toe met elke meting en de app of het apparaat dat haar schreef, een backfill van je hele geschiedenis met elke dag op zijn eigen datum, en MQTT of een webhook naast Home Assistant. Houd de Companion-app hoe dan ook: die regelt aanwezigheid, meldingen en apparaatsensoren, en de twee draaien naast elkaar.</p>
+<p>Ze zijn genoeg als je de stappen van vandaag of het laatste gewicht in een automatisering of op een tegel wilt, en een grafiek vanaf de dag dat je ze aanzette je volstaat. Life Dashboard voegt daar de 40 types aan toe met elke meting en de app of het apparaat dat haar schreef, een backfill van je hele geschiedenis met elke dag op zijn eigen datum, en MQTT of een webhook naast Home Assistant. Houd de Companion-app hoe dan ook: die regelt aanwezigheid, meldingen en apparaatsensoren, en de twee draaien naast elkaar.</p>
 
 <p>Er zijn meer iPhone-apps die Apple Health naar Home Assistant sturen. <a href="/nl/life-dashboard/apple-health-home-assistant-apps/">Vier apps vergeleken</a> zet de Companion-app, HealthSync for Home Assistant, Health Assistant Link en Life Dashboard naast elkaar.</p>
 
@@ -363,7 +363,7 @@ entities:
 
 <h2 id="mqtt-as-the-alternative">MQTT als alternatief</h2>
 
-<p>Draait er al een MQTT-broker, tik dan in plaats daarvan op het tabblad <strong>Gezondheid</strong> op <strong>Bestemming toevoegen</strong> en daarna op <strong>MQTT-broker</strong>. Zet <strong>MQTT-publicatie inschakelen</strong> aan, vul je broker in en tik op <strong>Bewaren</strong>. Er verschijnt een apparaat met de naam <strong>Life Dashboard Companion (iOS)</strong> met 33 sensoren voor dezelfde 30 types, via MQTT Discovery en zonder YAML. Kies één route: met beide krijg je twee apparaten met dezelfde getallen.</p>
+<p>Draait er al een MQTT-broker, tik dan in plaats daarvan op het tabblad <strong>Gezondheid</strong> op <strong>Bestemming toevoegen</strong> en daarna op <strong>MQTT-broker</strong>. Zet <strong>MQTT-publicatie inschakelen</strong> aan, vul je broker in en tik op <strong>Bewaren</strong>. Er verschijnt een apparaat met de naam <strong>Life Dashboard Companion (iOS)</strong> met 35 sensoren voor dezelfde 32 types, via MQTT Discovery en zonder YAML. Kies één route: met beide krijg je twee apparaten met dezelfde getallen.</p>
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="MQTT als alternatief"><table>
   <thead>
