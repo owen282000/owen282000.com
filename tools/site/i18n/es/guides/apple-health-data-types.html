@@ -10,7 +10,7 @@ published: 2026-10-21
 
 <h1>¿Qué tipos de datos de Apple Health envía Life Dashboard?</h1>
 
-<p>La app para iPhone lee 40 tipos de Apple Health (la app Salud del iPhone), y cada uno está desactivado hasta que lo activas en <strong>Qué enviar</strong>, por categoría o con <strong>Lo esencial</strong> o <strong>Todos los tipos</strong>. Envía 29 de ellos con las claves del payload de la app para Android, con los mismos campos y unidades: pasos, distancia y calorías, pisos subidos, entrenamientos, peso y composición corporal, frecuencia cardíaca, frecuencia cardíaca en reposo y HRV, presión arterial, glucosa, saturación de oxígeno, frecuencia respiratoria, VO2 máx., sueño con sus fases, hidratación, nutrición, mindfulness, temperatura corporal y seguimiento del ciclo. La menstruación sale como dos claves, así que un iPhone envía 30 de las 41 claves de la app para Android. Los otros once no tienen equivalente en Health Connect y salen con claves que solo envía un iPhone: los anillos de actividad, el tiempo a la luz del día, cinco tipos sobre la forma de caminar, la temperatura de la muñeca durante el sueño, las alteraciones de la respiración, el IMC y el perímetro de cintura. Los nueve primeros y los pisos subidos llegaron con la app 1.15.0, y el IMC y el perímetro de cintura con la app 1.16.0.</p>
+<p>La app para iPhone lee 40 tipos de Apple Health (la app Salud del iPhone), y cada uno está desactivado hasta que lo activas en <strong>Qué enviar</strong>, por categoría o con <strong>Lo esencial</strong> o <strong>Todos los tipos</strong>. Envía 29 de ellos con las claves del payload de la app para Android, con los mismos campos y unidades: pasos, distancia y calorías, pisos subidos, entrenamientos, peso y composición corporal, frecuencia cardíaca, frecuencia cardíaca en reposo y HRV, presión arterial, glucosa, saturación de oxígeno, frecuencia respiratoria, VO2 máx., sueño con sus fases, hidratación, nutrición, mindfulness, temperatura corporal y seguimiento del ciclo. La menstruación sale como dos claves, así que un iPhone envía 30 de las 41 claves de la app para Android. Los otros once no tienen equivalente en Health Connect y salen con claves que solo envía un iPhone: los anillos de actividad, el tiempo a la luz del día, cinco tipos sobre la forma de caminar, la temperatura de la muñeca durante el sueño, las alteraciones de la respiración, el IMC y el contorno de la cintura. Los nueve primeros y los pisos subidos llegaron con la app 1.15.0, y el IMC y el contorno de la cintura con la app 1.16.0.</p>
 
 <p>Cada registro lleva un <code>uuid</code>, el de la propia muestra de Apple Health, y un <code>source</code>: el nombre que Apple Health da a la app o al dispositivo que lo escribió. La app solo lee; nunca escribe en Apple Health.</p>
 
@@ -40,7 +40,7 @@ published: 2026-10-21
     <tr><td><a href="#body_mass_index">Índice de masa corporal (IMC)</a></td><td><code>body_mass_index</code></td><td><code>kilograms_per_square_meter</code>, kg/m²</td><td>Último valor, sin unidad</td><td>No</td></tr>
     <tr><td><a href="#body_fat">Porcentaje de grasa corporal</a></td><td><code>body_fat</code></td><td><code>percentage</code></td><td>Último valor</td><td>No</td></tr>
     <tr><td><a href="#lean_body_mass">Masa corporal magra</a></td><td><code>lean_body_mass</code></td><td><code>kilograms</code></td><td>Último valor</td><td>No</td></tr>
-    <tr><td><a href="#waist_circumference">Perímetro de cintura</a></td><td><code>waist_circumference</code></td><td><code>meters</code></td><td>Último valor</td><td>No</td></tr>
+    <tr><td><a href="#waist_circumference">Contorno de la cintura</a></td><td><code>waist_circumference</code></td><td><code>meters</code></td><td>Último valor</td><td>No</td></tr>
     <tr><td><a href="#heart_rate">Frecuencia cardíaca</a></td><td><code>heart_rate</code></td><td><code>bpm</code></td><td>Último valor</td><td>Sí</td></tr>
     <tr><td><a href="#resting_heart_rate">Frecuencia cardíaca en reposo</a></td><td><code>resting_heart_rate</code></td><td><code>bpm</code></td><td>Último valor</td><td>Sí</td></tr>
     <tr><td><a href="#heart_rate_variability">Variabilidad de la frecuencia cardíaca</a></td><td><code>heart_rate_variability</code></td><td><code>heart_rate_variability_millis</code>, ms (SDNN)</td><td>Último valor</td><td>Sí</td></tr>
@@ -141,7 +141,7 @@ published: 2026-10-21
 <h3 id="lean_body_mass">Masa corporal magra</h3>
 <p>Clave <code>lean_body_mass</code>: <code>kilograms</code>, en un momento.</p>
 
-<h3 id="waist_circumference">Perímetro de cintura</h3>
+<h3 id="waist_circumference">Contorno de la cintura</h3>
 <p>Clave <code>waist_circumference</code>: <code>meters</code>, en un momento, con 3 decimales, sea cual sea la unidad en que se introdujo. Solo lo envía un iPhone, desde la app 1.16.0. En Home Assistant es un sensor con el último valor en metros, con la integración 1.9.0 o posterior.</p>
 
 <p>Los dos sensores aparecen la primera vez que el iPhone envía su tipo, con una media, un mínimo y un máximo por hora en las estadísticas. Health Connect no tiene un registro así, de modo que un teléfono Android nunca los envía.</p>
